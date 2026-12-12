@@ -1,0 +1,225 @@
+{
+  "about": "Narration scripts: what the listen buttons say. Edit a text here, generate its clip again with ElevenLabs (the voice and model below), save it as <raw folder>/<key>.<lang>.mp3, and run: python tools/narration/process.py <raw folder>. See the README, section Narration.",
+  "voices": {
+    "en": {
+      "voice": "Alice - Clear, Engaging Educator",
+      "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+      "model": "eleven_multilingual_v2"
+    },
+    "fr": {
+      "voice": "Léa - Calm and pedagogical approach",
+      "voice_id": "ICk609TItINMseDpChFt",
+      "model": "eleven_v4"
+    }
+  },
+  "clips": {
+    "entry-ieee-ras-iab-startups-entreprene-2026-07": {
+      "en": "Since July 2026, Elias has volunteered with the I triple E Robotics and Automation Society, on the startups and entrepreneurship side of its Industrial Activities Board. The board looks after everything industrial in the society: bringing industrial partners into its activities, building more links with academia, and proposing new actions that benefit that community.",
+      "fr": "Depuis juillet 2026, Elias est bénévole à l'I triple E Robotics and Automation Society, côté startups et entrepreneuriat du comité des Activités Industrielles. Ce comité gère tout ce qui touche à l'industrie au sein de la société : faire participer les partenaires industriels, créer davantage de liens avec le monde académique, et proposer de nouvelles actions pour cette communauté."
+    },
+    "entry-ieee-young-professionals-r8-lead-2026-05": {
+      "en": "From May to July 2026, Elias took part in LEAD 2.0, a leadership and networking program for I triple E Young Professionals in Region 8. Its sessions covered member activities, volunteering opportunities, tools like vTools and Collabratec, volunteer ethics, and leadership itself.",
+      "fr": "De mai à juillet 2026, Elias a suivi LEAD 2.0, un programme de leadership et de réseautage pour les Young Professionals de l'I triple E en Région 8. Au programme : activités des membres, opportunités de bénévolat, outils comme vTools et Collabratec, éthique du bénévolat, et le leadership lui-même."
+    },
+    "entry-cifre-phd-mixed-ai-control-for-e-2026-12": {
+      "en": "Since December 2026, Elias has been working on an industry-funded doctorate with Stellantis and the IMS laboratory, in Talence near Bordeaux. The research brings artificial intelligence together with model-based control, to build smart embedded algorithms for cars that use little energy, and that can be certified.",
+      "fr": "Depuis décembre 2026, Elias prépare une thèse CIFRE avec Stellantis et le laboratoire IMS, à Talence, près de Bordeaux. La recherche associe intelligence artificielle et commande basée modèle, pour concevoir des algorithmes embarqués intelligents pour l'automobile : économes en énergie, et certifiables."
+    },
+    "entry-r-d-engineer-embedded-ai-control-2026-09": {
+      "en": "From September to November 2026, Elias was an R&D engineer in embedded AI and control at ADERA, in Bordeaux. Same supervisors, same research project as the industry-funded doctorate that followed: in effect, the thesis work, started ahead of time, on mixed AI and model-based methods for automotive algorithms that are certifiable and use little energy.",
+      "fr": "De septembre à novembre 2026, Elias a été ingénieur R&D en IA embarquée et automatique à l'ADERA, à Bordeaux. Mêmes encadrants, même projet de recherche que la thèse CIFRE qui a suivi : en somme, les travaux de thèse, engagés en amont, sur des approches hybrides IA et automatique pour des algorithmes automobiles certifiables et à faible consommation."
+    },
+    "entry-teaching-assistant-vacataire-lin-2026-09": {
+      "en": "Since September 2026, Elias has taught lab sessions at the University of Bordeaux, for the course on linear systems dynamics. Students model systems, analyse them in the time and frequency domains, and study their stability, all in simulation with MATLAB and Simulink. That's 27 hours of teaching, across 3 groups of 25 students: 75 in all.",
+      "fr": "Depuis septembre 2026, Elias encadre des travaux pratiques à l'Université de Bordeaux, pour le cours de dynamique des systèmes linéaires. Au programme : modélisation, analyse temporelle et fréquentielle, et stabilité, le tout en simulation sous MATLAB et Simulink. Soit 27 heures de TP, réparties sur 3 groupes de 25 étudiants : 75 au total."
+    },
+    "entry-judo-2026-10": {
+      "en": "Since October 2026, Elias has trained in judo at the Arts Martiaux Pessac Madran club: a martial art, and a steady lesson in discipline.",
+      "fr": "Depuis octobre 2026, Elias pratique le judo au club Arts Martiaux Pessac Madran : un art martial, et une vraie école de discipline."
+    },
+    "entry-r-d-intern-robotics-intelligent-2026-02": {
+      "en": "From February to July 2026, Elias was an R&D intern at the OpenLab shared by Stellantis, the IMS laboratory and SANPSY, in Bordeaux. The question: how to make adaptive cruise control hold up under uncertainty, for connected automated vehicles. Elias implemented and compared robust model predictive control, soft-constrained MPC and reinforcement learning, then built a safe reinforcement learning controller, guarded by control barrier functions. Each approach was tested in simulation on the same speed profiles, from steady cruising to sudden braking.",
+      "fr": "De février à juillet 2026, Elias a été stagiaire R&D à l'OpenLab commun à Stellantis, au laboratoire IMS et à SANPSY, à Bordeaux. La question : rendre le régulateur de vitesse adaptatif robuste face à l'incertitude, pour les véhicules connectés et automatisés. Elias a implémenté et comparé une commande prédictive robuste, une commande prédictive à contraintes souples et l'apprentissage par renforcement, puis développé un régulateur par apprentissage par renforcement sûr, encadré par des fonctions barrières de contrôle. Chaque approche a été validée en simulation sur les mêmes profils de vitesse, de la croisière stable au freinage brusque."
+    },
+    "entry-cooperative-control-of-6-robots-2025-11": {
+      "en": "From November 2025 to January 2026, at the University of Technology of Compiègne, Elias designed a distributed control scheme that brings six mobile robots to one common meeting point: a rendezvous. The work covered multi-agent consensus, and the stability and convergence of the cooperative control laws.",
+      "fr": "De novembre 2025 à janvier 2026, à l'Université de Technologie de Compiègne, Elias a conçu une commande distribuée qui amène six robots mobiles à un même point de rendez-vous. Le travail portait sur le consensus multi-agents, ainsi que sur la stabilité et la convergence des lois de commande coopérative."
+    },
+    "entry-rise-for-collaboration-research-2026-04": {
+      "en": "From April to May 2026, Elias completed RISE for Collaboration, a research program followed remotely.",
+      "fr": "D'avril à mai 2026, Elias a validé RISE for Collaboration, un programme de recherche suivi à distance."
+    },
+    "entry-m-sc-complex-systems-eng-automat-2025-09": {
+      "en": "From September 2025 to September 2026, Elias studied for a master's degree in complex systems engineering at the University of Technology of Compiègne, specialising in automation and robotics of intelligent systems. It was a double degree with the Holy Spirit University of Kaslik, completed with a perfect GPA of 5 out of 5, and highest honors. Courses ranged from advanced control and cooperative robots to robotic vision, estimation for navigation, uncertainty and optimization, alongside a research project on hyperdimensional computing that Elias led.",
+      "fr": "De septembre 2025 à septembre 2026, Elias a suivi un M2 en ingénierie des systèmes complexes à l'Université de Technologie de Compiègne, parcours automatique et robotique des systèmes intelligents. Un double diplôme avec l'Université Saint-Esprit de Kaslik, obtenu avec une moyenne de 5 sur 5 et les félicitations du jury. Au programme : commande avancée, robots coopératifs autonomes, vision robotique, estimation pour la navigation, incertitude et optimisation, ainsi qu'un projet de recherche sur le calcul hyperdimensionnel, piloté par Elias."
+    },
+    "entry-hyperdimensional-computing-for-n-2025-09": {
+      "en": "From September 2025 to January 2026, Elias led a research project at the University of Technology of Compiègne on hyperdimensional computing for neuromorphic vision. Event cameras record changes in brightness, pixel by pixel, rather than whole frames, and the project looked at how hyperdimensional representations can encode that stream in space and time. As lead, Elias scoped the work, reviewed the literature and set the experimental direction.",
+      "fr": "De septembre 2025 à janvier 2026, Elias a piloté un projet de recherche à l'Université de Technologie de Compiègne sur le calcul hyperdimensionnel pour la vision neuromorphique. Les caméras évènementielles enregistrent les changements de luminosité, pixel par pixel, plutôt que des images complètes, et le projet étudiait comment des représentations hyperdimensionnelles peuvent encoder ce flux dans l'espace et le temps. En tant que responsable, Elias en a défini le cadre, mené l'état de l'art et fixé l'orientation expérimentale."
+    },
+    "entry-forsa-french-government-excellen-2025-08": {
+      "en": "Elias was awarded FORSA, the French Government's competitive excellence scholarship, for graduate study in France, from August 2025 to August 2026.",
+      "fr": "Elias est lauréat de FORSA, la bourse d'excellence compétitive du gouvernement français, pour des études supérieures en France, d'août 2025 à août 2026."
+    },
+    "entry-head-of-judges-world-robot-olymp-2025-07": {
+      "en": "In July 2025, Elias was head of judges at the World Robot Olympiad in Lebanon, the national robotics competition. That meant leading and coordinating 42 judges, across every category, and it capped three consecutive years of judging the event.",
+      "fr": "En juillet 2025, Elias était responsable des juges de la World Robot Olympiad au Liban, l'olympiade nationale de robotique : 42 juges à encadrer et à coordonner, dans toutes les catégories. C'était sa troisième année consécutive comme juge de la compétition."
+    },
+    "entry-final-year-project-slam-on-unitr-2025-02": {
+      "en": "From February to May 2025, for the final year project at the Holy Spirit University of Kaslik, Elias worked on SLAM, simultaneous localization and mapping, for a four-legged robot: the Unitree AlienGo. The pipeline, built on ROS 1, fused a 3D LiDAR, an inertial measurement unit and an Intel RealSense depth camera, to make the robot's autonomous navigation more robust.",
+      "fr": "De février à mai 2025, pour son projet de fin d'études à l'Université Saint-Esprit de Kaslik, Elias a travaillé sur le SLAM, la localisation et cartographie simultanées, pour un robot quadrupède : l'Unitree AlienGo. La chaîne, développée sous ROS 1, fusionne un LiDAR 3D, une centrale inertielle et une caméra de profondeur Intel RealSense, pour une navigation autonome plus robuste."
+    },
+    "entry-machine-learning-computer-vision-2025-02": {
+      "en": "In February and March 2025, Elias was a machine learning and computer vision intern at the inmind.ai academy, in Lebanon. The main project was an end-to-end vision pipeline for a BMW assembly line, detecting items with YOLO version 5 at 98.4 percent mean average precision. Along the way came transformers, retrieval-augmented generation, point clouds and vision transformers, with PyTorch, Docker and FastAPI. The results led to an interview offer from BMW's technical team, which Elias turned down: its timing clashed with the robotics and control specialisation in Compiègne.",
+      "fr": "En février et mars 2025, Elias a été stagiaire en apprentissage automatique et vision par ordinateur à l'inmind.ai academy, au Liban. Projet principal : une chaîne de vision de bout en bout pour une ligne d'assemblage BMW, qui détecte les pièces avec YOLO version 5, à 98,4 % de précision moyenne. Au fil du parcours : transformers, génération augmentée par récupération, nuages de points et vision transformers, avec PyTorch, Docker et FastAPI. Les résultats lui ont valu un entretien avec l'équipe technique de BMW, décliné : le calendrier entrait en conflit avec la spécialisation en robotique et automatique à Compiègne."
+    },
+    "entry-ros2-workshop-ic2ai-25-2025-02": {
+      "en": "In February 2025, Elias took part in a hands-on ROS 2 training at the IC2AI 2025 workshop, run by the joint chapter of I triple E Lebanon.",
+      "fr": "En février 2025, Elias a suivi une formation pratique à ROS 2 lors de l'atelier IC2AI 2025, organisé par le chapitre conjoint de l'I triple E Liban."
+    },
+    "entry-ai-for-research-and-insights-gem-2025": {
+      "en": "In 2025, Elias completed AI for Research and Insights, a Gemini course on Coursera, about applying AI to research workflows and to generating insights.",
+      "fr": "En 2025, Elias a suivi sur Coursera « AI for Research and Insights », un cours Gemini sur l'application de l'IA aux travaux de recherche et à la production d'analyses."
+    },
+    "entry-ai-fundamentals-gemini-2025": {
+      "en": "In 2025, Elias completed AI Fundamentals, a Gemini course on Coursera, covering the foundations of artificial intelligence and the core ideas of machine learning.",
+      "fr": "En 2025, Elias a suivi sur Coursera « AI Fundamentals », un cours Gemini sur les bases de l'intelligence artificielle et les concepts clés de l'apprentissage automatique."
+    },
+    "entry-co-founder-byssus-textile-waste-2024-06": {
+      "en": "Since June 2024, Elias has been a co-founder of Byssus, a startup in Lebanon that tackles textile waste through recycling. The team won a 1,500 dollar prototyping grant at the third ACIE IdeaLab of the Holy Spirit University of Kaslik, and Elias contributes to the design of automated systems and to prototyping.",
+      "fr": "Depuis juin 2024, Elias est cofondateur de Byssus, une startup libanaise qui s'attaque aux déchets textiles par le recyclage. L'équipe a remporté une subvention de prototypage de 1 500 dollars lors du troisième IdeaLab de l'ACIE, à l'Université Saint-Esprit de Kaslik, et Elias contribue à la conception de systèmes automatisés et au prototypage."
+    },
+    "entry-huawei-ict-innovation-competitio-2024-09": {
+      "en": "From September to December 2024, Elias competed in the Huawei ICT Innovation Competition, and placed third in the Middle East and Central Asia region.",
+      "fr": "De septembre à décembre 2024, Elias a participé à la Huawei ICT Innovation Competition, et a décroché la troisième place pour la région Moyen-Orient et Asie centrale."
+    },
+    "entry-seeds-for-the-future-meca-progra-2024-08": {
+      "en": "In August 2024, Elias was selected for Seeds for the Future, Huawei's flagship talent program for the Middle East and Central Asia, held in Uzbekistan, and joined its Tech for Good pitch team.",
+      "fr": "En août 2024, Elias a été sélectionné pour Seeds for the Future, le programme phare de talents de Huawei pour le Moyen-Orient et l'Asie centrale, en Ouzbékistan, au sein de l'équipe de pitch Tech for Good."
+    },
+    "entry-ai-bootcamp-2024-06": {
+      "en": "In June and July 2024, Elias completed an intensive AI bootcamp at Zaka A I, in Lebanon, covering artificial intelligence, machine learning and deep learning.",
+      "fr": "En juin et juillet 2024, Elias a suivi un bootcamp intensif chez Zaka A I, au Liban : intelligence artificielle, apprentissage automatique et apprentissage profond."
+    },
+    "entry-telecommunications-intern-ran-ca-2024-07": {
+      "en": "In July and August 2024, Elias interned at Alfa Telecommunications, a national telecom operator in Lebanon, on radio access network capacity: analysing network performance data, helping plan and deploy network resources, and finding efficiency gains through capacity planning.",
+      "fr": "En juillet et août 2024, Elias a été stagiaire chez Alfa Telecommunications, un opérateur télécom national au Liban, sur la capacité du réseau d'accès radio : analyse des données de performance, planification et déploiement des ressources réseau, et recherche de gains d'efficacité."
+    },
+    "entry-self-balancing-robot-2024-03": {
+      "en": "In March 2024, as a personal project, Elias designed and built a two-wheeled self-balancing robot: an exercise in control and embedded systems, meant as the foundation for more advanced platforms, like a humanoid or a rover. The code is on GitHub.",
+      "fr": "En mars 2024, dans un projet personnel, Elias a conçu et construit un robot auto-équilibré à deux roues : un exercice d'automatique et d'électronique embarquée, pensé comme base pour des plateformes plus avancées, humanoïde ou rover. Le code est sur GitHub."
+    },
+    "entry-martial-arts-assistant-on-pepper-2024-09": {
+      "en": "From September 2024 to January 2025, in a course at the Holy Spirit University of Kaslik, Elias built a martial-arts assistant on Pepper, the humanoid social robot, applying the principles of human-robot interaction. The code is on GitHub.",
+      "fr": "De septembre 2024 à janvier 2025, dans un cours à l'Université Saint-Esprit de Kaslik, Elias a développé un assistant d'arts martiaux sur Pepper, le robot social humanoïde, en appliquant les principes de l'interaction homme-robot. Le code est sur GitHub."
+    },
+    "entry-retrieval-augmented-generation-c-2024-08": {
+      "en": "In August 2024, Elias led the development of a chatbot web app built on retrieval-augmented generation: a language model that looks up relevant documents before it answers. It was built with Streamlit, and the code is on GitHub.",
+      "fr": "En août 2024, Elias a piloté le développement d'une application web de chatbot par génération augmentée par récupération : un modèle de langage qui consulte des documents pertinents avant de répondre. Elle est construite avec Streamlit, et le code est sur GitHub."
+    },
+    "entry-emotion-analysis-nlp-classifier-2025-03": {
+      "en": "In March 2025, Elias built a natural language processing classifier that predicts the emotion expressed in a piece of text, among a set of categories. The code is on GitHub.",
+      "fr": "En mars 2025, Elias a développé un classifieur de traitement automatique du langage qui prédit l'émotion exprimée dans un texte, parmi plusieurs catégories. Le code est sur GitHub."
+    },
+    "entry-ai-model-portfolio-vision-regres-2024-09": {
+      "en": "A set of machine learning models from coursework at the Holy Spirit University of Kaslik, between September 2024 and May 2025, each built from scratch, with no pre-trained weights or transfer learning, to really understand how they work. The results: 99.61 percent on Fashion-MNIST, 92 percent on the ten classes of Animals-10, 95 percent on cats versus dogs, up to 99 percent accuracy for breast-cancer diagnosis, and a mean squared error of 0.0006 on function approximation.",
+      "fr": "Une série de modèles d'apprentissage automatique, issus des cours de l'Université Saint-Esprit de Kaslik entre septembre 2024 et mai 2025, chacun développé de zéro, sans poids pré-entraînés ni apprentissage par transfert, pour vraiment comprendre leur fonctionnement. Résultats : 99,61 % sur Fashion-MNIST, 92 % sur les dix classes d'Animals-10, 95 % sur chats contre chiens, jusqu'à 99 % pour le diagnostic du cancer du sein, et une erreur quadratique moyenne de 0,0006 en approximation de fonction."
+    },
+    "entry-chair-ieee-usek-student-branch-2024-12": {
+      "en": "From December 2024 to July 2025, Elias chaired the I triple E student branch at the Holy Spirit University of Kaslik. With a multidisciplinary team, the branch built links between industry and academia, with I triple E Lebanon, Zaka A I, Semicolon, LebThree and EXEO, and won the I triple E Regional Exemplary Student Branch Award for the third year in a row. Elias also served as a technical ambassador at Zaka A I, delivering sessions on AI.",
+      "fr": "De décembre 2024 à juillet 2025, Elias a présidé l'antenne étudiante de l'I triple E à l'Université Saint-Esprit de Kaslik. Avec une équipe pluridisciplinaire, l'antenne a tissé des liens entre industrie et université, avec l'I triple E Liban, Zaka A I, Semicolon, LebThree et EXEO, et a remporté pour la troisième année consécutive le prix régional d'antenne étudiante exemplaire. Elias a aussi été ambassadeur technique chez Zaka A I, en animant des sessions sur l'IA."
+    },
+    "entry-teaching-research-assistant-2023-09": {
+      "en": "From September 2023 to June 2025, Elias was a teaching and research assistant in electrical and electronics engineering at the Holy Spirit University of Kaslik: running lab sessions and academic support for more than 40 students each semester, and introducing automated ways to evaluate and grade their work, including for power-systems courses.",
+      "fr": "De septembre 2023 à juin 2025, Elias a été assistant d'enseignement et de recherche en génie électrique et électronique à l'Université Saint-Esprit de Kaslik : séances de TP et soutien académique pour plus de 40 étudiants par semestre, et mise en place de méthodes automatisées d'évaluation et de notation, y compris pour les cours de réseaux électriques."
+    },
+    "entry-installing-solar-pv-systems-for-2023-06": {
+      "en": "In June 2023, Elias was certified by Apave in the design and installation of residential solar photovoltaic systems.",
+      "fr": "En juin 2023, Elias a obtenu auprès de l'Apave une certification en conception et installation de systèmes photovoltaïques résidentiels."
+    },
+    "entry-electrical-engineering-intern-2023-08": {
+      "en": "In August 2023, Elias interned as an electrical engineer at EMCO Group, helping design the electrical system of a water treatment plant for the Cabinda refinery, in Angola. The work included wiring diagrams and layouts drawn from piping and instrumentation diagrams, cable tray routing, work orders, and the instrument and PLC input-output lists.",
+      "fr": "En août 2023, Elias a été stagiaire en génie électrique chez EMCO Group, et a participé à la conception du système électrique d'une station de traitement des eaux pour la raffinerie de Cabinda, en Angola : schémas de câblage et implantations à partir des schémas de tuyauterie et d'instrumentation, cheminement des chemins de câbles, ordres de travail et listes d'entrées-sorties d'automate."
+    },
+    "entry-level-up-leadership-program-2023-2023-10": {
+      "en": "From October to December 2023, Elias completed Level Up 2023, a structured leadership development program in Lebanon.",
+      "fr": "D'octobre à décembre 2023, Elias a suivi Level Up 2023, un programme structuré de développement du leadership au Liban."
+    },
+    "entry-vice-chair-ieee-usek-student-bra-2023-12": {
+      "en": "From December 2023 to December 2024, Elias was vice chair of the I triple E student branch at the Holy Spirit University of Kaslik, co-leading its team in the year it won the 2024 Regional Exemplary Student Branch Award. As ambassador for I triple E Day 2024 and I triple E Xtreme 17, Elias coordinated 50 students and a budget of 745 dollars, across a two-day event.",
+      "fr": "De décembre 2023 à décembre 2024, Elias a été vice-président de l'antenne étudiante de l'I triple E à l'Université Saint-Esprit de Kaslik, et a codirigé son équipe l'année où elle a remporté le prix régional d'antenne étudiante exemplaire 2024. Comme ambassadeur pour l'I triple E Day 2024 et l'I triple E Xtreme 17, Elias a coordonné 50 étudiants et un budget de 745 dollars, sur un événement de deux jours."
+    },
+    "entry-treasurer-ieee-usek-student-bran-2022-12": {
+      "en": "From December 2022 to December 2023, Elias was treasurer of the I triple E student branch at the Holy Spirit University of Kaslik: keeping the books, and designing a smoother way to register new members. Membership grew by 74 percent in one year, and the branch won the 2023 Regional Exemplary Student Branch Award.",
+      "fr": "De décembre 2022 à décembre 2023, Elias a été trésorier de l'antenne étudiante de l'I triple E à l'Université Saint-Esprit de Kaslik : tenue des comptes, et une nouvelle méthode d'adhésion, plus fluide, pour les membres. Le nombre de membres a augmenté de 74 % en un an, et l'antenne a remporté le prix régional d'antenne étudiante exemplaire 2023."
+    },
+    "entry-b-e-electrical-electronics-engin-2021-09": {
+      "en": "From 2021 to 2026, Elias studied electrical and electronics engineering at the Holy Spirit University of Kaslik, in Lebanon, as a double degree with the University of Technology of Compiègne. The result: a GPA of 93.34 out of 100, with high distinction, and a merit scholarship across the whole program. Courses covered control, automation and AI, as well as project management, agile methods, and innovation and entrepreneurship.",
+      "fr": "De 2021 à 2026, Elias a étudié le génie électrique et électronique à l'Université Saint-Esprit de Kaslik, au Liban, en double diplôme avec l'Université de Technologie de Compiègne. Résultat : une moyenne de 93,34 sur 100, mention très bien, et une bourse au mérite sur tout le cursus. Au programme : commande, automatisation et IA, mais aussi gestion de projet, méthodes agiles, innovation et entrepreneuriat."
+    },
+    "entry-french-lebanese-double-baccalaur-2006-09": {
+      "en": "From 2006 to 2021, Elias was a student at the Collège Saint Joseph in Antoura, Lebanon, a school of the French AEFE network, finishing with the French and Lebanese double baccalaureate in general sciences: 16.23 out of 20, with highest honors.",
+      "fr": "De 2006 à 2021, Elias a été élève au Collège Saint Joseph d'Antoura, au Liban, un établissement du réseau AEFE, jusqu'au double baccalauréat franco-libanais en sciences générales : 16,23 sur 20, avec les félicitations du jury."
+    },
+    "entry-back-squat-166-kg-1-rep-max-pr-2023-11": {
+      "en": "In November 2023, Elias hit a 166 kilo back squat: a one-rep-max personal record.",
+      "fr": "En novembre 2023, Elias a réalisé un squat arrière à 166 kilos : un record personnel sur une répétition."
+    },
+    "entry-back-squat-140-kg-x-5-2024-02": {
+      "en": "In February 2024, Elias back-squatted 140 kilos for five reps: a five-rep-max personal record.",
+      "fr": "En février 2024, Elias a enchaîné cinq répétitions de squat arrière à 140 kilos : un record personnel sur cinq répétitions."
+    },
+    "entry-deadlift-180-kg-1-rep-max-pr-2025-06": {
+      "en": "In June 2025, Elias pulled a 180 kilo deadlift: a one-rep-max personal record.",
+      "fr": "En juin 2025, Elias a soulevé 180 kilos au soulevé de terre : un record personnel sur une répétition."
+    },
+    "entry-bench-press-120-kg-2-2023-09": {
+      "en": "In September 2023, Elias benched 120 kilos, for two reps.",
+      "fr": "En septembre 2023, Elias a poussé 120 kilos au développé couché, sur deux répétitions."
+    },
+    "entry-completed-an-8k-run-2021-11": {
+      "en": "In November 2021, Elias finished an 8 kilometre road run: an endurance goal, completed.",
+      "fr": "En novembre 2021, Elias a terminé une course sur route de 8 kilomètres : un objectif d'endurance atteint."
+    },
+    "entry-reading-rich-dad-poor-dad-by-rob-2026-03": {
+      "en": "In spring 2026, Elias read Rich Dad Poor Dad, by Robert Kiyosaki: a book about personal finance, and the investing mindset.",
+      "fr": "Au printemps 2026, Elias a lu « Rich Dad Poor Dad », de Robert Kiyosaki : un livre sur la finance personnelle, et l'état d'esprit de l'investisseur."
+    },
+    "entry-reading-mastery-by-robert-greene-2026-04": {
+      "en": "Since April 2026, Elias has been reading Mastery, by Robert Greene: on the path that leads from apprenticeship to expertise.",
+      "fr": "Depuis avril 2026, Elias lit « Mastery », de Robert Greene : sur le chemin qui mène de l'apprentissage à la maîtrise."
+    },
+    "entry-reading-the-prince-by-nicolo-mac-2026-06": {
+      "en": "Since June 2026, Elias has been reading The Prince, by Niccolò Machiavelli: a classic on power, strategy and leadership.",
+      "fr": "Depuis juin 2026, Elias lit « Le Prince », de Machiavel : un classique sur le pouvoir, la stratégie et le leadership."
+    },
+    "entry-started-playing-chess-2025-06": {
+      "en": "In June 2025, Elias took up chess, working on strategy, pattern recognition and endgames.",
+      "fr": "En juin 2025, Elias s'est mis aux échecs : stratégie, reconnaissance de schémas et pratique des finales."
+    },
+    "section-intro": {
+      "en": "Welcome. This is the portfolio of Elias Charbel Salameh, a PhD candidate at Stellantis, based in Bordeaux. The work brings model-based control and data-driven methods together, to build smart automotive algorithms that use little energy, and that can be certified. Further down, you'll find the highlights, a timeline of every role, project and award, and the skills behind them. Each card has a small listen button, just like this one.",
+      "fr": "Bienvenue. Voici le portfolio d'Elias Charbel Salameh, doctorant CIFRE chez Stellantis, à Bordeaux. Son travail associe commande basée modèle et méthodes pilotées par les données, pour concevoir des algorithmes automobiles intelligents, économes en énergie, et certifiables. Plus bas, vous trouverez les points forts, le parcours, avec chaque poste, projet et distinction, et les compétences qui les portent. Chaque carte a un petit bouton d'écoute, comme celui-ci."
+    },
+    "section-card": {
+      "en": "Beside the name sits a player card, in the spirit of sports video games. Each row rates one group of skills, out of 99: programming, robotics, AI, control, and management. The overall score is their average, and the ratings are a self-assessment. Below it are the key figures: a perfect 990 out of 990 on the TOEIC, a 5 out of 5 master's GPA, 98.4 percent precision on the BMW detection model, 42 judges led at the World Robot Olympiad, three languages, and a 166 kilo squat.",
+      "fr": "À côté du nom, une carte de joueur, dans l'esprit des jeux vidéo de sport. Chaque ligne note un groupe de compétences, sur 99 : programmation, robotique, IA, automatique et management. La note globale en est la moyenne, et ces notes sont une auto-évaluation. Juste en dessous, les chiffres clés : un score parfait de 990 sur 990 au TOEIC, une moyenne de master de 5 sur 5, 98,4 % de précision pour le modèle de détection BMW, 42 juges encadrés à la World Robot Olympiad, trois langues, et un squat à 166 kilos."
+    },
+    "section-rover": {
+      "en": "Behind the introduction lives a small rover. Point anywhere, or tap on a touch screen, and it drives there, the way a real mobile robot would. A planner finds a way around the obstacles, drawn as a dashed line, and a predictive controller follows it, trying a fan of possible moves at every step, and keeping the best one that stays clear. As it goes, its lidar maps the room: every ray that hits something leaves a point, and the outlines of the hidden obstacles slowly appear. After a first short drive, it only moves when asked, and it stays still if your device asks to reduce motion.",
+      "fr": "Derrière l'introduction vit un petit rover. Pointez n'importe où, ou touchez l'écran, et il s'y rend, comme le ferait un vrai robot mobile. Un planificateur trouve un chemin autour des obstacles, tracé en pointillés, et une commande prédictive le suit : à chaque instant, elle essaie un éventail de mouvements possibles, et garde le meilleur qui reste à l'écart des obstacles. En roulant, son lidar cartographie la pièce : chaque rayon qui touche quelque chose laisse un point, et les contours des obstacles cachés apparaissent peu à peu. Après un premier petit trajet, il ne bouge que si on le lui demande, et il reste immobile si votre appareil demande de réduire les animations."
+    },
+    "section-highlights": {
+      "en": "These highlights are the work Elias would show first. Open one, and the page takes you to that entry in the timeline below, to see it in context.",
+      "fr": "Ces points forts sont les travaux qu'Elias montrerait en premier. Ouvrez-en un, et la page vous emmène à cette entrée dans le parcours, pour la voir dans son contexte."
+    },
+    "section-timeline": {
+      "en": "The timeline of efforts gathers every role, project, award and contribution, most important first. The map at the top shows them all at a glance: one bar per entry, along the years. Each card opens in three steps: a compact line, a preview when you hover over it or focus it, and the full details, with figures and links. You can filter by category, search, sort by date, or switch between a grid and a list. And every card has a listen button, to hear it read aloud.",
+      "fr": "Le parcours réunit chaque poste, projet, distinction et contribution, les plus importants d'abord. La carte en haut les montre tous en un coup d'œil : une barre par entrée, au fil des années. Chaque carte s'ouvre en trois temps : une ligne compacte, un aperçu au survol ou au focus, et le détail complet, avec figures et liens. Vous pouvez filtrer par catégorie, chercher, trier par date, ou passer d'une grille à une liste. Et chaque carte a un bouton d'écoute, pour l'entendre lue à voix haute."
+    },
+    "section-skills": {
+      "en": "Skills and toolbox lists the technologies and methods used across the work: programming, robotics and simulation, AI and machine learning, control and systems, management, and languages. Select a highlighted skill to see the entries where it was used.",
+      "fr": "Compétences et outils réunit les technologies et méthodes utilisées dans ces travaux : programmation, robotique et simulation, IA et apprentissage automatique, automatique et systèmes, management, et langues. Sélectionnez une compétence mise en évidence pour voir les entrées où elle a servi."
+    }
+  }
+}

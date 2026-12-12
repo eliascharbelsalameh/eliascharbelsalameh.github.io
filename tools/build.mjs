@@ -887,8 +887,47 @@ function yearOf(D, posts) {
 }
 
 /* ================================== MAIN =================================== */
+/* ================================ NARRATION ================================ */
+/* The listen buttons read assets/js/narration.js (made by tools/narration/).
+   It notes a fingerprint of each card's text as it was when its clip was
+   recorded; a card whose text has changed since, or that has no clip, gets a
+   warning here, so the narration never silently drifts from what the card
+   says. Ids as app.js makes them (ENTRY_IDS); the fingerprint is FNV-1a over
+   the code points of the same fields, as in tools/narration/process.py. */
+const normTxt = (s) => String(s == null ? "" : s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+function entryIds(T) {
+  const seen = {};
+  return T.map((it) => {
+    const slug = it.id || normTxt(it.title).replace(/[^a-z0-9]+/g, "-").replace(/^-+/, "").slice(0, 32).replace(/-+$/, "") + "-" + it.start;
+    let id = "entry-" + slug, n = 2;
+    while (seen[id]) id = "entry-" + slug + "-" + n++;
+    seen[id] = true;
+    return id;
+  });
+}
+function narrationPrint(it) {
+  const s = [it.title, it.title_fr || "", it.summary || "", it.summary_fr || ""]
+    .concat(it.highlights || [], ["|"], it.highlights_fr || []).join("\n");
+  let h = 0x811c9dc5;
+  for (const ch of s) { h ^= ch.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; }
+  return h.toString(16);
+}
+function checkNarration(D) {
+  if (!exists("assets/js/narration.js")) return;
+  const sandbox = { window: {} };
+  vm.runInNewContext(read("assets/js/narration.js"), sandbox, { filename: "assets/js/narration.js" });
+  const clips = (sandbox.window.NARRATION || {}).clips || {};
+  const ids = entryIds(D.timeline || []);
+  (D.timeline || []).forEach((it, i) => {
+    const c = clips[ids[i]];
+    if (!c) warn(`"${it.title}" has no narration yet: its card shows no listen button (tools/narration/)`);
+    else if (c.h && c.h !== narrationPrint(it)) warn(`"${it.title}": the card's text changed since its narration was recorded (tools/narration/)`);
+  });
+}
+
 function build() {
   const D = loadData();
+  checkNarration(D);
   const P = { ...D.profile };
   // "Elias Charbel SALAMEH" in data.js; titles and bylines use the title-case form
   P.displayName = (P.pageTitle || P.name).split(" · ")[0];
@@ -949,5 +988,5 @@ function main() {
   console.log(`${posts.length} post(s); ${out.size} generated files.`);
 }
 
-export { renderMarkdown, parseFrontMatter };
+export { renderMarkdown, parseFrontMatter, loadData, entryIds, narrationPrint };
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

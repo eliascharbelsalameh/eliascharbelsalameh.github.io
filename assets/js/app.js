@@ -67,6 +67,15 @@
       copy_email: "Copy the e-mail address", copied: "Copied", copied_long: "E-mail address copied",
       map_live: function (n) { return n + " active"; },
       term_open: "Terminal", term_close: "Close the terminal", term_label: "Command", term_out: "Terminal output",
+      listen: "Listen",
+      listen_entry: function (t) { return "Listen to this entry: " + t; },
+      listen_section: function (t) { return "Listen to this section: " + t; },
+      listen_intro: "Listen to the introduction",
+      listen_card: "About this card", listen_rover: "About the robot",
+      np_label: "Narration", np_play: "Play", np_pause: "Pause", np_stop: "Stop the narration",
+      np_voice: "AI voice", np_by: "ElevenLabs", np_intro: "Introduction",
+      figs_label: "Figures", fig_enlarge: "Enlarge the figure:", fig_close: "Close",
+      fig_prev: "Previous figure", fig_next: "Next figure",
       months: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
       shown: function (a, b) { return a + " of " + b + " shown"; }
     },
@@ -125,6 +134,15 @@
       copy_email: "Copier l'adresse e-mail", copied: "Copié", copied_long: "Adresse e-mail copiée",
       map_live: function (n) { return n + " en cours"; },
       term_open: "Terminal", term_close: "Fermer le terminal", term_label: "Commande", term_out: "Sortie du terminal",
+      listen: "Écouter",
+      listen_entry: function (t) { return "Écouter cette entrée : " + t; },
+      listen_section: function (t) { return "Écouter cette section : " + t; },
+      listen_intro: "Écouter l'introduction",
+      listen_card: "À propos de cette carte", listen_rover: "À propos du robot",
+      np_label: "Narration", np_play: "Lecture", np_pause: "Pause", np_stop: "Arrêter la narration",
+      np_voice: "Voix IA", np_by: "ElevenLabs", np_intro: "Introduction",
+      figs_label: "Figures", fig_enlarge: "Agrandir la figure :", fig_close: "Fermer",
+      fig_prev: "Figure précédente", fig_next: "Figure suivante",
       months: ["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."],
       shown: function (a, b) { return a + " sur " + b + " affichées"; }
     }
@@ -286,6 +304,16 @@
   }
   var CHEVRON = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>';
+  // the narration controls (listen buttons, the player) and the figure viewer
+  var GLYPH = {
+    speaker: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.4h3.1L12 5.6v12.8l-4.9-3.8H4z" stroke-linejoin="round"/><path d="M15.6 9.2a3.9 3.9 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8" stroke-linecap="round"/></svg>',
+    pause: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6.5v11M15 6.5v11" stroke-linecap="round" stroke-width="2.7"/></svg>',
+    play: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 6v12l9.5-6z" stroke-linejoin="round" fill="currentColor"/></svg>',
+    close: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke-linecap="round"/></svg>',
+    prev: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    next: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    zoom: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5" stroke-linecap="round"/></svg>'
+  };
 
   /* ------------------------------ THEME ----------------------------------- */
   function setTheme(theme) {
@@ -383,6 +411,8 @@
     var saved = readState();
     var levels = {};
     records.forEach(function (r) { if (r.level) levels[r.id] = r.level; });
+    stopListen();                 // the narration is in the other language now
+    if (fv.el) { if (fv.el.open) fv.el.close(); fv.el.remove(); fv.el = null; }   // rebuilt with the new labels
     hidePeek();
     hideTip();
     closeMenu();
@@ -397,6 +427,7 @@
     writeState(saved);
     Object.keys(levels).forEach(function (id) { setLevel(recordById[id], levels[id]); });
     applyFilters();
+    labelListens();
     placeInk(true);   // the section links changed width with their labels
   }
   function initLang() {
@@ -462,6 +493,9 @@
     if (p.linkedin) cta.appendChild(iconLink("btn btn-ghost", p.linkedin, SOCIAL.linkedin, "LinkedIn", true));
     if (p.github)   cta.appendChild(iconLink("btn btn-ghost", p.github, SOCIAL.github, "GitHub", true));
     if (p.cv)       cta.appendChild(iconLink("btn btn-ghost", p.cv, SOCIAL.cv, T.cv, true));
+    // the introduction, read aloud (the narration, initNarration)
+    var intro = listenButton("section-intro", T.np_intro, T.listen_intro, "btn btn-ghost listen-text", T.listen);
+    if (intro) cta.appendChild(intro);
     cta.appendChild(h("a", { class: "hero-explore", href: "#timeline" },
       T.explore, h("span", { class: "hero-explore-ico", html: SOCIAL.arrow })));
 
@@ -940,6 +974,34 @@
       im = h("img", { class: "tl-img tl-x", src: it.image, alt: tf(it, "title") || "", loading: "lazy" });
       im.addEventListener("error", function () { im.remove(); }); // missing image → just hide it
     }
+    /* the organisation's logo(s), on white tiles at the top of the opened card
+       (the organisation is already named in the head, so they're decorative) */
+    var logos = [].concat(it.logo || []);
+    var logoBand = logos.length
+      ? h("div", { class: "tl-logos tl-x", "aria-hidden": "true" }, logos.map(function (src) {
+          var tile = h("span", { class: "tl-logo" });
+          var img = h("img", { src: src, alt: "", loading: "lazy", decoding: "async" });
+          img.addEventListener("error", function () { tile.remove(); });
+          tile.appendChild(img);
+          return tile;
+        }))
+      : null;
+    // figures: thumbnails that open full size in the figure viewer (openFigure)
+    var figs = (it.figures || []).filter(function (f) { return f && f.src; });
+    var figList = figs.length
+      ? h("ul", { class: "tl-figs tl-x", "aria-label": T.figs_label }, figs.map(function (f, i) {
+          var cap = tf(f, "caption") || "";
+          var img = h("img", { src: f.src, alt: tf(f, "alt") || cap, loading: "lazy", decoding: "async" });
+          var li = h("li", { class: "tl-fig" },
+            h("button", { class: "tl-fig-btn", type: "button", "data-fig": String(i) },
+              h("span", { class: "sr-only" }, T.fig_enlarge + " "), img,
+              h("span", { class: "tl-fig-zoom", html: GLYPH.zoom })),
+            cap ? h("span", { class: "tl-fig-cap", "aria-hidden": "true" }, cap) : null);
+          img.addEventListener("error", function () { li.remove(); });
+          return li;
+        }))
+      : null;
+    rec.listen = listenButton(rec.id, tf(it, "title"), T.listen_entry(tf(it, "title")), "tl-listen");
     var cats = (it.categories || []).length
       ? h("div", { class: "tl-cats tl-x" }, it.categories.map(function (cid) {
           return h("span", { class: "tl-cat", style: "--c:" + catColor(cid) }, h("span", { class: "d" }), catLabel(cid));
@@ -953,8 +1015,10 @@
       : null;
     rec.full = h("button", { class: "tl-full", type: "button" }, T.full);
     rec.details = h("div", { class: "tl-details", id: detailsId },
+      logoBand,
       summary ? h("p", { class: "tl-summary" }, summary) : null,
       bullets,
+      figList,
       tags.length ? h("div", { class: "tl-tags" }, tags.map(function (t) { return h("span", { class: "tl-tag" }, t); })) : null,
       im, cats, links, rec.full);
 
@@ -962,7 +1026,7 @@
     rec.detailText = norm([summary].concat(highlights, tags, (it.categories || []).map(catLabel),
       (it.links || []).map(function (l) { return tf(l, "label"); })).join(" "));
 
-    var card = h("div", { class: "tl-card" }, head, rec.toggle, rec.details);
+    var card = h("div", { class: "tl-card" + (rec.listen ? " has-listen" : "") }, head, rec.listen, rec.toggle, rec.details);
     var marker = h("div", { class: "tl-marker", html: icon(it.kind) });
     // tabindex lets a jump from a highlight tile or the map move keyboard focus here
     rec.el = h("li", { class: "tl-item lvl-0", id: rec.id, tabindex: "-1", style: "--cat:" + color }, marker, card);
@@ -1455,6 +1519,9 @@
       var t = ev.target, r = recOf(t);
       if (!r) return;
       var touch = ev.detail !== 0 && lastPointer === "touch";
+      var fig = t.closest(".tl-fig-btn");
+      if (fig) { openFigure(r, +fig.getAttribute("data-fig"), fig); return; }
+      if (t.closest(".listen")) return;   // the narration (initNarration) handles it
       if (t.closest(".tl-full")) { hidePeek(); morphLevel(r, 2); updateExpandAll(); return; }
       if (t.closest(".tl-more")) { toggleCard(r, touch); return; }
       if (t.closest(".tl-head") && !t.closest("a, button")) {
@@ -2648,6 +2715,323 @@
   /* Everything that reads content out of data.js, re-run on a language swap.
      Anything rendered into a container here must also be in setLang()'s
      list of containers to empty. */
+  /* ------------------------------ NARRATION ------------------------------- */
+  /* Every card, the introduction, the player card, the rover and each section
+     can be read aloud. A listen button plays its clip (assets/audio, voiced
+     with ElevenLabs; tools/narration) in the page's language, and a small
+     player at the foot of the screen shows what is playing, with captions
+     whose words light up as they are said. The captions come from
+     assets/js/narration.js: each clip's cues [start, end, text], timed on the
+     pauses of the recording; inside a cue the words are timed by their length.
+     One clip plays at a time. The buttons, the speaking card and the player
+     follow the audio element's own events (syncListen), and a frame loop
+     moves the progress and the captions only while something plays. */
+  var NARR = (window.NARRATION && window.NARRATION.clips) || {};
+  var RING = '<svg class="listen-ring" viewBox="0 0 36 36" focusable="false"><circle class="listen-track" cx="18" cy="18" r="16"/><circle class="listen-prog" cx="18" cy="18" r="16" pathLength="100"/></svg>';
+  var np = { audio: null, key: "", lang: "", title: "", clip: null, el: null, btns: [], cue: -1, said: -1, words: [], raf: 0, origin: null, speaking: null };
+  var sectionListens = [];   // the buttons made once (sections, player card, rover), relabelled on a language change
+
+  function clipFor(key) { var c = NARR[key]; return c && c[LANG] ? c[LANG] : null; }
+  function clipSrc(key, lang) { return "assets/audio/" + key.replace(/^entry-/, "") + "." + lang + ".mp3"; }
+  function listenButton(key, title, label, cls, text) {
+    if (!clipFor(key)) return null;
+    return h("button", {
+      class: "listen" + (cls ? " " + cls : ""), type: "button", "data-clip": key, "data-title": title || "",
+      "aria-pressed": "false", "aria-label": label, title: text ? null : T.listen
+    },
+      h("span", { class: "listen-dot", "aria-hidden": "true",
+        html: RING + '<span class="listen-ico is-say">' + GLYPH.speaker + '</span><span class="listen-ico is-hold">' + GLYPH.pause + "</span>" }),
+      text ? h("span", { class: "listen-txt" }, text) : null);
+  }
+  function playing() { return !!(np.audio && np.key && !np.audio.paused && !np.audio.ended); }
+  function syncListen() {
+    var on = playing();
+    $$(".listen").forEach(function (b) {
+      var mine = !!np.key && b.getAttribute("data-clip") === np.key && np.lang === LANG;
+      b.classList.toggle("is-on", mine);
+      b.classList.toggle("is-playing", mine && on);
+      b.setAttribute("aria-pressed", mine && on ? "true" : "false");
+      if (!mine) b.style.removeProperty("--p");
+    });
+    np.btns = np.key ? $$('.listen[data-clip="' + np.key + '"]') : [];
+    var r = np.key ? recordById[np.key] : null;
+    if (np.speaking && np.speaking !== (r && r.el)) np.speaking.classList.remove("is-speaking");
+    np.speaking = r && on ? r.el : null;
+    if (np.speaking) np.speaking.classList.add("is-speaking");
+    if (np.el) {
+      np.el.classList.toggle("is-paused", !on);
+      var tg = np.el.querySelector(".np-toggle");
+      tg.setAttribute("aria-label", on ? T.np_pause : T.np_play);
+      tg.title = on ? T.np_pause : T.np_play;
+    }
+    if ("mediaSession" in navigator) { try { navigator.mediaSession.playbackState = on ? "playing" : (np.key ? "paused" : "none"); } catch (e) {} }
+  }
+  function toggleListen(btn) {
+    var key = btn.getAttribute("data-clip");
+    if (np.key === key && np.lang === LANG && np.audio) {
+      if (np.audio.paused || np.audio.ended) resumeListen(); else np.audio.pause();
+      return;
+    }
+    startListen(key, btn.getAttribute("data-title"), btn);
+  }
+  function resumeListen() {
+    if (!np.audio || !np.key) return;
+    if (np.audio.ended) np.audio.currentTime = 0;
+    var p = np.audio.play();
+    if (p && p.catch) p.catch(function () { stopListen(); });
+  }
+  function startListen(key, title, origin) {
+    var clip = clipFor(key);
+    if (!clip) return;
+    var a = np.audio || (np.audio = makeAudio());
+    a.pause();
+    np.key = key; np.lang = LANG; np.title = title || ""; np.clip = clip; np.origin = origin || null;
+    np.cue = -1; np.said = -1;
+    a.src = clipSrc(key, LANG);
+    showPlayer();
+    renderCue(clip.c[0] || null);
+    mediaSession();
+    resumeListen();
+    syncListen();
+  }
+  function stopListen() {
+    var had = !!np.key, back = np.el && np.el.contains(document.activeElement) ? np.origin : null;
+    np.key = ""; np.clip = null;
+    cancelAnimationFrame(np.raf);
+    if (np.audio) { np.audio.pause(); np.audio.removeAttribute("src"); try { np.audio.load(); } catch (e) {} }
+    hidePlayer();
+    syncListen();
+    // closed from the player: give the keyboard back to the button that started it
+    if (had && back && document.contains(back) && back.offsetParent) back.focus();
+  }
+  function makeAudio() {
+    var a = new Audio();
+    a.preload = "auto";
+    a.addEventListener("play", function () { syncListen(); loop(); });
+    a.addEventListener("pause", syncListen);
+    a.addEventListener("ended", function () {
+      syncListen();
+      tick();
+      setTimeout(function () { if (np.key && np.audio.ended) stopListen(); }, 1400);   // let the last line be read
+    });
+    a.addEventListener("error", function () { if (np.key && a.getAttribute("src")) stopListen(); });
+    return a;
+  }
+  function loop() {
+    cancelAnimationFrame(np.raf);
+    (function frame() {
+      if (!playing()) return;
+      tick();
+      np.raf = requestAnimationFrame(frame);
+    })();
+  }
+  /* progress of the buttons and the player, the current caption and how far
+     into it the voice has got */
+  function tick() {
+    if (!np.key || !np.clip) return;
+    var a = np.audio, d = (isFinite(a.duration) && a.duration) || np.clip.d || 1;
+    var t = a.ended ? d : a.currentTime, p = Math.max(0, Math.min(1, t / d)).toFixed(4);
+    np.btns.forEach(function (b) { b.style.setProperty("--p", p); });
+    if (np.el) np.el.style.setProperty("--p", p);
+    var cues = np.clip.c, i = 0;
+    while (i + 1 < cues.length && cues[i + 1][0] <= t + 0.04) i++;
+    if (i !== np.cue) { np.cue = i; renderCue(cues[i]); }
+    var c = cues[i];
+    if (!c || !np.words.length) return;
+    var f = a.ended ? 1 : Math.max(0, Math.min(1, (t - c[0]) / Math.max(0.2, c[1] - c[0])));
+    var chars = f * np.chars, n = 0;
+    while (n < np.words.length && np.words[n].end <= chars + 1) n++;
+    if (n !== np.said) {
+      np.said = n;
+      np.words.forEach(function (w, k) { w.el.classList.toggle("is-said", k < n); });
+    }
+  }
+  function renderCue(c) {
+    if (!np.el) return;
+    var cap = np.el.querySelector(".np-cap");
+    empty(cap);
+    np.words = []; np.chars = 0; np.said = -1;
+    if (!c) return;
+    var acc = 0;
+    String(c[2]).split(/\s+/).forEach(function (w, k) {
+      if (!w) return;
+      if (k) cap.appendChild(document.createTextNode(" "));
+      acc += w.length + (k ? 1 : 0);
+      var s = h("span", { class: "np-w" }, w);
+      cap.appendChild(s);
+      np.words.push({ el: s, end: acc });
+    });
+    np.chars = acc;
+    cap.classList.remove("is-new");
+    void cap.offsetWidth;   // restart the entrance of the new line
+    cap.classList.add("is-new");
+  }
+  function buildPlayer() {
+    var el = h("div", { class: "np", role: "region", "aria-label": T.np_label, hidden: "" },
+      h("button", { class: "np-toggle", type: "button",
+        html: '<span class="np-i is-hold">' + GLYPH.pause + '</span><span class="np-i is-go">' + GLYPH.play + "</span>" }),
+      h("div", { class: "np-body" },
+        h("div", { class: "np-top" },
+          h("span", { class: "np-eq", "aria-hidden": "true" }, h("i"), h("i"), h("i"), h("i")),
+          h("span", { class: "np-title" }),
+          h("span", { class: "np-voice" })),
+        h("p", { class: "np-cap", "aria-hidden": "true" })),
+      h("button", { class: "np-close", type: "button", html: GLYPH.close }),
+      h("span", { class: "np-bar", "aria-hidden": "true" }));
+    el.querySelector(".np-toggle").addEventListener("click", function () {
+      if (playing()) np.audio.pause(); else resumeListen();
+    });
+    el.querySelector(".np-close").addEventListener("click", stopListen);
+    document.body.appendChild(el);
+    return el;
+  }
+  function labelPlayer() {
+    if (!np.el) return;
+    np.el.setAttribute("aria-label", T.np_label);
+    var v = np.el.querySelector(".np-voice");
+    empty(v);
+    v.appendChild(document.createTextNode(T.np_voice));
+    v.appendChild(h("span", { class: "np-by" }, " · " + T.np_by));
+    var c = np.el.querySelector(".np-close");
+    c.setAttribute("aria-label", T.np_stop); c.title = T.np_stop;
+  }
+  function showPlayer() {
+    var el = np.el || (np.el = buildPlayer());
+    labelPlayer();
+    el.querySelector(".np-title").textContent = np.title;
+    clearTimeout(el.hideTimer);
+    if (el.hidden) {
+      el.hidden = false;
+      void el.offsetWidth;
+    }
+    el.classList.add("is-in");
+    document.documentElement.classList.add("np-open");
+    // its height, for what has to stay clear of it on a phone (styles.css .to-top)
+    document.documentElement.style.setProperty("--np-h", el.offsetHeight + "px");
+  }
+  function hidePlayer() {
+    var el = np.el;
+    if (!el || el.hidden) return;
+    el.classList.remove("is-in");
+    document.documentElement.classList.remove("np-open");
+    clearTimeout(el.hideTimer);
+    el.hideTimer = setTimeout(function () { if (!np.key) el.hidden = true; }, reduceMotion() ? 0 : 260);
+  }
+  // the operating system's media controls (lock screen, headset buttons)
+  function mediaSession() {
+    if (!("mediaSession" in navigator) || !window.MediaMetadata) return;
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({ title: np.title, artist: (DATA.profile || {}).name || "", album: T.np_label });
+      navigator.mediaSession.setActionHandler("play", resumeListen);
+      navigator.mediaSession.setActionHandler("pause", function () { if (np.audio) np.audio.pause(); });
+      navigator.mediaSession.setActionHandler("stop", stopListen);
+    } catch (e) {}
+  }
+  /* the buttons outside the timeline: one per section heading, and two under
+     the player card (the card itself, the rover behind the hero). The hero's
+     "Listen" (the introduction) is made with the call to action, renderHero. */
+  function initNarration() {
+    document.addEventListener("click", function (ev) {
+      var b = ev.target.closest && ev.target.closest(".listen");
+      if (!b) return;
+      ev.preventDefault();
+      toggleListen(b);
+    });
+    [["highlights", "#highlights"], ["timeline", "#timeline"], ["skills", "#skills"]].forEach(function (s) {
+      var h2 = $(s[1] + " .section-head h2");
+      var b = h2 && listenButton("section-" + s[0], h2.textContent, "", "section-listen");
+      if (!b) return;
+      var row = h("div", { class: "section-title" });
+      h2.parentNode.insertBefore(row, h2);
+      row.appendChild(h2);
+      row.appendChild(b);
+      sectionListens.push({ btn: b, heading: h2 });
+    });
+    var vis = $(".hero-visual");
+    if (vis) {
+      var card = listenButton("section-card", T.listen_card, T.listen_card, "btn btn-ghost btn-sm listen-text", T.listen_card);
+      var rover = listenButton("section-rover", T.listen_rover, T.listen_rover, "btn btn-ghost btn-sm listen-text", T.listen_rover);
+      if (card || rover) {
+        vis.appendChild(h("div", { class: "hero-listens" }, card, rover));
+        if (card) sectionListens.push({ btn: card, text: "listen_card" });
+        if (rover) sectionListens.push({ btn: rover, text: "listen_rover" });
+      }
+    }
+    labelListens();
+    // a background tab keeps playing, as any audio player would; leaving the page stops it
+    window.addEventListener("pagehide", function () { if (np.key) stopListen(); });
+  }
+  function labelListens() {
+    sectionListens.forEach(function (s) {
+      var b = s.btn, title, label;
+      if (s.heading) { title = s.heading.textContent; label = T.listen_section(title); b.title = T.listen; }
+      else { title = label = T[s.text]; var tx = b.querySelector(".listen-txt"); if (tx) tx.textContent = title; }
+      b.setAttribute("data-title", title);
+      b.setAttribute("aria-label", label);
+    });
+    labelPlayer();
+  }
+
+  /* ---------------------------- FIGURE VIEWER ----------------------------- */
+  /* A card's figure thumbnails open here, full size, with the caption and
+     the entry it belongs to; the arrows (and the arrow keys) step through
+     that card's figures. A modal <dialog>: Escape or the backdrop closes it,
+     and focus goes back to the thumbnail. */
+  var fv = { el: null, figs: [], i: 0, title: "" };
+  function openFigure(r, i, origin) {
+    var figs = (r.it.figures || []).filter(function (f) { return f && f.src; });
+    if (!figs.length) return;
+    var el = fv.el || (fv.el = buildViewer());
+    fv.figs = figs; fv.title = tf(r.it, "title"); fv.origin = origin;
+    showFigure(i, 0);
+    if (!el.open) el.showModal();
+  }
+  function buildViewer() {
+    var el = h("dialog", { class: "figv", "aria-labelledby": "figv-text" },
+      h("button", { class: "figv-close", type: "button", "aria-label": T.fig_close, title: T.fig_close, html: GLYPH.close }),
+      h("figure", { class: "figv-fig" },
+        h("div", { class: "figv-stage" }, h("img", { class: "figv-img", alt: "" })),
+        h("figcaption", { class: "figv-cap" },
+          h("span", { class: "figv-entry" }), h("span", { class: "figv-text", id: "figv-text" }))),
+      h("div", { class: "figv-nav" },
+        h("button", { class: "figv-prev", type: "button", "aria-label": T.fig_prev, title: T.fig_prev, html: GLYPH.prev }),
+        h("span", { class: "figv-count" }),
+        h("button", { class: "figv-next", type: "button", "aria-label": T.fig_next, title: T.fig_next, html: GLYPH.next })));
+    el.querySelector(".figv-close").addEventListener("click", function () { el.close(); });
+    el.querySelector(".figv-prev").addEventListener("click", function () { showFigure(fv.i - 1, -1); });
+    el.querySelector(".figv-next").addEventListener("click", function () { showFigure(fv.i + 1, 1); });
+    el.addEventListener("keydown", function (ev) {
+      if (fv.figs.length < 2) return;
+      if (ev.key === "ArrowLeft") { ev.preventDefault(); showFigure(fv.i - 1, -1); }
+      else if (ev.key === "ArrowRight") { ev.preventDefault(); showFigure(fv.i + 1, 1); }
+    });
+    // a click on the backdrop (the dialog box itself, outside its content) closes it
+    el.addEventListener("click", function (ev) { if (ev.target === el) el.close(); });
+    el.addEventListener("close", function () {
+      var o = fv.origin;
+      if (o && document.contains(o)) o.focus();
+    });
+    document.body.appendChild(el);
+    return el;
+  }
+  function showFigure(i, dir) {
+    var n = fv.figs.length, el = fv.el;
+    i = ((i % n) + n) % n;
+    fv.i = i;
+    var f = fv.figs[i], img = el.querySelector(".figv-img");
+    img.src = f.src;
+    img.alt = tf(f, "alt") || tf(f, "caption") || "";
+    el.querySelector(".figv-entry").textContent = fv.title;
+    el.querySelector(".figv-text").textContent = tf(f, "caption") || "";
+    el.querySelector(".figv-count").textContent = (i + 1) + " / " + n;
+    el.querySelector(".figv-nav").hidden = n < 2;
+    var stage = el.querySelector(".figv-stage");
+    stage.style.setProperty("--dir", dir || 0);
+    stage.classList.remove("is-new");
+    void stage.offsetWidth;
+    stage.classList.add("is-new");
+  }
+
   function renderAll() {
     renderHero();
     renderCard();
@@ -2674,6 +3058,7 @@
   initSpotlight();
   initGridGlow();
   initTerm();
+  initNarration();
   initChrome();
   // the page body was kept unpainted until now (html.app-pending in styles.css):
   // it appears already rendered, with no static-to-interactive swap or layout shift

@@ -7,17 +7,25 @@ This repository holds two kinds of material, under different terms.
    - the portfolio content in assets/js/data.js: profile, roles, timeline
      entries, ratings, skills and every other piece of text about the author;
    - the images in assets/images/ (the profile photo, the link-preview
-     image og-cover.png and any entry images);
+     image og-cover.png, any entry images and the figures in
+     assets/images/figures/), except the logos covered in section 2;
+   - the narration: the scripts in tools/narration/scripts.json, the audio
+     in assets/audio/ (generated with ElevenLabs' text-to-speech) and the
+     captions in assets/js/narration.js;
    - the blog posts in posts/ and the pages generated from them in blog/;
    - the "ecs" mark.
    None of it may be copied, republished or adapted without the author's
    written permission.
 
-2. Fonts: the self-hosted fonts in assets/fonts/ are under the SIL Open Font
+2. Logos: the logos in assets/images/logos/ are trademarks of their
+   respective organisations, shown only to identify where the author worked,
+   studied or took part. They are not covered by this licence.
+
+3. Fonts: the self-hosted fonts in assets/fonts/ are under the SIL Open Font
    License 1.1; see assets/fonts/LICENSE.txt.
 
-3. Everything else (the code: HTML, CSS, JavaScript and the build tools) is
-   under the MIT License below.
+4. Everything else (the code: HTML, CSS, JavaScript and the build tools,
+   including tools/narration/*.py) is under the MIT License below.
 
 --------------------------------------------------------------------------
 

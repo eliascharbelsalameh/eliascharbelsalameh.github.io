@@ -52,6 +52,17 @@
      image        (string)  "assets/images/yourphoto.jpg" (optional). Drop the
                             file in assets/images/. If it's missing, the card
                             simply shows no image and nothing breaks.
+     logo         (string or array)  The organisation's logo(s), shown on a
+                            white tile at the top of the opened card, e.g.
+                            "assets/images/logos/usek.webp" or a list of two or
+                            three for a joint lab (optional). Logos belong to
+                            their organisations (see LICENSE).
+     figures      (array)   Figures shown in the opened card, as thumbnails
+                            that open full size (optional), each
+                            { src:"assets/images/figures/…", caption:"…", alt:"…" }
+                            (+ caption_fr / alt_fr). `alt` describes the image
+                            for screen readers; `caption` is the short line
+                            under it.
      featured     (boolean) true stars the entry AND shows it as a tile in the
                             Highlights row at the top of the page. Keep it to
                             about 6: the row is only useful if it's selective.
@@ -96,6 +107,16 @@
    1. Put the image file in  assets/images/   (e.g. wro2025.jpg)
    2. Add  image: "assets/images/wro2025.jpg"  to that entry.
    That's it.
+
+   ---------------------------------------------------------------------------
+   THE LISTEN BUTTONS (spoken narration)
+   ---------------------------------------------------------------------------
+   Every card, and the intro, the player card, the rover and each section,
+   has a small listen button that reads it aloud, in English or French, with
+   captions. The audio is in assets/audio/ and its captions in
+   assets/js/narration.js, both made with tools/narration/ (see the README).
+   A card without a clip simply has no button. If you change a card's text,
+   `node tools/build.mjs` reminds you that its narration is out of date.
 
    Style note: the site avoids em dashes. Use a comma, a colon, parentheses
    or " · " instead.
@@ -186,6 +207,7 @@ window.PORTFOLIO = {
       title_fr: "IEEE RAS IAB Startups & Entrepreneurship (volontariat)",
       org: "IEEE Robotics and Automation Society",
       org_fr: "IEEE Robotics and Automation Society",
+      logo: "assets/images/logos/ieee-ras.webp",
       location: "Remote",
       location_fr: "À distance",
       start: "2026-07", end: "present",
@@ -205,6 +227,7 @@ window.PORTFOLIO = {
       title_fr: "Programme IEEE Young Professionals R8 LEAD 2.0",
       org: "IEEE Region 8",
       org_fr: "IEEE Région 8",
+      logo: "assets/images/logos/ieee-region-8.webp",
       location: "Remote",
       location_fr: "À distance",
       start: "2026-05", end: "2026-07",
@@ -237,6 +260,7 @@ window.PORTFOLIO = {
       title: "CIFRE PhD: Mixed AI / Control for Embedded Automotive Algorithms",
       title_fr: "Doctorat CIFRE : approches hybrides IA / automatique pour l'automobile embarquée",
       org: "Stellantis / IMS Bordeaux",
+      logo: ["assets/images/logos/stellantis.svg", "assets/images/logos/ims-bordeaux.webp"],
       location: "Talence, France",
       start: "2026-12", end: "present",
       kind: "research",
@@ -266,6 +290,7 @@ window.PORTFOLIO = {
       title: "R&D Engineer, Embedded AI & Control (CDD)",
       title_fr: "Ingénieur R&D, IA embarquée & automatique (CDD)",
       org: "ADERA",
+      logo: "assets/images/logos/adera.webp",
       location: "Bordeaux, France",
       start: "2026-09", end: "2026-11",
       kind: "experience",
@@ -291,6 +316,7 @@ window.PORTFOLIO = {
       title: "Teaching Assistant (vacataire), Linear Systems Dynamics (TP)",
       title_fr: "Chargé de TP (vacataire), dynamique des systèmes linéaires",
       org: "Université de Bordeaux",
+      logo: "assets/images/logos/universite-de-bordeaux.webp",
       location: "Talence, France",
       start: "2026-09", end: "present",
       kind: "experience",
@@ -328,6 +354,7 @@ window.PORTFOLIO = {
       title: "R&D Intern, Robotics & Intelligent Systems",
       title_fr: "Stagiaire R&D, robotique & systèmes intelligents",
       org: "OpenLab Stellantis–IMS–SANPSY",
+      logo: ["assets/images/logos/stellantis.svg", "assets/images/logos/ims-bordeaux.webp", "assets/images/logos/sanpsy.webp"],
       location: "Bordeaux, France",
       start: "2026-02", end: "2026-07",
       kind: "experience",
@@ -360,6 +387,7 @@ window.PORTFOLIO = {
       title_fr: "Commande coopérative de 6 robots en rendez-vous",
       org: "UTC, Control of Autonomous Cooperative Robots",
       org_fr: "UTC, Commande de robots coopératifs autonomes",
+      logo: "assets/images/logos/utc.svg",
       location: "Compiègne, France",
       start: "2025-11", end: "2026-01",
       kind: "project",
@@ -398,6 +426,7 @@ window.PORTFOLIO = {
       title: "M.Sc. · Complex Systems Eng.: Automation & Robotics of Intelligent Systems",
       title_fr: "M2 · Ingénierie des systèmes complexes : Automatique & Robotique des Systèmes Intelligents",
       org: "Université de Technologie de Compiègne (UTC)",
+      logo: "assets/images/logos/utc.svg",
       location: "Compiègne, France",
       start: "2025-09", end: "2026-09",
       kind: "education",
@@ -422,6 +451,7 @@ window.PORTFOLIO = {
       title_fr: "Calcul hyperdimensionnel pour la vision neuromorphique",
       org: "UTC, Research Project (lead)",
       org_fr: "UTC, projet de recherche (responsable)",
+      logo: "assets/images/logos/utc.svg",
       location: "Compiègne, France",
       start: "2025-09", end: "2026-01",
       kind: "research",
@@ -460,6 +490,7 @@ window.PORTFOLIO = {
       title_fr: "Responsable des juges, World Robot Olympiad (WRO) Liban 2025",
       org: "World Robot Olympiad Lebanon",
       org_fr: "World Robot Olympiad Liban",
+      logo: "assets/images/logos/wro.webp",
       location: "Lebanon",
       location_fr: "Liban",
       start: "2025-07",
@@ -485,6 +516,7 @@ window.PORTFOLIO = {
       title_fr: "Projet de fin d'études : SLAM sur Unitree AlienGo",
       org: "USEK, Robotics Department",
       org_fr: "USEK, Département de robotique",
+      logo: "assets/images/logos/usek.webp",
       location: "Jounieh, Lebanon",
       location_fr: "Jounieh, Liban",
       start: "2025-02", end: "2025-05",
@@ -509,6 +541,7 @@ window.PORTFOLIO = {
       title: "Machine Learning & Computer Vision Intern",
       title_fr: "Stagiaire en apprentissage automatique & vision par ordinateur",
       org: "inmind.ai academy",
+      logo: "assets/images/logos/inmind-ai.svg",
       location: "Mkalles, Lebanon",
       location_fr: "Mkalles, Liban",
       start: "2025-02", end: "2025-03",
@@ -539,6 +572,7 @@ window.PORTFOLIO = {
       title_fr: "Atelier ROS2 (IC2AI'25)",
       org: "IEEE Lebanon, Joint Chapter RA/IM/CS",
       org_fr: "IEEE Liban, Chapitre conjoint RA/IM/CS",
+      logo: "assets/images/logos/ieee.svg",
       location: "Lebanon",
       location_fr: "Liban",
       start: "2025-02",
@@ -552,6 +586,7 @@ window.PORTFOLIO = {
       title: "AI for Research and Insights - Gemini",
       title_fr: "L'IA pour la recherche et l'analyse - Gemini",
       org: "Coursera",
+      logo: "assets/images/logos/coursera.webp",
       location: "Online",
       location_fr: "En ligne",
       start: "2025",            // approximate date: set the real month here if you have it
@@ -565,6 +600,7 @@ window.PORTFOLIO = {
       title: "AI Fundamentals - Gemini",
       title_fr: "Fondamentaux de l'IA - Gemini",
       org: "Coursera",
+      logo: "assets/images/logos/coursera.webp",
       location: "Online",
       location_fr: "En ligne",
       start: "2025",            // approximate date: set the real month here if you have it
@@ -604,6 +640,7 @@ window.PORTFOLIO = {
       title: "Huawei ICT Innovation Competition: 3rd place, MECA region",
       title_fr: "Huawei ICT Innovation Competition : 3e place, région MECA",
       org: "Huawei",
+      logo: "assets/images/logos/huawei.webp",
       location: "MECA Region",
       location_fr: "Région MECA",
       start: "2024-09", end: "2024-12",
@@ -620,6 +657,7 @@ window.PORTFOLIO = {
       title: "Seeds for the Future: MECA Program",
       title_fr: "Seeds for the Future : programme MECA",
       org: "Huawei",
+      logo: "assets/images/logos/huawei.webp",
       location: "Uzbekistan / MECA",
       location_fr: "Ouzbékistan / MECA",
       start: "2024-08",
@@ -635,6 +673,7 @@ window.PORTFOLIO = {
       title: "AI Bootcamp",
       title_fr: "Bootcamp IA",
       org: "ZAKA AI",
+      logo: "assets/images/logos/zaka.webp",
       location: "Lebanon",
       location_fr: "Liban",
       start: "2024-06",end: "2024-07",
@@ -650,6 +689,7 @@ window.PORTFOLIO = {
       title: "Telecommunications Intern, RAN Capacity",
       title_fr: "Stagiaire télécommunications, capacité RAN",
       org: "Alfa Telecommunications",
+      logo: "assets/images/logos/alfa.webp",
       location: "Dekwaneh, Lebanon",
       location_fr: "Dekwaneh, Liban",
       start: "2024-07", end: "2024-08",
@@ -690,12 +730,30 @@ window.PORTFOLIO = {
       ],
       tags: ["Control", "Embedded", "Robotics"],
       tags_fr: ["Commande", "Embarqué", "Robotique"],
+      figures: [
+        { src: "assets/images/figures/self-balancing-robot/prototype.webp",
+          caption: "The finished prototype",
+          caption_fr: "Le prototype terminé",
+          alt: "Photo of the two-wheeled self-balancing robot: stacked plates on threaded rods, with the Arduino and the motor driver on the lower deck.",
+          alt_fr: "Photo du robot auto-équilibré à deux roues : des plateaux empilés sur des tiges filetées, avec l'Arduino et le pilote moteur sur l'étage du bas." },
+        { src: "assets/images/figures/self-balancing-robot/simscape-model.webp",
+          caption: "The Simscape model used to tune the PID controller",
+          caption_fr: "Le modèle Simscape utilisé pour régler le correcteur PID",
+          alt: "3D Simscape model of the robot: two yellow wheels under a chassis of plates and pillars.",
+          alt_fr: "Modèle 3D Simscape du robot : deux roues jaunes sous un châssis de plateaux et de piliers." },
+        { src: "assets/images/figures/self-balancing-robot/wiring.webp",
+          caption: "Wiring: Arduino Uno, motion sensor, motor driver and two DC motors",
+          caption_fr: "Câblage : Arduino Uno, capteur de mouvement, pilote moteur et deux moteurs à courant continu",
+          alt: "Wiring diagram connecting an Arduino Uno to a motion sensor on a breadboard, a motor driver board and two DC motors.",
+          alt_fr: "Schéma de câblage reliant un Arduino Uno à un capteur de mouvement sur une platine d'essai, une carte de pilotage moteur et deux moteurs à courant continu." }
+      ],
       links: [{ label: "GitHub", url: "https://github.com/eliascharbelsalameh/self-balancing-robot" }]
     },
     {
       title: "Martial-Arts Assistant on Pepper (HRI)",
       title_fr: "Assistant d'arts martiaux sur Pepper (IHR)",
       org: "USEK (GIN456)",
+      logo: "assets/images/logos/usek.webp",
       location: "Jounieh, Lebanon",
       location_fr: "Jounieh, Liban",
       start: "2024-09", end: "2025-01",
@@ -714,6 +772,18 @@ window.PORTFOLIO = {
       ],
       tags: ["HRI", "Social Robotics", "Pepper"],
       tags_fr: ["IHR", "Robotique sociale", "Pepper"],
+      figures: [
+        { src: "assets/images/figures/pepper-martial-arts/system-flowchart.webp",
+          caption: "How it works: Pepper takes a picture, a pose-estimation script judges the stance, and the result goes back to the robot",
+          caption_fr: "Le principe : Pepper prend une photo, un script d'estimation de pose juge la posture, et le résultat revient au robot",
+          alt: "Flowchart: a Choregraphe behaviour on Pepper triggers a picture, a Python listener fetches it over SFTP, and a pose-estimation script evaluates the stance and writes the result back.",
+          alt_fr: "Organigramme : un comportement Choregraphe sur Pepper déclenche une photo, un script Python la récupère par SFTP, et un script d'estimation de pose évalue la posture et renvoie le résultat." },
+        { src: "assets/images/figures/pepper-martial-arts/choregraphe-behaviour.webp",
+          caption: "The Choregraphe behaviour of the first two use cases",
+          caption_fr: "Le comportement Choregraphe des deux premiers cas d'usage",
+          alt: "Choregraphe behaviour diagram: a greeting, a skill-level assessment, then boxes for animated speech, images and a web view.",
+          alt_fr: "Diagramme de comportement Choregraphe : un accueil, une évaluation du niveau, puis des boîtes de parole animée, d'images et de vue web." }
+      ],
       links: [{ label: "GitHub", url: "https://github.com/eliascharbelsalameh/GIN456-Martial_Arts" }]
     },
     {
@@ -731,6 +801,18 @@ window.PORTFOLIO = {
       summary_fr: "Pilotage du développement d'une application web de chatbot RAG construite avec Streamlit.",
       tags: ["RAG", "LLM", "NLP", "Streamlit"],
       tags_fr: ["RAG", "LLM", "TALN", "Streamlit"],
+      figures: [
+        { src: "assets/images/figures/rag-chatbot/web-crawl-answer.webp",
+          caption: "An answer drawn from crawled web pages",
+          caption_fr: "Une réponse tirée de pages web explorées",
+          alt: "Screenshot of the Streamlit chat app, Amanda, listing the opportunities of USEK's international affairs office, beside a menu for the chat, logs, feedback, chunks and web crawl.",
+          alt_fr: "Capture de l'application de chat Streamlit, Amanda, qui liste les opportunités du bureau des relations internationales de l'USEK, à côté d'un menu pour le chat, les journaux, les retours, les fragments et l'exploration web." },
+        { src: "assets/images/figures/rag-chatbot/sourced-answers.webp",
+          caption: "Each answer cites its source document, with the tokens used and their cost",
+          caption_fr: "Chaque réponse cite son document source, avec les jetons utilisés et leur coût",
+          alt: "Dark-theme screenshot of the chat: each answer shows its source file, the tokens used and the cost, with feedback buttons.",
+          alt_fr: "Capture du chat en thème sombre : chaque réponse indique son fichier source, les jetons utilisés et le coût, avec des boutons de retour." }
+      ],
       links: [{ label: "GitHub", url: "https://github.com/eliascharbelsalameh/Chatbot_RAG_Webapp" }]
     },
     {
@@ -748,6 +830,18 @@ window.PORTFOLIO = {
       summary_fr: "Développement d'un classifieur TALN pour la prédiction d'émotions catégorielles.",
       tags: ["NLP", "Classification", "Deep Learning"],
       tags_fr: ["TALN", "Classification", "Apprentissage profond"],
+      figures: [
+        { src: "assets/images/figures/emotion-analysis/lstm-training.webp",
+          caption: "Loss and accuracy of the best LSTM over 30 epochs",
+          caption_fr: "Perte et précision du meilleur LSTM sur 30 époques",
+          alt: "Two line charts over 30 epochs: training and test loss falling, and training and test accuracy rising.",
+          alt_fr: "Deux courbes sur 30 époques : la perte d'entraînement et de test qui baisse, et la précision d'entraînement et de test qui monte." },
+        { src: "assets/images/figures/emotion-analysis/confusion-matrix.webp",
+          caption: "Confusion matrix over the six emotions",
+          caption_fr: "Matrice de confusion sur les six émotions",
+          alt: "Confusion matrix of the LSTM over anger, fear, joy, love, sadness and surprise, with most predictions on the diagonal.",
+          alt_fr: "Matrice de confusion du LSTM sur la colère, la peur, la joie, l'amour, la tristesse et la surprise, avec la plupart des prédictions sur la diagonale." }
+      ],
       links: [{ label: "GitHub", url: "https://github.com/eliascharbelsalameh/emotion_analysis" }]
     },
     {
@@ -755,6 +849,7 @@ window.PORTFOLIO = {
       title_fr: "Portfolio de modèles IA : vision & régression",
       org: "Academic USEK Projects",
       org_fr: "Projets académiques USEK",
+      logo: "assets/images/logos/usek.webp",
       location: "Lebanon",
       location_fr: "Liban",
       start: "2024-09", end: "2025-05",
@@ -779,6 +874,28 @@ window.PORTFOLIO = {
       ],
       tags: ["CNN", "Classification", "Regression", "Keras"],
       tags_fr: ["CNN", "Classification", "Régression", "Keras"],
+      figures: [
+        { src: "assets/images/figures/ai-model-portfolio/fashion-mnist-predictions.webp",
+          caption: "Fashion-MNIST: true (T) and predicted (P) classes",
+          caption_fr: "Fashion-MNIST : classes réelles (T) et prédites (P)",
+          alt: "Sixteen Fashion-MNIST clothing images, each labelled with its true and its predicted class.",
+          alt_fr: "Seize images de vêtements Fashion-MNIST, chacune avec sa classe réelle et sa classe prédite." },
+        { src: "assets/images/figures/ai-model-portfolio/animals-10-confusion-matrix.webp",
+          caption: "Animals-10: the validation confusion matrix",
+          caption_fr: "Animals-10 : la matrice de confusion en validation",
+          alt: "Confusion matrix over the ten Animals-10 classes, with most predictions on the diagonal.",
+          alt_fr: "Matrice de confusion sur les dix classes d'Animals-10, avec la plupart des prédictions sur la diagonale." },
+        { src: "assets/images/figures/ai-model-portfolio/cats-dogs-training.webp",
+          caption: "Cats vs dogs: loss and accuracy over 50 epochs",
+          caption_fr: "Chats contre chiens : perte et précision sur 50 époques",
+          alt: "Line chart over 50 epochs: training and validation loss falling while accuracy rises.",
+          alt_fr: "Courbes sur 50 époques : la perte d'entraînement et de validation baisse pendant que la précision monte." },
+        { src: "assets/images/figures/ai-model-portfolio/function-approximation.webp",
+          caption: "Function approximation: the network's output (orange) over the target (blue)",
+          caption_fr: "Approximation de fonction : la sortie du réseau (orange) sur la cible (bleu)",
+          alt: "Line chart where the network's output curve almost exactly overlaps the target function.",
+          alt_fr: "Courbe où la sortie du réseau se superpose presque exactement à la fonction cible." }
+      ],
       links: [
         { label: "Fashion-MNIST", url: "https://github.com/eliascharbelsalameh/Fashion_MNIST-AI" },
         { label: "Animals-10", url: "https://github.com/eliascharbelsalameh/animals-10_AI" },
@@ -790,6 +907,7 @@ window.PORTFOLIO = {
       title: "Chair, IEEE USEK Student Branch",
       title_fr: "Président, IEEE USEK Student Branch",
       org: "IEEE",
+      logo: "assets/images/logos/ieee.svg",
       location: "Jounieh, Lebanon",
       location_fr: "Jounieh, Liban",
       start: "2024-12", end: "2025-07",
@@ -819,6 +937,7 @@ window.PORTFOLIO = {
       title_fr: "Assistant d'enseignement et de recherche",
       org: "USEK, Electrical & Electronics Eng.",
       org_fr: "USEK, Génie électrique & électronique",
+      logo: "assets/images/logos/usek.webp",
       location: "Jounieh, Lebanon",
       location_fr: "Jounieh, Liban",
       start: "2023-09", end: "2025-06",
@@ -844,6 +963,7 @@ window.PORTFOLIO = {
       title: "Installing Solar PV Systems for Residential Use",
       title_fr: "Installation de systèmes photovoltaïques résidentiels",
       org: "Apave",
+      logo: "assets/images/logos/apave.webp",
       location: "Lebanon",
       location_fr: "Liban",
       start: "2023-06",
@@ -895,6 +1015,7 @@ window.PORTFOLIO = {
       title: "Vice Chair, IEEE USEK Student Branch",
       title_fr: "Vice-président, IEEE USEK Student Branch",
       org: "IEEE",
+      logo: "assets/images/logos/ieee.svg",
       location: "Jounieh, Lebanon",
       location_fr: "Jounieh, Liban",
       start: "2023-12", end: "2024-12",
@@ -925,6 +1046,7 @@ window.PORTFOLIO = {
       title: "Treasurer, IEEE USEK Student Branch",
       title_fr: "Trésorier, IEEE USEK Student Branch",
       org: "IEEE",
+      logo: "assets/images/logos/ieee.svg",
       location: "Jounieh, Lebanon",
       location_fr: "Jounieh, Liban",
       start: "2022-12", end: "2023-12",
@@ -957,6 +1079,7 @@ window.PORTFOLIO = {
       title: "B.E., Electrical & Electronics Engineering",
       title_fr: "Diplôme d'ingénieur, génie électrique & électronique",
       org: "Holy Spirit University of Kaslik (USEK)",
+      logo: "assets/images/logos/usek.webp",
       location: "Jounieh, Lebanon",
       location_fr: "Jounieh, Liban",
       start: "2021-09", end: "2026-08",
@@ -985,6 +1108,7 @@ window.PORTFOLIO = {
       title: "French & Lebanese Double Baccalaureate: General Sciences",
       title_fr: "Double baccalauréat franco-libanais : sciences générales",
       org: "Collège Saint Joseph Antoura (CSJA), AEFE",
+      logo: "assets/images/logos/aefe.webp",
       location: "Antoura, Lebanon",
       location_fr: "Antoura, Liban",
       start: "2006-09", end: "2021-06",

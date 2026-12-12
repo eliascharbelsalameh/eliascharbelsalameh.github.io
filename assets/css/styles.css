@@ -1479,6 +1479,194 @@ body::before {
   }
 }
 
+/* ------------------------------ Narration --------------------------------- */
+/* The listen buttons (app.js listenButton): a speaker in a ring. While its
+   clip plays, the ring fills with the progress (--p, 0 to 1) and the speaker
+   turns into a pause. A card's button takes its category's colour. */
+.listen {
+  --p: 0; --lc: var(--accent);
+  position: relative; display: inline-grid; place-items: center; flex: none;
+  width: 32px; height: 32px; padding: 0; border-radius: 999px; cursor: pointer;
+  color: var(--text-muted); background: var(--surface); border: 1px solid var(--border-strong);
+  transition: color .15s, border-color .15s, background-color .15s, transform .15s var(--ease);
+}
+.listen:hover { color: var(--lc); border-color: color-mix(in srgb, var(--lc) 45%, var(--border)); }
+.listen:active { transform: scale(.94); transition-duration: .06s; }
+.listen.is-on { color: var(--lc); border-color: transparent; background: color-mix(in srgb, var(--lc) 9%, var(--surface)); }
+.listen-dot { position: relative; display: grid; place-items: center; width: 30px; height: 30px; flex: none; }
+.listen-ring { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg; overflow: visible; pointer-events: none; }
+.listen-ring circle { fill: none; stroke-width: 2.2; opacity: 0; transition: opacity .2s; }
+.listen-track { stroke: color-mix(in srgb, var(--lc) 20%, transparent); }
+.listen-prog { stroke: var(--lc); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--p) * 100); }
+.listen.is-on .listen-ring circle { opacity: 1; }
+.listen-ico { position: absolute; inset: 0; display: grid; place-items: center; transition: opacity .15s, transform .22s var(--ease-out); }
+.listen-ico svg { width: 16px; height: 16px; stroke-width: 2; }
+.listen-ico.is-hold, .listen.is-playing .listen-ico.is-say { opacity: 0; transform: scale(.55); }
+.listen.is-playing .listen-ico.is-hold { opacity: 1; transform: none; }
+/* the text versions (the hero's "Listen", "About this card", "About the robot") */
+.listen.listen-text {
+  display: inline-flex; align-items: center; width: auto; height: auto; gap: .45rem;
+  padding: .45rem 1.05rem .45rem .55rem; color: var(--text); background: transparent; border: 1.5px solid var(--border-strong);
+}
+.listen.listen-text.btn-sm { padding: .3rem .85rem .3rem .45rem; }
+.listen.listen-text:hover { background: var(--surface-2); color: var(--text); }
+.listen.listen-text.is-on { color: var(--text); background: color-mix(in srgb, var(--lc) 7%, transparent); border-color: color-mix(in srgb, var(--lc) 50%, var(--border-strong)); }
+.listen-text .listen-dot { color: var(--lc); }
+.listen-text .listen-dot { width: 22px; height: 22px; }
+.listen-text .listen-ico svg { width: 14px; height: 14px; }
+.hero-listens { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+/* a section heading and its button, on one line */
+.section-title { display: flex; align-items: center; gap: .3rem .8rem; flex-wrap: wrap; }
+.section-listen { width: 34px; height: 34px; }
+
+/* on a card: top right, in the category's colour; in the list view, its own column */
+.tl-listen { --lc: color-mix(in srgb, var(--cat) var(--ink-mix), var(--text)); position: absolute; top: .7rem; right: .75rem; z-index: 1; }
+.tl-card.has-listen .tl-head { padding-right: 2.4rem; }
+.view-list .tl-card.has-listen { grid-template-columns: minmax(0, 1fr) auto auto; }
+.view-list .tl-card.has-listen .tl-head { padding-right: 0; }
+.view-list .tl-listen { position: static; }
+/* narrow phones stack the list row (Responsive): the button goes back to the corner */
+@media (max-width: 400px) {
+  .view-list .tl-card.has-listen { grid-template-columns: minmax(0, 1fr); }
+  .view-list .tl-card.has-listen .tl-head { padding-right: 2.4rem; }
+  .view-list .tl-listen { position: absolute; }
+}
+/* the card being read aloud is ringed in its colour */
+.tl-item.is-speaking .tl-card { border-color: color-mix(in srgb, var(--cat) 60%, var(--border-strong)); box-shadow: var(--shadow-sm); }
+
+/* The player: what is playing, its captions (the word being said and the
+   ones before it in full colour) and the controls; at the foot of the
+   screen, clear of the back-to-top button, while a narration is on. */
+.np {
+  --p: 0; --np-gap: clamp(1rem, 3vw, 2rem);
+  position: fixed; z-index: 45; left: var(--np-gap); bottom: var(--np-gap);
+  width: min(28rem, calc(100vw - 2 * var(--np-gap) - 56px));
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .75rem;
+  padding: .7rem .65rem .85rem .75rem; border-radius: 14px; overflow: hidden;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2);
+  border: 1px solid var(--border-strong); box-shadow: var(--shadow-md);
+  opacity: 0; transform: translateY(16px) scale(.98);
+  transition: opacity .22s var(--ease), transform .32s var(--ease-out);
+}
+.np.is-in { opacity: 1; transform: none; }
+.np[hidden] { display: none; }
+.np-toggle {
+  position: relative; display: grid; place-items: center; width: 42px; height: 42px; flex: none;
+  border-radius: 999px; border: 0; cursor: pointer; background: var(--accent); color: var(--accent-ink);
+  transition: transform .15s var(--ease);
+}
+.np-toggle:active { transform: scale(.94); }
+.np-i { position: absolute; inset: 0; display: grid; place-items: center; transition: opacity .15s; }
+.np-i svg { width: 18px; height: 18px; }
+.np-i.is-go, .np.is-paused .np-i.is-hold { opacity: 0; }
+.np.is-paused .np-i.is-go { opacity: 1; }
+.np-body { min-width: 0; }
+.np-top { display: flex; align-items: center; gap: .45rem; min-width: 0; font-family: var(--font-mono); font-size: var(--fs-micro); color: var(--text-muted); }
+.np-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; color: var(--text); }
+.np-voice { flex: none; }
+@media (max-width: 560px) { .np-by { display: none; } }
+/* phones: the player takes the width of the screen, and the back-to-top
+   button steps up above it while it's there */
+@media (max-width: 480px) {
+  .np { --np-gap: .75rem; left: var(--np-gap); right: var(--np-gap); width: auto; }
+  html.np-open .to-top { bottom: calc(.75rem + var(--np-h, 5.5rem) + .6rem); }
+  .to-top { transition: bottom .25s var(--ease-out); }
+}
+.np-cap {
+  margin: .3rem 0 0; min-height: 2.9em; font-size: var(--fs-ui); line-height: 1.45; color: var(--text-muted);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.np-w { transition: color .18s; }
+.np-w.is-said { color: var(--text); }
+.np-cap.is-new { animation: np-line .35s var(--ease-out); }
+@keyframes np-line { from { opacity: 0; transform: translateY(5px); } }
+.np-close {
+  display: grid; place-items: center; width: 34px; height: 34px; align-self: start; flex: none;
+  border-radius: 999px; cursor: pointer; color: var(--text-muted); background: transparent; border: 1px solid transparent;
+}
+.np-close:hover { color: var(--text); background: var(--surface-2); border-color: var(--border); }
+.np-close svg { width: 16px; height: 16px; }
+.np-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: color-mix(in srgb, var(--accent) 16%, transparent); }
+.np-bar::after { content: ""; position: absolute; inset: 0; background: var(--accent); transform-origin: 0 50%; transform: scaleX(var(--p)); }
+/* a small level meter, moving only while a narration plays */
+.np-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 11px; flex: none; }
+.np-eq i { width: 3px; height: 100%; border-radius: 2px; background: var(--accent); transform-origin: 50% 100%; transform: scaleY(.35); }
+@media (prefers-reduced-motion: no-preference) {
+  .np:not(.is-paused) .np-eq i { animation: np-eq .8s ease-in-out infinite alternate; }
+  .np-eq i:nth-child(2) { animation-delay: -.45s; }
+  .np-eq i:nth-child(3) { animation-delay: -.2s; }
+  .np-eq i:nth-child(4) { animation-delay: -.65s; }
+}
+@keyframes np-eq { from { transform: scaleY(.3); } to { transform: scaleY(1); } }
+
+/* ---------------------------- Logos and figures --------------------------- */
+/* the organisation's logo(s) open the full card, on white tiles that read in
+   both themes; figures follow the bullets as thumbnails that open full size */
+.tl-logos { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 .85rem; }
+.tl-logo {
+  display: inline-grid; place-items: center; height: 46px; padding: 7px 12px;
+  border-radius: 9px; background: #fff; border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+}
+.tl-logo img { height: 30px; width: auto; max-width: 150px; object-fit: contain; }
+.tl-figs { list-style: none; margin: .9rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: .65rem; }
+.tl-fig { min-width: 0; }
+.tl-fig-btn {
+  position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; padding: 6px; overflow: hidden;
+  border-radius: var(--radius-sm); background: #fff; border: 1px solid var(--border); cursor: zoom-in;
+  transition: border-color .15s, box-shadow .15s;
+}
+.tl-fig-btn:hover { border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
+.tl-fig-btn img { width: 100%; height: 100%; object-fit: contain; transition: transform .4s var(--ease-out); }
+.tl-fig-btn:hover img { transform: scale(1.045); }
+.tl-fig-zoom {
+  position: absolute; right: 6px; bottom: 6px; display: grid; place-items: center; width: 26px; height: 26px;
+  border-radius: 999px; background: rgba(11, 18, 32, .72); color: #fff; opacity: 0; transition: opacity .15s;
+}
+.tl-fig-zoom svg { width: 15px; height: 15px; }
+.tl-fig-btn:hover .tl-fig-zoom, .tl-fig-btn:focus-visible .tl-fig-zoom { opacity: 1; }
+.tl-fig-cap {
+  margin-top: .35rem; font-size: var(--fs-meta); line-height: 1.35; color: var(--text-muted);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+/* they arrive with the full card: the logos, then the figures, one after another */
+@media (prefers-reduced-motion: no-preference) {
+  .tl-item.lvl-2 .tl-logo { animation: media-in .45s var(--ease-out) both; }
+  .tl-item.lvl-2 .tl-fig { animation: media-in .5s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 70ms + 120ms); }
+  .tl-logo:nth-child(2) { animation-delay: 60ms; }
+  .tl-logo:nth-child(3) { animation-delay: 120ms; }
+  .tl-fig:nth-child(2) { --i: 1; } .tl-fig:nth-child(3) { --i: 2; } .tl-fig:nth-child(4) { --i: 3; }
+}
+@keyframes media-in { from { opacity: 0; transform: translateY(8px) scale(.97); } }
+
+/* the figure viewer (app.js openFigure): a modal dialog, the figure on white */
+.figv {
+  width: min(70rem, calc(100vw - 2rem)); max-width: none; max-height: calc(100dvh - 2rem); padding: 0;
+  border: 0; border-radius: 14px; overflow: hidden;
+  background: var(--surface); color: var(--text); box-shadow: var(--shadow-lift);
+}
+.figv[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; animation: figv-in .3s var(--ease-out); }
+.figv::backdrop { background: rgba(8, 12, 22, .72); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+@keyframes figv-in { from { opacity: 0; transform: translateY(12px) scale(.97); } }
+.figv-fig { margin: 0; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.figv-stage { min-height: 0; display: grid; place-items: center; padding: 1rem 3.2rem; background: #fff; }
+.figv-img { max-width: 100%; max-height: calc(100dvh - 13rem); object-fit: contain; }
+.figv-stage.is-new .figv-img { animation: figv-step .35s var(--ease-out); }
+@keyframes figv-step { from { opacity: 0; transform: translateX(calc(var(--dir, 0) * 28px)); } }
+.figv-cap { display: grid; gap: .2rem; padding: .85rem 1.2rem .3rem; }
+.figv-entry { font-family: var(--font-mono); font-size: var(--fs-micro); font-weight: 600; color: var(--text-muted); }
+.figv-text { font-size: var(--fs-ui); line-height: 1.45; }
+.figv-nav { display: flex; align-items: center; justify-content: center; gap: .8rem; padding: .35rem 1rem .9rem; }
+.figv-nav[hidden] { display: none; }
+.figv-count { min-width: 3.5em; text-align: center; font-family: var(--font-mono); font-size: var(--fs-meta); color: var(--text-muted); }
+.figv-close, .figv-prev, .figv-next {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; cursor: pointer;
+  color: var(--text); background: var(--surface); border: 1.5px solid var(--border-strong);
+}
+.figv-close:hover, .figv-prev:hover, .figv-next:hover { background: var(--surface-2); }
+.figv-close svg, .figv-prev svg, .figv-next svg { width: 18px; height: 18px; }
+.figv-close { position: absolute; top: .6rem; right: .6rem; z-index: 2; }
+
 /* Reduced motion: nothing travels, tilts or flips. What carries meaning stays,
    as a change of colour or opacity: the open/close of a card and its preview
    fade, the chevrons still point the right way, the pulse on a card you jumped
@@ -1505,6 +1693,15 @@ body::before {
   /* the mirror just fades in; its lit bar and band are there, not drawn */
   .mirror.is-in:not(.is-leaving) { animation: fade-in .15s ease-out; }
   .mirror-band, .mirror-mark.is-focus, .mirror-mark.is-point.is-focus { animation: none; }
+  /* the narration and the figures: they fade, nothing slides or zooms */
+  .listen, .listen-ico, .np-toggle { transition: none; }
+  .listen:active, .np-toggle:active { transform: none; }
+  .listen-ico.is-hold, .listen.is-playing .listen-ico.is-say { transform: none; }
+  .np { transform: none; transition: opacity .15s; }
+  .np-cap.is-new { animation: fade-in .2s ease-out; }
+  .tl-fig-btn img, .tl-fig-btn:hover img { transition: none; transform: none; }
+  .figv[open] { animation: fade-in .15s ease-out; }
+  .figv-stage.is-new .figv-img { animation: fade-in .15s ease-out; }
 }
 @keyframes fade-in { from { opacity: 0; } }
 
@@ -1514,6 +1711,9 @@ body::before {
   .hero-explore, .site-nav a, .search { min-height: 44px; }
   .theme-toggle, .menu-toggle, .lang-toggle { height: 44px; min-width: 44px; }
   .seg-ico { width: 44px; }
+  .listen:not(.listen-text) { width: 40px; height: 40px; }
+  .tl-listen { top: .5rem; right: .5rem; }
+  .np-close { width: 44px; height: 44px; }
 }
 
 /* ----------------------------- Responsive --------------------------------- */
@@ -1722,6 +1922,11 @@ html[data-theme="dark"].splash-on .splash {
   .hero-fx, .grid-glow, body::before { display: none !important; }
   .section-head h2, .footer-cta h2 { clip-path: none !important; animation: none !important; }
   .term-open-wrap, .copy-btn { display: none !important; }
+  .listen, .np, .hero-listens, .figv, .tl-fig-zoom { display: none !important; }
+  .tl-card.has-listen .tl-head { padding-right: 0; }
+  .tl-figs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .tl-logo, .tl-fig-btn { box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tl-logo, .tl-fig { animation: none !important; }
   .settle-y, .settle-end, .settle-band, .settle-ts, .settle-lbl-ts { animation: none !important; stroke-dasharray: none !important; }
   .tl-item { transform: none !important; transition: none !important; }
   /* cards print flat and fully there, wherever the scroll-linked rise stood */

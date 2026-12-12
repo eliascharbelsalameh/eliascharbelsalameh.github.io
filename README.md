@@ -543,12 +543,52 @@ layout stops a French version later.
 
 ---
 
+## 7. Logos, figures and narration
+
+**Logos and figures.** An entry can show its organisation's logo(s) and some
+figures when it's opened in full (`logo` and `figures` in `data.js`, documented
+at the top of that file). Logos live in `assets/images/logos/` (about 130 px
+tall, WebP or SVG, transparent or white background: they sit on a white tile in
+both themes); figures in `assets/images/figures/<entry>/` (WebP, at most 1200 px
+wide). A figure's thumbnail opens it full size, with its caption, in a viewer
+that steps through that entry's figures (arrow keys, Escape to close).
+
+**Narration.** Every card, the introduction, the player card, the rover and
+each section has a listen button that reads it aloud in English or French, with
+captions whose words light up as they're said; one clip plays at a time, in a
+small player at the foot of the screen. The voices are AI voices made with
+[ElevenLabs](https://elevenlabs.io) (the player says so): Alice
+(`eleven_multilingual_v2`) in English and Léa (`eleven_v4`) in French.
+
+| Where | What |
+|---|---|
+| `tools/narration/scripts.json` | what each clip says (cards by entry id, then `section-…`), and the voices |
+| `assets/audio/` | the clips, `<key>.<lang>.mp3` (mono, 64 kb/s, same loudness) |
+| `assets/js/narration.js` | generated: each clip's length and caption timings |
+| `tools/narration/process.py` | turns the recordings into the two above |
+
+To change or add a clip: edit its text in `scripts.json`, record it again with
+the same voice and model, save it as `<folder>/<key>.<lang>.mp3` (the key is the
+entry id, as in the page's `#entry-…` links), then run (Python 3 with numpy and
+scipy, and ffmpeg):
+
+```powershell
+python tools/narration/process.py <folder>
+```
+
+Clips you don't re-record are kept. A card without a clip simply has no listen
+button, and `node tools/build.mjs` warns about it, and about any card whose text
+changed after its clip was recorded.
+
+---
+
 ## License
 
 The code (HTML, CSS, JavaScript, build tools) is MIT-licensed. The personal
 content is all rights reserved: the portfolio text in `assets/js/data.js`, the
-images in `assets/images/`, the blog posts and the "ecs" mark. The fonts keep
-their own SIL Open Font License. Details in [`LICENSE`](LICENSE).
+images in `assets/images/`, the narration (scripts and audio), the blog posts
+and the "ecs" mark. The organisations' logos belong to their owners. The fonts
+keep their own SIL Open Font License. Details in [`LICENSE`](LICENSE).
 
 Problem reports are welcome; see [`CONTRIBUTING.md`](.github/CONTRIBUTING.md),
 the [security policy](.github/SECURITY.md) and the
@@ -567,16 +607,19 @@ portfolio/
 │   │   └── blog.css        # blog reading layout
 │   ├── js/
 │   │   ├── data.js         # ← YOUR CONTENT lives here
-│   │   ├── app.js          # renders + filters + the terminal (rarely edited)
+│   │   ├── app.js          # renders + filters + the terminal + the narration (rarely edited)
+│   │   ├── narration.js    # generated: the listen buttons' clip lengths and captions
 │   │   ├── rover.js        # the hero's robot: A* + MPC + lidar mapping (standalone)
 │   │   └── site.js         # theme toggle and grid light on the blog and 404 pages
+│   ├── audio/              # the narration clips, <key>.<lang>.mp3
 │   ├── fonts/              # Roboto + Roboto Mono (self-hosted) + LICENSE.txt
-│   └── images/             # entry images, profile.jpg, og-cover.png
+│   └── images/             # entry images, profile.jpg, og-cover.png, logos/, figures/
 ├── posts/                  # ← YOUR BLOG POSTS (Markdown)
 ├── blog/                   # generated: post pages, listing, feed.xml
 ├── tools/
 │   ├── build.mjs           # node tools/build.mjs: blog + static copy + sitemap
-│   └── og-cover.html       # source of the link-preview image
+│   ├── og-cover.html       # source of the link-preview image
+│   └── narration/          # the narration scripts, and the tool that makes the audio files
 ├── .github/
 │   ├── workflows/          # the "generated files up to date" check
 │   ├── ISSUE_TEMPLATE/     # the "Report a problem" form
