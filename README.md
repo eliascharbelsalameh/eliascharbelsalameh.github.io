@@ -551,7 +551,11 @@ at the top of that file). Logos live in `assets/images/logos/` (about 130 px
 tall, WebP or SVG, transparent or white background: they sit on a white tile in
 both themes); figures in `assets/images/figures/<entry>/` (WebP, at most 1200 px
 wide). A figure's thumbnail opens it full size, with its caption, in a viewer
-that steps through that entry's figures (arrow keys, Escape to close).
+that steps through that entry's figures (arrow keys, Escape to close). A figure
+can also be a short animation: give it a `video` (MP4, H.264, no sound, a few
+hundred KB at most) and keep `src` as its still. The thumbnail then shows a play
+badge, and the viewer plays it muted and looping, with controls (under "reduce
+motion" it waits on the still until you press play).
 
 **Narration.** Every card, the introduction, the player card, the rover and
 each section has a listen button that reads it aloud in English or French, with

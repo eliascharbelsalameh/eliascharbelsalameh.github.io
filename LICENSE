@@ -8,7 +8,10 @@ This repository holds two kinds of material, under different terms.
      entries, ratings, skills and every other piece of text about the author;
    - the images in assets/images/ (the profile photo, the link-preview
      image og-cover.png, any entry images and the figures in
-     assets/images/figures/), except the logos covered in section 2;
+     assets/images/figures/), except the logos covered in section 2 and the
+     figures in assets/images/figures/quadcopter-backstepping/, which come
+     from the Quadcopter_Backstepping_Control repository and keep its MIT
+     License;
    - the narration: the scripts in tools/narration/scripts.json, the audio
      in assets/audio/ (generated with ElevenLabs' text-to-speech) and the
      captions in assets/js/narration.js;

@@ -74,7 +74,7 @@
       listen_card: "About this card", listen_rover: "About the robot",
       np_label: "Narration", np_play: "Play", np_pause: "Pause", np_stop: "Stop the narration",
       np_voice: "AI voice", np_by: "ElevenLabs", np_intro: "Introduction",
-      figs_label: "Figures", fig_enlarge: "Enlarge the figure:", fig_close: "Close",
+      figs_label: "Figures", fig_enlarge: "Enlarge the figure:", fig_play: "Play the animation:", fig_close: "Close",
       fig_prev: "Previous figure", fig_next: "Next figure",
       months: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
       shown: function (a, b) { return a + " of " + b + " shown"; }
@@ -141,7 +141,7 @@
       listen_card: "À propos de cette carte", listen_rover: "À propos du robot",
       np_label: "Narration", np_play: "Lecture", np_pause: "Pause", np_stop: "Arrêter la narration",
       np_voice: "Voix IA", np_by: "ElevenLabs", np_intro: "Introduction",
-      figs_label: "Figures", fig_enlarge: "Agrandir la figure :", fig_close: "Fermer",
+      figs_label: "Figures", fig_enlarge: "Agrandir la figure :", fig_play: "Lire l'animation :", fig_close: "Fermer",
       fig_prev: "Figure précédente", fig_next: "Figure suivante",
       months: ["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."],
       shown: function (a, b) { return a + " sur " + b + " affichées"; }
@@ -986,16 +986,17 @@
           return tile;
         }))
       : null;
-    // figures: thumbnails that open full size in the figure viewer (openFigure)
+    // figures: thumbnails that open full size in the figure viewer (openFigure);
+    // an animation shows its still here, with a play badge, and plays there
     var figs = (it.figures || []).filter(function (f) { return f && f.src; });
     var figList = figs.length
       ? h("ul", { class: "tl-figs tl-x", "aria-label": T.figs_label }, figs.map(function (f, i) {
           var cap = tf(f, "caption") || "";
           var img = h("img", { src: f.src, alt: tf(f, "alt") || cap, loading: "lazy", decoding: "async" });
           var li = h("li", { class: "tl-fig" },
-            h("button", { class: "tl-fig-btn", type: "button", "data-fig": String(i) },
-              h("span", { class: "sr-only" }, T.fig_enlarge + " "), img,
-              h("span", { class: "tl-fig-zoom", html: GLYPH.zoom })),
+            h("button", { class: "tl-fig-btn" + (f.video ? " is-video" : ""), type: "button", "data-fig": String(i) },
+              h("span", { class: "sr-only" }, (f.video ? T.fig_play : T.fig_enlarge) + " "), img,
+              h("span", { class: "tl-fig-zoom", html: f.video ? GLYPH.play : GLYPH.zoom })),
             cap ? h("span", { class: "tl-fig-cap", "aria-hidden": "true" }, cap) : null);
           img.addEventListener("error", function () { li.remove(); });
           return li;
@@ -1009,8 +1010,8 @@
       : null;
     var links = (it.links || []).length
       ? h("div", { class: "tl-links tl-x" }, it.links.map(function (l) {
-          // "#…" links jump within the page, so they stay in this tab
-          return iconLink("tl-link", l.url, linkIcon(l), tf(l, "label") || l.url, String(l.url).charAt(0) !== "#");
+          // "#…" links jump within the page and "mailto:" opens the mail app, so both stay in this tab
+          return iconLink("tl-link", l.url, linkIcon(l), tf(l, "label") || l.url, !/^(#|mailto:)/.test(String(l.url)));
         }))
       : null;
     rec.full = h("button", { class: "tl-full", type: "button" }, T.full);
@@ -2976,7 +2977,9 @@
   /* A card's figure thumbnails open here, full size, with the caption and
      the entry it belongs to; the arrows (and the arrow keys) step through
      that card's figures. A modal <dialog>: Escape or the backdrop closes it,
-     and focus goes back to the thumbnail. */
+     and focus goes back to the thumbnail. A figure with a `video` plays it,
+     muted and looping, with the browser's controls to pause it; under
+     reduced motion it waits on its still for the play button. */
   var fv = { el: null, figs: [], i: 0, title: "" };
   function openFigure(r, i, origin) {
     var figs = (r.it.figures || []).filter(function (f) { return f && f.src; });
@@ -2990,7 +2993,8 @@
     var el = h("dialog", { class: "figv", "aria-labelledby": "figv-text" },
       h("button", { class: "figv-close", type: "button", "aria-label": T.fig_close, title: T.fig_close, html: GLYPH.close }),
       h("figure", { class: "figv-fig" },
-        h("div", { class: "figv-stage" }, h("img", { class: "figv-img", alt: "" })),
+        h("div", { class: "figv-stage" }, h("img", { class: "figv-img", alt: "" }),
+          h("video", { class: "figv-vid", controls: "", loop: "", playsinline: "", preload: "none", hidden: "" })),
         h("figcaption", { class: "figv-cap" },
           h("span", { class: "figv-entry" }), h("span", { class: "figv-text", id: "figv-text" }))),
       h("div", { class: "figv-nav" },
@@ -3000,14 +3004,17 @@
     el.querySelector(".figv-close").addEventListener("click", function () { el.close(); });
     el.querySelector(".figv-prev").addEventListener("click", function () { showFigure(fv.i - 1, -1); });
     el.querySelector(".figv-next").addEventListener("click", function () { showFigure(fv.i + 1, 1); });
+    el.querySelector(".figv-vid").muted = true;   // no sound track; the attribute alone wouldn't mute a scripted element
     el.addEventListener("keydown", function (ev) {
       if (fv.figs.length < 2) return;
+      if (ev.target.tagName === "VIDEO") return;   // there the arrow keys seek
       if (ev.key === "ArrowLeft") { ev.preventDefault(); showFigure(fv.i - 1, -1); }
       else if (ev.key === "ArrowRight") { ev.preventDefault(); showFigure(fv.i + 1, 1); }
     });
     // a click on the backdrop (the dialog box itself, outside its content) closes it
     el.addEventListener("click", function (ev) { if (ev.target === el) el.close(); });
     el.addEventListener("close", function () {
+      stopFigureVideo();
       var o = fv.origin;
       if (o && document.contains(o)) o.focus();
     });
@@ -3018,9 +3025,20 @@
     var n = fv.figs.length, el = fv.el;
     i = ((i % n) + n) % n;
     fv.i = i;
-    var f = fv.figs[i], img = el.querySelector(".figv-img");
-    img.src = f.src;
-    img.alt = tf(f, "alt") || tf(f, "caption") || "";
+    var f = fv.figs[i], img = el.querySelector(".figv-img"), vid = el.querySelector(".figv-vid");
+    var alt = tf(f, "alt") || tf(f, "caption") || "";
+    stopFigureVideo();
+    img.hidden = !!f.video;
+    vid.hidden = !f.video;
+    if (f.video) {
+      vid.poster = f.src;
+      vid.src = f.video;
+      vid.setAttribute("aria-label", alt);
+      if (!reduceMotion()) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
+    } else {
+      img.src = f.src;
+      img.alt = alt;
+    }
     el.querySelector(".figv-entry").textContent = fv.title;
     el.querySelector(".figv-text").textContent = tf(f, "caption") || "";
     el.querySelector(".figv-count").textContent = (i + 1) + " / " + n;
@@ -3030,6 +3048,14 @@
     stage.classList.remove("is-new");
     void stage.offsetWidth;
     stage.classList.add("is-new");
+  }
+  // pause it and let go of the file (no download carries on behind a still)
+  function stopFigureVideo() {
+    var vid = fv.el && fv.el.querySelector(".figv-vid");
+    if (!vid || !vid.getAttribute("src")) return;
+    vid.pause();
+    vid.removeAttribute("src");
+    vid.load();
   }
 
   function renderAll() {

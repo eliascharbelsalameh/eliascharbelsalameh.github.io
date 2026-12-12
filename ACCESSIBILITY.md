@@ -16,9 +16,11 @@ at level AA.
 - **Motion.** The site follows your system's "reduce motion" setting: the intro
   is not shown, the hero's robot shows a still frame, and cards appear without
   sliding. Without that setting, effects that start on their own stop within
-  five seconds. The one exception is the narration player's small level meter,
+  five seconds. The exceptions are the narration player's small level meter,
   which moves only while a narration you started is playing, and stops as soon
-  as you pause it.
+  as you pause it, and a figure that is an animation, which plays only once you
+  open it, has a pause button, and under "reduce motion" waits for you to press
+  play.
 - **Listening.** Every card, the introduction, the player card, the robot and
   each section has a listen button that reads it aloud, in English or French.
   The voices are AI voices (ElevenLabs), and the player says so. Nothing plays
@@ -28,7 +30,8 @@ at level AA.
   system's media controls work too.
 - **Figures.** Every figure has a text description. Its thumbnail is a button
   that opens it full size in a dialog: the arrow keys step through the entry's
-  figures, `Escape` closes it, and focus goes back to the thumbnail.
+  figures, `Escape` closes it, and focus goes back to the thumbnail. An
+  animation has no sound; its description says what happens in it.
 - **The intro.** It plays once per visit (per browser tab session), lasts about
   two seconds, and can be skipped with `Escape`, `Enter`, `Space` or a click.
 - **Contrast.** Text and controls aim for at least 4.5:1 contrast (3:1 for large

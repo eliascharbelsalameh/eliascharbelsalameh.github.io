@@ -62,7 +62,10 @@
                             { src:"assets/images/figures/…", caption:"…", alt:"…" }
                             (+ caption_fr / alt_fr). `alt` describes the image
                             for screen readers; `caption` is the short line
-                            under it.
+                            under it. For a short animation, add
+                            video:"assets/images/figures/….mp4" (H.264, no
+                            sound): `src` is then its still (poster), and the
+                            viewer plays the video, looping, with controls.
      featured     (boolean) true stars the entry AND shows it as a tile in the
                             Highlights row at the top of the page. Keep it to
                             about 6: the row is only useful if it's selective.
@@ -283,7 +286,11 @@ window.PORTFOLIO = {
           url: "https://www.ims-bordeaux.fr/" },
         { label: "Stellantis, global automotive manufacturer",
           label_fr: "Stellantis, constructeur automobile mondial",
-          url: "https://www.stellantis.com/" }
+          url: "https://www.stellantis.com/" },
+        // the work address: only on this card (the site's contact e-mail stays the personal one)
+        { label: "Work e-mail: eliascharbel.salameh@stellantis.com",
+          label_fr: "E-mail professionnel : eliascharbel.salameh@stellantis.com",
+          url: "mailto:eliascharbel.salameh@stellantis.com" }
       ]
     }
     ,{
@@ -405,6 +412,53 @@ window.PORTFOLIO = {
       ],
       tags: ["Multi-agent control", "Consensus", "Cooperative robotics"],
       tags_fr: ["Commande multi-agents", "Consensus", "Robotique coopérative"]
+    },
+    {
+      title: "Quadcopter Trajectory Tracking with Backstepping Control",
+      title_fr: "Suivi de trajectoire d'un quadricoptère par commande backstepping",
+      org: "UTC, Control of Autonomous Cooperative Robots",
+      org_fr: "UTC, Commande de robots coopératifs autonomes",
+      logo: "assets/images/logos/utc.svg",
+      location: "Compiègne, France",
+      start: "2025-11", end: "2026-01",
+      kind: "project",
+      importance: 4,
+      categories: ["research", "technical", "academic"],
+      summary: "Modelled a quadcopter with quaternions and flew it along 3D paths with a backstepping controller, alone and in a three-drone formation.",
+      summary_fr: "Modélisation d'un quadricoptère par quaternions et suivi de trajectoires 3D par commande backstepping, seul puis en formation de trois drones.",
+      highlights: [
+        "Quaternion model of the quadcopter (no gimbal-lock singularities) and a backstepping control law with a Lyapunov stability proof, simulated in MATLAB.",
+        "Tracked a fixed point, a cylinder, a rising spiral and a rising figure-eight (lemniscate), from near and far starts, with different gains and with noise on the states.",
+        "Leader-follower formation of three quadcopters, based on consensus, with offsets that keep a safe distance.",
+        "Team project with Stefano Musso Piantelli."
+      ],
+      highlights_fr: [
+        "Modèle du quadricoptère par quaternions (sans singularités de blocage de cardan) et loi de commande backstepping avec preuve de stabilité de Lyapunov, simulés sous MATLAB.",
+        "Suivi d'un point fixe, d'un cylindre, d'une spirale ascendante et d'un huit ascendant (lemniscate), depuis des départs proches et lointains, avec différents gains et du bruit sur les états.",
+        "Formation meneur-suiveurs de trois quadricoptères, fondée sur le consensus, avec des décalages qui maintiennent une distance de sécurité.",
+        "Projet en binôme avec Stefano Musso Piantelli."
+      ],
+      tags: ["Backstepping", "Quadcopter", "Quaternions", "Lyapunov", "Multi-agent control", "MATLAB"],
+      tags_fr: ["Backstepping", "Quadricoptère", "Quaternions", "Lyapunov", "Commande multi-agents", "MATLAB"],
+      figures: [
+        { src: "assets/images/figures/quadcopter-backstepping/lemniscate-flight.webp",
+          video: "assets/images/figures/quadcopter-backstepping/lemniscate-flight.mp4",
+          caption: "Animation: the drone (blue) joins the rising figure-eight (green dashes) and follows it; its flown path is in red",
+          caption_fr: "Animation : le drone (en bleu) rejoint le huit ascendant (tirets verts) et le suit ; sa trajectoire réelle est en rouge",
+          alt: "MATLAB 3D animation, 13 seconds: a blue dot leaves a point off to the side, joins a dashed green figure-eight that climbs about 6 metres, and traces it in red.",
+          alt_fr: "Animation 3D MATLAB, 13 secondes : un point bleu part d'un point à l'écart, rejoint un huit en tirets verts qui monte d'environ 6 mètres, et le trace en rouge." },
+        { src: "assets/images/figures/quadcopter-backstepping/lemniscate-tracking.webp",
+          caption: "Starting 10 m away on every axis, the drone (red) is on its path (green dashes) within about 5 s",
+          caption_fr: "Parti à 10 m sur chaque axe, le drone (en rouge) est sur sa trajectoire (tirets verts) en 5 s environ",
+          alt: "Three plots of x, y and z against time over 40 seconds: the red simulated position starts at 10 metres on each axis, drops onto the dashed green desired path within about 5 seconds, then follows it closely.",
+          alt_fr: "Trois courbes de x, y et z en fonction du temps sur 40 secondes : la position simulée, en rouge, part de 10 mètres sur chaque axe, rejoint la consigne en tirets verts en 5 secondes environ, puis la suit de près." },
+        { src: "assets/images/figures/quadcopter-backstepping/formation-flight.webp",
+          caption: "Three quadcopters in a leader-follower formation, flying the same figure-eight side by side",
+          caption_fr: "Trois quadricoptères en formation meneur-suiveurs, sur le même huit, côte à côte",
+          alt: "MATLAB 3D plot after 40 seconds: a red leader and blue and green followers each trace the same climbing figure-eight, offset from one another, after converging from separate starts.",
+          alt_fr: "Graphique 3D MATLAB après 40 secondes : un meneur rouge et deux suiveurs, bleu et vert, tracent chacun le même huit ascendant, décalés les uns des autres, après avoir convergé depuis des départs séparés." }
+      ],
+      links: [{ label: "GitHub", url: "https://github.com/eliascharbelsalameh/Quadcopter_Backstepping_Control" }]
     },
     {
       title: "RISE for Collaboration: Research Program",
@@ -763,15 +817,17 @@ window.PORTFOLIO = {
       summary: "Built a martial-arts assistant on the Pepper social robot, focused on human-robot interaction.",
       summary_fr: "Développement d'un assistant d'arts martiaux sur le robot social Pepper, axé sur l'interaction homme-robot.",
       highlights: [
-        "Developed a martial-arts assistant on the Pepper social robot.",
+        "Built the stance lesson (use case 4): Pepper demonstrates a stance on video, then photographs the student.",
+        "Wrote the vision side: YOLOv8 pose estimation scores the stance from the photo, exchanged with the robot over SFTP.",
         "Applied human-robot interaction (HRI) principles."
       ],
       highlights_fr: [
-        "Développement d'un assistant d'arts martiaux sur le robot social Pepper.",
+        "Conception de la leçon de postures (cas d'usage 4) : Pepper montre une posture en vidéo, puis photographie l'élève.",
+        "Développement de la partie vision : l'estimation de pose YOLOv8 évalue la posture à partir de la photo, échangée avec le robot par SFTP.",
         "Application des principes d'interaction homme-robot (IHR)."
       ],
-      tags: ["HRI", "Social Robotics", "Pepper"],
-      tags_fr: ["IHR", "Robotique sociale", "Pepper"],
+      tags: ["HRI", "Social Robotics", "Pepper", "Pose Estimation", "YOLOv8"],
+      tags_fr: ["IHR", "Robotique sociale", "Pepper", "Estimation de pose", "YOLOv8"],
       figures: [
         { src: "assets/images/figures/pepper-martial-arts/system-flowchart.webp",
           caption: "How it works: Pepper takes a picture, a pose-estimation script judges the stance, and the result goes back to the robot",
@@ -784,7 +840,12 @@ window.PORTFOLIO = {
           alt: "Choregraphe behaviour diagram: a greeting, a skill-level assessment, then boxes for animated speech, images and a web view.",
           alt_fr: "Diagramme de comportement Choregraphe : un accueil, une évaluation du niveau, puis des boîtes de parole animée, d'images et de vue web." }
       ],
-      links: [{ label: "GitHub", url: "https://github.com/eliascharbelsalameh/GIN456-Martial_Arts" }]
+      links: [
+        { label: "GitHub · Pepper app", label_fr: "GitHub · application Pepper",
+          url: "https://github.com/eliascharbelsalameh/GIN456-Martial_Arts" },
+        { label: "GitHub · pose estimation", label_fr: "GitHub · estimation de pose",
+          url: "https://github.com/eliascharbelsalameh/GIN456-Martial_Arts-AI" }
+      ]
     },
     {
       title: "Retrieval-Augmented Generation Chatbot (Web App)",
