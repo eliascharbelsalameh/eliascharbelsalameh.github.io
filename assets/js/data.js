@@ -36,9 +36,11 @@
      importance   (number)  1 to 5, 5 = most important. The timeline is sorted
                             by importance by default (ties: newest first), in
                             three groups: Key work (5), Also notable (3 and 4)
-                            and Other activities (1 and 2). Visitors can switch
-                            to date order. Missing = 3. Change the numbers
-                            freely; nothing else needs editing.
+                            and Other activities (1 and 2). Only Key work shows
+                            at first: the rest waits behind one "Show more"
+                            button, so keep 5 for about ten entries. Visitors
+                            can switch to date order. Missing = 3. Change the
+                            numbers freely; nothing else needs editing.
      categories   (array)   Which filters this entry belongs to. Use any of the
                             ids listed in the `categories` array further down,
                             e.g. ["research","technical"]. An entry shows up
@@ -301,7 +303,7 @@ window.PORTFOLIO = {
       location: "Bordeaux, France",
       start: "2026-09", end: "2026-11",
       kind: "experience",
-      importance: 5,
+      importance: 4,   // the PhD card tells the same story (same supervisors, same project)
       categories: ["research", "technical"],
       featured: false,
       summary:
@@ -327,7 +329,7 @@ window.PORTFOLIO = {
       location: "Talence, France",
       start: "2026-09", end: "present",
       kind: "experience",
-      importance: 4,
+      importance: 5,
       categories: ["academic", "technical", "leadership"],
       summary:
         "Leading hands-on lab sessions (TP) for the course “Dynamique des Systèmes Linéaires”.",
@@ -422,7 +424,7 @@ window.PORTFOLIO = {
       location: "Compiègne, France",
       start: "2025-11", end: "2026-01",
       kind: "project",
-      importance: 4,
+      importance: 5,
       categories: ["research", "technical", "academic"],
       summary: "Modelled a quadcopter with quaternions and flew it along 3D paths with a backstepping controller, alone and in a three-drone formation.",
       summary_fr: "Modélisation d'un quadricoptère par quaternions et suivi de trajectoires 3D par commande backstepping, seul puis en formation de trois drones.",
@@ -533,7 +535,7 @@ window.PORTFOLIO = {
       location: "France",
       start: "2025-08", end: "2026-08",
       kind: "honor",
-      importance: 4,
+      importance: 5,
       categories: ["award", "academic"],
       featured: false,
       summary: "Awarded the competitive FORSA excellence scholarship for graduate study in France.",
@@ -1146,7 +1148,7 @@ window.PORTFOLIO = {
       start: "2021-09", end: "2026-08",
       featured: false,
       kind: "education",
-      importance: 4,
+      importance: 5,
       categories: ["academic"],
       summary: "Bachelor of Engineering, double-degree with UTC (GPA 93.34/100, High Distinction).",
       summary_fr: "Diplôme d'ingénieur, double diplôme avec l'UTC (moyenne 93,34/100, mention très bien).",

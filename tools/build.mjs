@@ -559,13 +559,13 @@ function parisDateTime(date) {
 
 /* The full Person, built from data.js only:
    - jobTitle / description: profile.role, profile.tagline + summary
-   - worksFor: ongoing (end: "present") experience entries of importance 5
+   - worksFor: ongoing (end: "present") featured experience entries
    - alumniOf: education entries in the "academic" category
    - knowsAbout: the items of the rated skill groups (the ones on the player card) */
 function personFull(D, P) {
   const loc = (P.location || "").split(",").map((s) => s.trim()).filter(Boolean);
   const orgs = (pred) => [...new Set(D.timeline.filter(pred).map((t) => t.org).filter(Boolean))];
-  const worksFor = orgs((t) => t.kind === "experience" && t.end === "present" && (+t.importance || 3) >= 5);
+  const worksFor = orgs((t) => t.kind === "experience" && t.end === "present" && t.featured);
   const alumniOf = orgs((t) => t.kind === "education" && (t.categories || []).includes("academic"));
   const knowsAbout = D.skills.filter((g) => typeof g.rating === "number").flatMap((g) => g.items || []);
   const person = {

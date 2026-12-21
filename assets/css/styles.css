@@ -629,9 +629,9 @@ html[data-theme="dark"] .pcard-sweep {
 }
 .tl-tier::after { content: ""; flex: 1; height: 1px; background: var(--border); }
 
-/* "Other activities" starts folded in the default view (importance order, no
-   filter): one clear control, and what's inside it, instead of 20 more cards */
-.tl-fold { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem 1rem; margin: -.15rem 0 1rem; }
+/* Only the key work shows in the default view (importance order, no filter):
+   under it, one clear control, and what's behind it, instead of 37 more cards */
+.tl-fold { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .45rem 1rem; margin: 1.3rem 0 .4rem; text-align: center; }
 .tl-fold[hidden] { display: none; }
 .tl-fold-btn {
   display: inline-flex; align-items: center; gap: .45rem; min-height: 38px; padding: 0 .95rem 0 1.05rem;
@@ -646,6 +646,7 @@ html[data-theme="dark"] .pcard-sweep {
 .tl-fold-btn svg { transition: transform .25s var(--ease-out); }
 .tl-fold-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
 .tl-fold-hint { margin: 0; font-size: var(--fs-meta); color: var(--text-muted); }
+.tl-fold-btn[aria-expanded="true"] + .tl-fold-hint { display: none; }   /* what's behind it is on show */
 
 /* the cards of one group (a list) */
 .tl-items { list-style: none; margin: 0; padding: 0; }

@@ -36,8 +36,8 @@
                leadership: "Leadership", awards: "Awards & certificates", personal: "Personal" },
       more: "Details", less: "Close", full: "Full details",
       expand_all: "Expand all", collapse_all: "Collapse all",
-      fold_show: function (n) { return "Show the " + n + " other activities"; },
-      fold_hide: "Hide other activities",
+      fold_show: function (n) { return "Show " + n + " more"; },
+      fold_hide: "Show less",
       skill_chip: function (s) { return "Skill: " + s; },
       skill_clear: "clear the filter", skill_clear_title: "Clear the skill filter",
       skill_show: function (n, s) { return n === 1 ? "Show the entry that uses " + s : "Show the " + n + " entries that use " + s; },
@@ -103,8 +103,8 @@
                leadership: "Leadership", awards: "Prix & certificats", personal: "Personnel" },
       more: "Détails", less: "Fermer", full: "Tout le détail",
       expand_all: "Tout déplier", collapse_all: "Tout replier",
-      fold_show: function (n) { return "Afficher les " + n + " autres activités"; },
-      fold_hide: "Masquer les autres activités",
+      fold_show: function (n) { return "Afficher les " + n + " autres"; },
+      fold_hide: "Afficher moins",
       skill_chip: function (s) { return "Compétence : " + s; },
       skill_clear: "retirer le filtre", skill_clear_title: "Retirer le filtre de compétence",
       skill_show: function (n, s) { return n === 1 ? "Voir l'entrée qui utilise " + s : "Voir les " + n + " entrées qui utilisent " + s; },
@@ -919,9 +919,10 @@
   var recordById = {};  // entry id → record
   var VIEW = "grid";    // "grid" | "list"
   var SORT = "importance";   // "importance" | "date"
-  /* The default view keeps the "Other activities" tier folded behind one
-     button, so a first read is the key work and what's notable; any filter,
-     search, skill or the date order shows everything that matches. */
+  /* The default view shows only the "Key work" tier (importance 5); the
+     other two wait behind one "Show more" button under it, so a first read
+     is about ten entries. Any filter, search, skill or the date order shows
+     everything that matches. */
   var FOLD = true;
   var PREVIEW_BULLETS = 2;   // bullets shown in the preview; the rest only when opened
   var PEEK_DELAY = 320;      // ms of hovering before the preview appears
@@ -1182,10 +1183,11 @@
           label = h("h3", { class: "tl-tier" }, T.tiers[gk]);
         }
         // role="list" because Safari drops list semantics from unstyled lists
-        var foldable = SORT !== "date" && gk === "other";
-        var body = h("ul", { class: "tl-items", role: "list", id: foldable ? "tl-items-other" : null });
-        var fold = foldable ? buildFold(body.id) : null;
-        g = { key: String(gk), section: h("div", { class: "tl-group", "data-group": String(gk) }, label, fold, body),
+        var body = h("ul", { class: "tl-items", role: "list" });
+        // the fold sits under the key work and shows (or hides) the tiers after it
+        var fold = SORT !== "date" && gk === "key" ? buildFold() : null;
+        g = { key: String(gk), section: h("div", { class: "tl-group", "data-group": String(gk),
+                id: SORT !== "date" ? "tl-tier-" + gk : null }, label, body, fold),
               items: [], body: body, pill: pill, fold: fold };
         groupEls.push(g);
         list.appendChild(g.section);
@@ -1197,17 +1199,22 @@
     });
     list.classList.toggle("by-date", SORT === "date");
     list.classList.toggle("by-importance", SORT !== "date");
+    // the fold's button controls the tiers it hides
+    var fb = list.querySelector(".tl-fold-btn");
+    if (fb) fb.setAttribute("aria-controls", groupEls.filter(function (g) { return !g.fold; })
+      .map(function (g) { return g.section.id; }).join(" "));
   }
-  /* The fold under the "Other activities" heading: one button, and a hint at
-     what's behind it (the tier's most common categories). */
-  function buildFold(controlsId) {
+  function folds(r) { return tierOf(r.it) !== "key"; }   // what the fold hides
+  /* The fold under the key work: one button, and a hint at what's behind it
+     (the hidden entries' most common categories). */
+  function buildFold() {
     var counts = {};
     records.forEach(function (r) {
-      if (tierOf(r.it) !== "other") return;
+      if (!folds(r)) return;
       (r.it.categories || []).forEach(function (c) { counts[c] = (counts[c] || 0) + 1; });
     });
     var top = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; }).slice(0, 3).map(catLabel);
-    var btn = h("button", { class: "tl-fold-btn", type: "button", "aria-controls": controlsId, "aria-expanded": "false" },
+    var btn = h("button", { class: "tl-fold-btn", type: "button", "aria-expanded": "false" },
       h("span", { class: "tl-fold-label" }), h("span", { class: "tl-more-ico", html: CHEVRON }));
     btn.addEventListener("click", function () { setFold(!FOLD); });
     return h("div", { class: "tl-fold" }, btn, top.length ? h("p", { class: "tl-fold-hint" }, top.join(" · ")) : null);
@@ -1215,9 +1222,9 @@
   function setFold(fold) {
     animateLayout(function () { FOLD = fold; applyFilters(); });   // unfolding deals the new cards in
     if (!fold) return;
-    // folding from further down: bring the tier's heading back into view
-    var g = $("#tl-items-other"), sec = g && g.closest(".tl-group");
-    if (sec && sec.getBoundingClientRect().top < jumpOffset()) scrollToEl(sec);
+    // folding from further down: bring the button back into view
+    var f = $("#timeline-list .tl-fold");
+    if (f && f.getBoundingClientRect().top < jumpOffset()) scrollToEl(f);
   }
 
   /* A filter, the sort, the fold or clearing the search changes which cards
@@ -1565,7 +1572,7 @@
       var okPresent = !onlyPresent || r.present;
       var okSkill = !skill || skill.re.test(r.textAll);
       var vis = okCat && okQ && okFeatured && okPresent && okSkill;
-      var folded = vis && folding && tierOf(r.it) === "other";
+      var folded = vis && folding && folds(r);
       r.el.hidden = !vis || folded;
       if (r.mark) r.mark.classList.toggle("is-dim", !vis);   // folded isn't filtered out: its bar stays lit
       if (r.mini) r.mini.classList.toggle("is-dim", !vis);   // and so does its mark in the mirror
@@ -1577,12 +1584,12 @@
     for (i = 0; i < groupEls.length; i++) {
       var g = groupEls[i];
       var any = g.items.some(function (el) { return !el.hidden; });
-      g.section.hidden = !any && !(g.fold && folding);
+      g.section.hidden = !any;
       if (g.fold) {
-        g.fold.hidden = !foldable;
+        g.fold.hidden = !foldable || !records.some(folds);
         var fb = g.fold.querySelector(".tl-fold-btn");
         fb.setAttribute("aria-expanded", FOLD ? "false" : "true");
-        fb.querySelector(".tl-fold-label").textContent = FOLD ? T.fold_show(g.items.length) : T.fold_hide;
+        fb.querySelector(".tl-fold-label").textContent = FOLD ? T.fold_show(records.filter(folds).length) : T.fold_hide;
       }
     }
     $("#result-count").textContent = T.shown(shown, records.length);

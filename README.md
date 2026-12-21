@@ -70,10 +70,11 @@ notable** (3 and 4) and **Other activities** (1 and 2). Visitors can switch to
 **Date** order, which brings back the year groups. Change an entry's number to move
 it; nothing else needs editing. Featured entries should be 5.
 
-In the default view, **Other activities** starts folded behind one "Show the N
-other activities" button, so a first read is the key work and what's notable.
-Any search, filter or skill, the Date order, or a link to one of those entries
-shows them all; printing always prints every entry.
+In the default view only **Key work** shows: the other two tiers wait behind one
+"Show N more" button under it, so a first read is about ten entries. Keep
+importance 5 for those (currently 10). Any search, filter or skill, the Date
+order, or a link to one of the hidden entries shows them all; printing always
+prints every entry.
 
 ### Views and the three levels of detail
 Visitors pick **Grid** (cards, two columns; one on phones) or **List** (one compact
