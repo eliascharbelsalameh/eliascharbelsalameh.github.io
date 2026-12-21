@@ -10,8 +10,11 @@
      drops those that would hit something, and drives the one that best
      follows a reference moving along the plan (full speed, slower into
      corners, braking onto the goal). The fan is drawn faintly, the chosen
-     prediction as dots. A docking controller takes the last few px, and if
-     it makes no progress it backs off and replans once before giving up.
+     prediction as dots. Facing well away from its path, it first turns on
+     the spot. A docking controller takes the last few px, and if it makes no
+     progress it backs off and replans once before giving up. A point it
+     can't reach (a gap too narrow for it; the far side of the card on a
+     phone, where the card spans the hero) becomes the nearest one it can.
    - It maps the room as it goes (lidar SLAM, simplified): a ring of rays is
      cast from it, and every hit becomes a point of the map, which builds up
      into the outlines of the obstacles hidden in the hero. The player card is
@@ -77,6 +80,9 @@
     } else {
       var lb = box(hero.querySelector(".hero-loc")) || box(hero.querySelector(".hero-role"));
       rest = { x: W - 28, y: lb ? lb.y + lb.h / 2 : H * 0.2 };
+      // stacked (a phone): the card spans the hero, so start above it, by the
+      // text, on the same side as the parking spot
+      if (card && start.y > card.y - 40) start.y = Math.max(R + 10, card.y - 40);
     }
     var via = { x: W * 0.3, y: H - 26 };   // (only used to scan the still frame under reduced motion)
     return { start: start, via: via, rest: rest };
@@ -193,6 +199,7 @@
   var trail = [], rolls = [], hits = [], valid = 0, scanRot = 0;
   var NV = 5, NW = 11, HORIZON = 1.1, STEPS = 11;
   var LAG = 9, MARGIN = 3;         // motor response (1/s); clearance the controller keeps beyond the radius, px
+  var LEAD = 16;                   // how far along the path, px, the rover looks for the way to face
   function limits() {
     var vmax = Math.max(150, Math.min(300, W * 0.24));
     return { vmax: vmax, vrev: -55, wmax: 3.4, acc: vmax * 2.4, wacc: 12 };
@@ -236,6 +243,7 @@
       s = Math.min(total, s + speed(s) * h);
       out.push(at(s));
     }
+    out.dir = function (d) { return at(Math.min(total, d)).a; };   // the path's direction d px along it
     return out;
   }
   function plan(ref) {
@@ -256,7 +264,7 @@
       var vc = vLo + (vHi - vLo) * i / (NV - 1);
       for (var j = 0; j < NW; j++) {
         var wc = wLo + (wHi - wLo) * j / (NW - 1);
-        var x = bot.x, y = bot.y, th = bot.th, vv = bot.v, ww = bot.w, pts = [], ok = true, cost = 0;
+        var x = bot.x, y = bot.y, th = bot.th, vv = bot.v, ww = bot.w, pts = [], ok = true, cost = 0, head = 0, went = 0;
         for (var k = 0; k < STEPS && ok; k++) {
           // the motors take a moment to reach the command: predicted as they
           // behave, in half steps so a fast path can't clip a corner unseen
@@ -265,27 +273,32 @@
             vv += (vc - vv) * lag2; ww += (wc - ww) * lag2;
             th += ww * h2; x += vv * Math.cos(th) * h2; y += vv * Math.sin(th) * h2;
             c = Math.min(c, clearance(x, y));
+            went += Math.abs(vv) * h2;
           }
           if (c < floor) { ok = false; break; }
           var ex = x - ref[k].x, ey = y - ref[k].y;
           cost += (ex * ex + ey * ey) * (k === STEPS - 1 ? 3 : 1);
           if (c < room) cost += (room - c) * (room - c) * 8;
+          head += 1 - Math.cos(ref.dir(went + LEAD) - th);
           pts.push(x, y);
         }
         var roll = { pts: pts, ok: ok };
         rolls.push(roll);
         if (!ok) continue;
         valid++;
-        // tracking error; facing where the reference is headed (or turning on
-        // the spot would never look worth it); no needless weaving
+        // tracking error; facing the way the path goes where this roll has got
+        // to, a little ahead (or turning on the spot would never look worth it).
+        // Not where the reference has got to: that runs on round the next
+        // corner, and a rover still before it would turn to face the obstacle
+        // it should drive along, and stay there. No needless weaving
         cost = cost / (STEPS + 2) + 10 * wc * wc;
-        if (far) cost += 900 * (1 - Math.cos(end.a - th));
+        if (far) cost += 900 * head / STEPS;
         if (cost < bestCost) { bestCost = cost; pick = { v: vc, w: wc, roll: roll }; }
       }
     }
     if (pick) { pick.roll.best = true; return pick; }
-    // boxed in: stop and turn on the spot toward the reference
-    var turn = Math.atan2(ref[STEPS - 1].y - bot.y, ref[STEPS - 1].x - bot.x) - bot.th;
+    // boxed in: stop and turn on the spot toward the path
+    var turn = ref.dir(LEAD) - bot.th;
     return { v: 0, w: Math.sin(turn) >= 0 ? L.wmax * 0.5 : -L.wmax * 0.5, roll: null };
   }
   function scan(now) {
@@ -309,15 +322,63 @@
      (string pulling). The controller above then tracks those waypoints, so
      it never sits facing a box it can't see round: the usual split between a
      global and a local planner on a real robot. */
-  var GRID = 12, cols = 0, rows = 0, occ = null;
+  var GRID = 12, cols = 0, rows = 0, occ = null, part = null;
   function buildGrid() {
     cols = Math.ceil(W / GRID); rows = Math.ceil(H / GRID);
     occ = new Uint8Array(cols * rows);
     for (var j = 0; j < rows; j++) for (var i = 0; i < cols; i++)
       occ[j * cols + i] = clearance((i + 0.5) * GRID, (j + 0.5) * GRID) < R + BERTH ? 1 : 0;
+    // the separate parts of the free space: on a phone the card spans the
+    // hero, and nothing above it can reach what's below
+    part = new Int32Array(cols * rows);
+    part.fill(-1);
+    for (var c = 0, n = 0; c < occ.length; c++) {
+      if (occ[c] || part[c] >= 0) continue;
+      var q = [c], k = 0;
+      part[c] = n;
+      while (k < q.length) {
+        var u = q[k++], ux = u % cols, uy = (u - ux) / cols;
+        for (var d = 0; d < 4; d++) {
+          var vx = ux + (d === 0) - (d === 1), vy = uy + (d === 2) - (d === 3), v = vy * cols + vx;
+          if (vx < 0 || vy < 0 || vx >= cols || vy >= rows || occ[v] || part[v] >= 0) continue;
+          part[v] = n; q.push(v);
+        }
+      }
+      n++;
+    }
   }
   function cellOf(x, y) {
     return Math.max(0, Math.min(rows - 1, Math.floor(y / GRID))) * cols + Math.max(0, Math.min(cols - 1, Math.floor(x / GRID)));
+  }
+  function centre(c) { return { x: (c % cols + 0.5) * GRID, y: (Math.floor(c / cols) + 0.5) * GRID }; }
+  /* out of a gap too narrow for the rover (between the card and the edge of
+     the hero on a phone, say), or that the planner can't route into (a slot
+     behind a wall): the nearest place it can. A spot near something in the
+     open is fine as it is: the rover rolls there from the nearest free cell */
+  function roomy(p) {
+    var c = nearestFree(cellOf(p.x, p.y));
+    if (c < 0) return p;
+    var q = centre(c);
+    return clearance(p.x, p.y) >= R + MARGIN + 3 && fits(q, p) ? p : q;
+  }
+  function fits(a, b) {   // the rover fits all along the straight run from a to b
+    var L = Math.hypot(b.x - a.x, b.y - a.y), n = Math.ceil(L / 3);
+    for (var i = 1; i <= n; i++) if (clearance(a.x + (b.x - a.x) * i / n, a.y + (b.y - a.y) * i / n) < R + MARGIN) return false;
+    return true;
+  }
+  /* a goal the rover can get to: that spot, or, cut off from it (the other
+     side of the card on a phone), the nearest place it can reach */
+  function reachable(g) {
+    g = roomy(g);
+    var s = nearestFree(cellOf(bot.x, bot.y)), e = nearestFree(cellOf(g.x, g.y));
+    if (s < 0 || e < 0 || part[s] === part[e]) return g;
+    var best = -1, bd = Infinity;
+    for (var c = 0; c < part.length; c++) {
+      if (part[c] !== part[s]) continue;
+      var p = centre(c), d = (p.x - g.x) * (p.x - g.x) + (p.y - g.y) * (p.y - g.y);
+      if (d < bd) { bd = d; best = c; }
+    }
+    return best < 0 ? g : centre(best);
   }
   function nearestFree(c) {   // breadth-first, for a start or goal that sits in a grown obstacle
     if (!occ[c]) return c;
@@ -408,6 +469,9 @@
       if (j >= p.length - 1 && visible(from, g)) break;
       out.push(p[j]); from = p[j]; i = j;
     }
+    // squeezed (in a narrow slot, say) with no straight way to the first
+    // corner: out by the nearest free cell first
+    if (occ[cellOf(bot.x, bot.y)] && !fits(bot, out[0] || g)) out.unshift(p[0]);
     return out;
   }
   function remaining() {
@@ -415,7 +479,7 @@
     route.concat([goal]).forEach(function (p) { d += Math.hypot(p.x - a.x, p.y - a.y); a = p; });
     return d;
   }
-  var replan = false, plannedAt = -1e9, recover = 0, recovered = false;
+  var replan = false, plannedAt = -1e9, recover = 0, recovered = false, turning = false;
   function step(dt, now) {
     if (parked) { fade = Math.max(0, fade - dt / 0.6); return; }
     fade = Math.min(1, fade + dt / 0.25);
@@ -424,7 +488,15 @@
     if ((replan && now - plannedAt > 80) || now - plannedAt > 700) { route = pathTo(goal); replan = false; plannedAt = now; }
     // a waypoint is done when it's reached, or when the next one is already in sight
     while (route.length && (Math.hypot(route[0].x - bot.x, route[0].y - bot.y) < 26 || visible(bot, route[1] || goal))) route.shift();
-    var cmd = plan(reference([bot].concat(route, [goal])));
+    var ref = reference([bot].concat(route, [goal])), cmd = plan(ref), L = limits();
+    var dg = Math.hypot(goal.x - bot.x, goal.y - bot.y), docking = !route.length && dg < 44;
+    // facing well away from the path (a new goal behind it, say): turn on the
+    // spot first, then let the controller drive, as real robots do. Swinging
+    // round in an arc instead can take it wide, into whatever is beside it
+    var e0 = ref.dir(LEAD) - bot.th;
+    e0 = Math.atan2(Math.sin(e0), Math.cos(e0));
+    turning = !docking && recover <= 0 && (turning ? Math.abs(e0) > 0.3 : Math.abs(e0) > 1.6 && Math.abs(bot.v) < 80);
+    if (turning) cmd = { v: 0, w: Math.max(-L.wmax, Math.min(L.wmax, 5 * e0)), roll: null };
     if (recover > 0) {   // recovery: back off a little, straight, if there's room behind
       recover -= dt;
       var bx = bot.x - Math.cos(bot.th) * 24, by = bot.y - Math.sin(bot.th) * 24;
@@ -432,11 +504,10 @@
     }
     // the last few px: a docking controller (turn to face the goal, then roll
     // onto it), which a fan of constant commands can't do on two wheels
-    var dg = Math.hypot(goal.x - bot.x, goal.y - bot.y);
-    if (!route.length && dg < 44) {
+    if (docking) {
       var e = Math.atan2(goal.y - bot.y, goal.x - bot.x) - bot.th;
       e = Math.atan2(Math.sin(e), Math.cos(e));
-      var L = limits(), cf = Math.max(0, Math.cos(e));
+      var cf = Math.max(0, Math.cos(e));
       cmd = { v: Math.min(170, dg * 4) * cf * cf, w: Math.max(-L.wmax, Math.min(L.wmax, 6 * e)), roll: null };
     }
     var k = 1 - Math.exp(-LAG * dt);
@@ -451,17 +522,18 @@
     scan(now);
     // there? Or no progress for 2s: give up, so it always settles
     if (!route.length && Math.hypot(goal.x - bot.x, goal.y - bot.y) < 7 && Math.abs(bot.v) < 40) { park(); return; }
-    // no progress for a while: back off and plan again (once), then give up,
-    // so it always settles
+    // no progress for a while (turning on the spot aside): back off and plan
+    // again (once), then give up, so it always settles
     var left = remaining();
     if (left < best - 8) { best = left; stuckT = 0; recovered = false; }
+    else if (turning) { /* progress of its own kind */ }
     else if ((stuckT += dt) > 2.6) park();
     else if (stuckT > 0.8 && !recovered) { recovered = true; recover = 0.45; replan = true; }
   }
-  function park() { parked = true; bot.v = 0; bot.w = 0; route.length = 0; recover = 0; }
+  function park() { parked = true; bot.v = 0; bot.w = 0; route.length = 0; recover = 0; turning = false; }
   function setGoal(x, y) {
     if (!W || reduce()) return;
-    var g = freeSpot(x, y);
+    var g = reachable(freeSpot(x, y));
     if (goal && !parked && Math.hypot(g.x - goal.x, g.y - goal.y) < 2) return;
     goal = g;
     replan = true;
@@ -613,10 +685,10 @@
   function still() {
     var A = anchors(), t = performance.now() - 5000;
     [A.start, A.via, { x: W * 0.62, y: H - 30 }, A.rest].forEach(function (p) {
-      var q = freeSpot(p.x, p.y); bot.x = q.x; bot.y = q.y;
+      var q = roomy(freeSpot(p.x, p.y)); bot.x = q.x; bot.y = q.y;
       for (var k = 0; k < 6; k++) scan(t);
     });
-    var r = freeSpot(A.rest.x, A.rest.y);
+    var r = roomy(freeSpot(A.rest.x, A.rest.y));
     bot.x = r.x; bot.y = r.y; bot.th = Math.PI; bot.v = 0; bot.w = 0;
     hits.length = 0; rolls.length = 0; trail = []; goal = null; fade = 0; parked = true;
     draw(performance.now());
@@ -640,7 +712,7 @@
     }
     W = w; H = h;   // first time, or a very different shape: a new room
     buildWorld();
-    var A = anchors(), s = freeSpot(A.start.x, A.start.y);
+    var A = anchors(), s = roomy(freeSpot(A.start.x, A.start.y));
     bot = { x: s.x, y: s.y, th: -0.2, v: 0, w: 0 };
     trail = []; goal = null; parked = true;
     return true;
