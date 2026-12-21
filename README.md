@@ -569,7 +569,7 @@ small player at the foot of the screen. The voices are AI voices made with
 |---|---|
 | `tools/narration/scripts.json` | what each clip says (cards by entry id, then `section-…`), and the voices |
 | `assets/audio/` | the clips, `<key>.<lang>.mp3` (mono, 64 kb/s, same loudness) |
-| `assets/js/narration.js` | generated: each clip's length and caption timings |
+| `assets/js/narration.js` | generated: each clip's length, caption timings and a fingerprint of the file (added to its address, so a re-recorded clip is never played from a browser's old copy) |
 | `tools/narration/process.py` | turns the recordings into the two above |
 
 To change or add a clip: edit its text in `scripts.json`, record it again with

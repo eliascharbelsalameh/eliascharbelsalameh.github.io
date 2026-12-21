@@ -2740,7 +2740,12 @@
   var sectionListens = [];   // the buttons made once (sections, player card, rover), relabelled on a language change
 
   function clipFor(key) { var c = NARR[key]; return c && c[LANG] ? c[LANG] : null; }
-  function clipSrc(key, lang) { return "assets/audio/" + key.replace(/^entry-/, "") + "." + lang + ".mp3"; }
+  // v: a fingerprint of the file, so a clip recorded again has a new address
+  // and no browser plays the old one from its cache
+  function clipSrc(key, lang) {
+    var c = NARR[key] && NARR[key][lang];
+    return "assets/audio/" + key.replace(/^entry-/, "") + "." + lang + ".mp3" + (c && c.v ? "?v=" + c.v : "");
+  }
   function listenButton(key, title, label, cls, text) {
     if (!clipFor(key)) return null;
     return h("button", {
