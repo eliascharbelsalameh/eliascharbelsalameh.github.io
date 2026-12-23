@@ -72,7 +72,7 @@ it; nothing else needs editing. Featured entries should be 5.
 
 In the default view only **Key work** shows: the other two tiers wait behind one
 "Show N more" button under it, so a first read is about ten entries. Keep
-importance 5 for those (currently 10). Any search, filter or skill, the Date
+importance 5 for those (currently 11). Any search, filter or skill, the Date
 order, or a link to one of the hidden entries shows them all; printing always
 prints every entry.
 

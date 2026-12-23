@@ -51,6 +51,9 @@
                             in the hover preview; all of them when opened.
      tags         (array)   Small skill/keyword chips (optional).
      links        (array)   [{ label:"GitHub", url:"https://..." }] (optional).
+                            Web links open in a new tab with rel="noopener";
+                            add rel:"noopener noreferrer" to a link to change
+                            that for it alone.
      image        (string)  "assets/images/yourphoto.jpg" (optional). Drop the
                             file in assets/images/. If it's missing, the card
                             simply shows no image and nothing breaks.
@@ -156,7 +159,7 @@ window.PORTFOLIO = {
     pageTitle_fr: "Elias Charbel Salameh · Doctorant CIFRE chez Stellantis",
     pageDescription: "CIFRE PhD candidate at Stellantis, working on robotics, control and AI for certifiable, low-consumption automotive algorithms.",
     pageDescription_fr: "Doctorant CIFRE chez Stellantis : robotique, automatique et IA pour des algorithmes automobiles certifiables et à faible consommation.",
-    updated: "2026-11-22",   // "last updated on" date in the footer and the home page's sitemap <lastmod>; bump it when you edit the site
+    updated: "2026-12-23",   // "last updated on" date in the footer and the home page's sitemap <lastmod>; bump it when you edit the site
     // Contacts: edit freely. Set any to "" to hide it.
     email: "esalameh@proton.me",
     phone: "+33 7 83 75 76 69",
@@ -172,7 +175,7 @@ window.PORTFOLIO = {
     stats: [
       { value: "990/990", label: "TOEIC English (C1)", label_fr: "TOEIC anglais (C1)" },
       { value: "5.0/5.0", value_fr: "5,0/5,0", label: "Master's GPA (excellent)", label_fr: "Moyenne de master (excellent)" },
-      { value: "98.4%", value_fr: "98,4 %", label: "mAP of the BMW object-detection model", label_fr: "Précision moyenne (mAP) du modèle de détection d'objets BMW" },
+      { value: "NVIDIA Certified", label: "AI Model & Application Development" },   // the official name stays in English
       { value: "42", label: "Judges led at WRO 2025", label_fr: "Juges encadrés à la WRO 2025" },
       { value: "3", label: "Languages: English C1, French C1 (professional), Arabic (native)", label_fr: "Langues : anglais C1, français C1 (professionnel), arabe (langue maternelle)" },
       { value: "166 kg", label: "Squat, one-rep max", label_fr: "Squat, record sur une répétition" }
@@ -207,6 +210,42 @@ window.PORTFOLIO = {
   timeline: [
 
     /* ---- Current / 2026 ------------------------------------------- */
+    {
+      title: "NVIDIA-Certified Associate: AI Model & Application Development",
+      title_fr: "NVIDIA-Certified Associate: AI Model & Application Development",   // official name, kept in English
+      org: "NVIDIA",
+      logo: "assets/images/logos/nvidia.webp",
+      start: "2026-12",
+      kind: "certification",
+      importance: 5,
+      categories: ["technical"],
+      summary: "NVIDIA certification in building, customizing and deploying AI applications, from agentic AI and LLM inference to infrastructure sizing and physical AI.",
+      summary_fr: "Certification NVIDIA en création, personnalisation et déploiement d'applications d'IA, de l'IA agentique et l'inférence de LLM au dimensionnement d'infrastructure et à l'IA physique.",
+      highlights: [
+        "Associate-level NVIDIA certification focused on how modern AI applications are built, customized and deployed.",
+        "Topics: agentic AI, LLM inference optimization, data preparation and data flywheels, retrieval-augmented generation (RAG), model customization, AI models, NVIDIA AI Enterprise and Blueprints, infrastructure sizing, and physical AI.",
+        "Exam NCA-AMAD, certification ID 205125438. Issued December 23, 2026, valid through December 23, 2028."
+      ],
+      highlights_fr: [
+        "Certification NVIDIA de niveau Associate, centrée sur la création, la personnalisation et le déploiement des applications d'IA modernes.",
+        "Thèmes : IA agentique, optimisation de l'inférence des LLM, préparation des données et data flywheels, génération augmentée par récupération (RAG), personnalisation de modèles, modèles d'IA, NVIDIA AI Enterprise et Blueprints, dimensionnement d'infrastructure et IA physique.",
+        "Examen NCA-AMAD, identifiant de certification 205125438. Délivrée le 23 décembre 2026, valable jusqu'au 23 décembre 2028."
+      ],
+      tags: ["Agentic AI", "LLM Inference", "RAG", "Fine-tuning", "Data Flywheel", "NVIDIA AI Enterprise", "Physical AI"],
+      tags_fr: ["IA agentique", "Inférence de LLM", "RAG", "Fine-tuning", "Data flywheel", "NVIDIA AI Enterprise", "IA physique"],
+      figures: [
+        { src: "assets/images/figures/nvidia-certification/certificate.webp",
+          caption: "The certificate, issued December 23, 2026",
+          caption_fr: "Le certificat, délivré le 23 décembre 2026",
+          alt: "NVIDIA-Certified Associate certificate in AI Model & Application Development, awarded to Elias Charbel Salameh",
+          alt_fr: "Certificat NVIDIA-Certified Associate en AI Model & Application Development, décerné à Elias Charbel Salameh" }
+      ],
+      links: [
+        { label: "Verify the certification", label_fr: "Vérifier la certification",
+          url: "https://credential.nvidia.com/9b1b6489-0292-4138-8218-f55897ad243e",
+          rel: "noopener noreferrer" }
+      ]
+    },
     {
       title: "IEEE RAS IAB Startups & Entrepreneurship (volunteer)",
       title_fr: "IEEE RAS IAB Startups & Entrepreneurship (volontariat)",

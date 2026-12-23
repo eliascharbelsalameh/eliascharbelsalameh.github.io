@@ -1012,7 +1012,9 @@
     var links = (it.links || []).length
       ? h("div", { class: "tl-links tl-x" }, it.links.map(function (l) {
           // "#…" links jump within the page and "mailto:" opens the mail app, so both stay in this tab
-          return iconLink("tl-link", l.url, linkIcon(l), tf(l, "label") || l.url, !/^(#|mailto:)/.test(String(l.url)));
+          var a = iconLink("tl-link", l.url, linkIcon(l), tf(l, "label") || l.url, !/^(#|mailto:)/.test(String(l.url)));
+          if (l.rel) a.setAttribute("rel", l.rel);
+          return a;
         }))
       : null;
     rec.full = h("button", { class: "tl-full", type: "button" }, T.full);

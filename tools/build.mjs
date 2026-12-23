@@ -629,7 +629,7 @@ function homeRegions(D, P) {
     if (t.summary) lines.push(`  <p>${esc(t.summary)}</p>`);
     if ((t.highlights || []).length) lines.push(`  <ul>${t.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>`);
     if ((t.tags || []).length) lines.push(`  <p class="tl-static-tags">${t.tags.map(esc).join(" · ")}</p>`);
-    if ((t.links || []).length) lines.push(`  <p class="tl-static-links">${t.links.map((l) => `<a href="${esc(l.url)}">${esc(l.label)}</a>`).join(" · ")}</p>`);
+    if ((t.links || []).length) lines.push(`  <p class="tl-static-links">${t.links.map((l) => `<a href="${esc(l.url)}"${l.rel ? ` target="_blank" rel="${esc(l.rel)}"` : ""}>${esc(l.label)}</a>`).join(" · ")}</p>`);
     lines.push(`</li>`);
     return lines;
   };
