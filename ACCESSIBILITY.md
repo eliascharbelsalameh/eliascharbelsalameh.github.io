@@ -32,8 +32,13 @@ at level AA.
   that opens it full size in a dialog: the arrow keys step through the entry's
   figures, `Escape` closes it, and focus goes back to the thumbnail. An
   animation has no sound; its description says what happens in it.
-- **The intro.** It plays once per visit (per browser tab session), lasts about
-  two seconds, and can be skipped with `Escape`, `Enter`, `Space` or a click.
+- **The intro.** It plays once per visit (per browser tab session) and lasts
+  about a second and a half. It covers no text and takes no clicks: the page can
+  be read and used, with a mouse, a finger or the keyboard, while it plays.
+- **Larger text.** The layout follows your browser's text size as well as its
+  zoom: with larger text the header and the hero change to their narrower form.
+- **Contrast themes.** Under a Windows contrast theme the pressed buttons and the
+  player card's bars use your theme's own highlight colour.
 - **Contrast.** Text and controls aim for at least 4.5:1 contrast (3:1 for large
   text and icons) in both the light and the dark theme.
 - **Screen readers.** Buttons and regions have labels, the page language changes
@@ -43,7 +48,7 @@ at level AA.
 - **Without JavaScript.** Every timeline entry is still listed, most important
   first. The blog pages are plain HTML.
 - **Themes and print.** Light and dark themes follow your system until you pick
-  one. The page prints as a clean list.
+  one. The page prints as a short CV, with real headings and links in the PDF.
 
 ## Supported browsers
 
@@ -54,12 +59,13 @@ browsers show the same content without the effect.
 
 ## Known limitations
 
-- **The intro covers the page** for about two seconds on the first visit of a
-  session. It can be skipped as described above and is not shown when your
-  system asks to reduce motion.
+- **The intro delays one part of the page.** On the first visit of a session it
+  plays where the player card goes (on phones, where the key figures or, on a
+  small screen, the buttons go), and that part appears as it ends, after about a
+  second and a half. It is not shown when your system asks to reduce motion.
 - **The "At a glance" map** is a visual summary and is hidden from screen
-  readers. Each of its bars is an entry in the timeline list below it, so no
-  information is lost.
+  readers. Each of its bars is an entry in the timeline list, so no information
+  is lost.
 - **Filters, views, the map, the terminal and the narration need
   JavaScript.** Without it you get the full list but not these tools.
 - **The narration retells each card in a few spoken sentences** rather than
@@ -84,4 +90,4 @@ If something gets in your way, please say so:
 
 Saying which page, browser and assistive technology you were using helps.
 
-_Last reviewed: 22 November 2026._
+_Last reviewed: 23 December 2026._

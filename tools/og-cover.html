@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<!-- Source of assets/images/og-cover.png, the 1200x630 link-preview image.
-     The text below is typed in by hand (it isn't read from data.js): edit it,
-     then re-create the PNG with the command in the README ("Link-preview
-     image"). Not linked from the site. -->
+<!-- Source of the 1200x630 link-preview pictures, assets/images/og-cover.jpg and
+     og-cover-fr.jpg (this page with ?lang=fr). The text comes from data.js:
+     after changing the role there, draw them again with the command in the
+     README ("Link-preview pictures"). Feeds show the picture small, so the name
+     and the face are as large as they can be. Not linked from the site. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -27,20 +28,20 @@
     background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
     background-size: 48px 48px; -webkit-mask-image: linear-gradient(90deg, #000, transparent 75%); mask-image: linear-gradient(90deg, #000, transparent 75%);
   }
-  .text { position: absolute; left: 76px; top: 70px; width: 690px; }
-  .mark { width: 168px; height: auto; display: block; margin-bottom: 44px; overflow: visible; }
-  .eyebrow { margin: 0 0 14px; font-family: "Roboto Mono", monospace; font-weight: 600; font-size: 22px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
-  h1 { margin: 0; font-family: "Roboto Mono", monospace; font-weight: 700; font-size: 62px; line-height: 1.08; letter-spacing: -.035em; }
-  .role { margin: 22px 0 0; font-size: 27px; line-height: 1.4; color: var(--muted); }
+  .text { position: absolute; left: 70px; top: 62px; width: 620px; }
+  .mark { width: 150px; height: auto; display: block; margin-bottom: 40px; overflow: visible; }
+  .eyebrow { margin: 0 0 14px; font-family: "Roboto Mono", monospace; font-weight: 600; font-size: 25px; letter-spacing: .05em; text-transform: uppercase; color: var(--accent); }
+  h1 { margin: 0; font-family: "Roboto Mono", monospace; font-weight: 700; font-size: 78px; line-height: 1.06; letter-spacing: -.035em; }
+  .role { margin: 22px 0 0; font-size: 34px; line-height: 1.4; color: var(--muted); }
   .url {
-    position: absolute; left: 76px; bottom: 58px; margin: 0;
+    position: absolute; left: 70px; bottom: 52px; margin: 0;
     font-family: "Roboto Mono", monospace; font-weight: 600; font-size: 22px; color: var(--text);
     display: flex; align-items: center; gap: 14px;
   }
   .url span { color: var(--muted); font-weight: 500; }
   .photo {
-    position: absolute; right: 84px; top: 50%; transform: translateY(-50%);
-    width: 296px; height: 296px; border-radius: 28px; overflow: hidden;
+    position: absolute; right: 66px; top: 50%; transform: translateY(-50%);
+    width: 430px; height: 430px; border-radius: 32px; overflow: hidden;
     border: 2px solid color-mix(in srgb, var(--accent) 45%, var(--border));
     box-shadow: 0 30px 60px rgba(0, 0, 0, .45), 0 0 0 10px color-mix(in srgb, var(--accent) 8%, transparent);
   }
@@ -68,11 +69,19 @@
       </g>
       <use href="#w" fill="url(#face)"/>
     </svg>
-    <p class="eyebrow">PhD candidate · control &amp; AI</p>
-    <h1>Elias Charbel Salameh</h1>
-    <p class="role">CIFRE PhD Candidate at Stellantis</p>
+    <p class="eyebrow"></p>
+    <h1></h1>
+    <p class="role"></p>
   </div>
   <p class="url">eliascharbelsalameh.github.io <span>· portfolio &amp; blog</span></p>
   <div class="photo"><img src="../assets/images/profile.jpg" alt="" /></div>
+  <script src="../assets/js/data.js"></script>
+  <script>
+    var p = window.PORTFOLIO.profile, fr = /lang=fr/.test(location.search);
+    function put(sel, text) { document.querySelector(sel).textContent = text; }
+    put(".eyebrow", fr ? p.position_fr : p.position);
+    put("h1", p.pageTitle.split(" · ")[0]);
+    put(".role", fr ? p.role_fr : p.role);
+  </script>
 </body>
 </html>

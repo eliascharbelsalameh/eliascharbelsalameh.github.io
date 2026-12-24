@@ -3,15 +3,16 @@
 # placeholder to review, rewrite in your own voice, or delete. Lines starting
 # with "#" in this block are notes and are ignored by the build.
 title: "About me, and about this blog"
-description: "Who I am, an R&D engineer in control and embedded AI heading into a CIFRE PhD with Stellantis and IMS, and what this blog will cover."
+description: "Who I am, a CIFRE PhD candidate in control and embedded AI with Stellantis and IMS, and what this blog will cover."
 date: 2026-11-16
+updated: 2026-12-24
 tags: [Introduction, Control, Robotics, Embedded AI]
 ---
 
-I'm Elias Charbel Salameh, an R&D engineer at ADERA in Bordeaux. I work on
-mixed AI / model-based approaches for low-consumption, certifiable embedded
-automotive algorithms. It is the same research project as my upcoming CIFRE
-PhD with Stellantis and the IMS laboratory, started ahead of time.
+I'm Elias Charbel Salameh, a CIFRE PhD candidate with Stellantis and the IMS
+laboratory in Bordeaux. I work on mixed AI / model-based approaches for
+low-consumption, certifiable embedded automotive algorithms. I started this
+research ahead of the PhD, as an R&D engineer at ADERA.
 
 ## Where I'm coming from
 

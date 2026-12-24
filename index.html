@@ -3,187 +3,92 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Tab title and search description: written by tools/build.mjs from
-       profile.pageTitle / pageDescription in data.js (app.js swaps in the
-       French pair when the page is shown in French). -->
+  <!-- Tab title, search description, the page's addresses (English at /, French
+       at /fr/) and the link preview (Open Graph): written by tools/build.mjs
+       from profile.pageTitle / pageDescription in data.js. fr/index.html is this
+       page in French, written by the same script: edit this one. -->
   <!-- build:meta -->
   <title>Elias Charbel Salameh · CIFRE PhD Candidate at Stellantis</title>
   <meta name="description" content="CIFRE PhD candidate at Stellantis, working on robotics, control and AI for certifiable, low-consumption automotive algorithms." />
-  <!-- /build:meta -->
-  <meta name="author" content="Elias Charbel Salameh" />
-  <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" id="meta-theme-color" content="#f5f6f9" />
-  <!-- One indexable URL: the French view (?lang=fr, or a saved preference) is
-       the same page translated in place by app.js, so it isn't declared as a
-       separate hreflang alternate; its content isn't in the HTML. -->
+  <meta name="robots" content="max-image-preview:large" />
   <link rel="canonical" href="https://eliascharbelsalameh.github.io/" />
-  <link rel="alternate" type="application/atom+xml" title="Elias Charbel Salameh · Blog" href="https://eliascharbelsalameh.github.io/blog/feed.xml" />
-
-  <!-- Open Graph / link preview (shows when shared with recruiters).
-       og:image must be an ABSOLUTE url, because crawlers don't resolve relative paths.
-       og-cover.png is made from tools/og-cover.html (see the README). -->
+  <link rel="alternate" hreflang="en" href="https://eliascharbelsalameh.github.io/" />
+  <link rel="alternate" hreflang="fr" href="https://eliascharbelsalameh.github.io/fr/" />
+  <link rel="alternate" hreflang="x-default" href="https://eliascharbelsalameh.github.io/" />
   <meta property="og:type" content="profile" />
   <meta property="og:site_name" content="Elias Charbel Salameh" />
   <meta property="og:url" content="https://eliascharbelsalameh.github.io/" />
   <meta property="og:title" content="Elias Charbel Salameh · CIFRE PhD Candidate at Stellantis" />
-  <meta property="og:description" content="CIFRE PhD candidate at Stellantis. An interactive, filterable timeline of research, engineering, leadership and academic work." />
-  <meta property="og:image" content="https://eliascharbelsalameh.github.io/assets/images/og-cover.png" />
+  <meta property="og:description" content="CIFRE PhD candidate at Stellantis, working on robotics, control and AI for certifiable, low-consumption automotive algorithms." />
+  <meta property="og:image" content="https://eliascharbelsalameh.github.io/assets/images/og-cover.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Elias Charbel Salameh, CIFRE PhD candidate in control and AI" />
+  <meta property="og:image:alt" content="Elias Charbel Salameh, CIFRE PhD Candidate at Stellantis" />
   <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="fr_FR" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Elias Charbel Salameh · CIFRE PhD Candidate at Stellantis" />
-  <meta name="twitter:description" content="CIFRE PhD candidate at Stellantis. An interactive, filterable timeline of research, engineering, leadership and academic work." />
-  <meta name="twitter:image" content="https://eliascharbelsalameh.github.io/assets/images/og-cover.png" />
+  <!-- /build:meta -->
+  <meta name="author" content="Elias Charbel Salameh" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" id="meta-theme-color" content="#f5f6f9" />
+  <link rel="alternate" type="application/atom+xml" title="Elias Charbel Salameh · Blog" href="https://eliascharbelsalameh.github.io/blog/feed.xml" />
 
-  <!-- Structured data for search engines (schema.org Person, WebSite and
-       ProfilePage), written by tools/build.mjs from data.js -->
-  <!-- build:jsonld -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": "https://eliascharbelsalameh.github.io/#website",
-        "url": "https://eliascharbelsalameh.github.io/",
-        "name": "Elias Charbel Salameh",
-        "description": "CIFRE PhD candidate at Stellantis, working on robotics, control and AI for certifiable, low-consumption automotive algorithms.",
-        "inLanguage": "en",
-        "publisher": {
-          "@id": "https://eliascharbelsalameh.github.io/#person"
-        }
-      },
-      {
-        "@type": "ProfilePage",
-        "@id": "https://eliascharbelsalameh.github.io/#profile",
-        "url": "https://eliascharbelsalameh.github.io/",
-        "name": "Elias Charbel Salameh · CIFRE PhD Candidate at Stellantis",
-        "inLanguage": "en",
-        "isPartOf": {
-          "@id": "https://eliascharbelsalameh.github.io/#website"
-        },
-        "mainEntity": {
-          "@id": "https://eliascharbelsalameh.github.io/#person"
-        },
-        "dateModified": "2026-12-23T00:00:00+01:00"
-      },
-      {
-        "@type": "Person",
-        "@id": "https://eliascharbelsalameh.github.io/#person",
-        "name": "Elias Charbel Salameh",
-        "url": "https://eliascharbelsalameh.github.io/",
-        "image": "https://eliascharbelsalameh.github.io/assets/images/profile.jpg",
-        "jobTitle": "CIFRE PhD Candidate at Stellantis",
-        "description": "Combining model-based control and data-driven solutions to provide low consumption and certifiable smart automotive algorithms. Hands-on experience across control systems, computer vision, SLAM and deep learning.",
-        "email": "mailto:esalameh@proton.me",
-        "telephone": "+33 7 83 75 76 69",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Bordeaux",
-          "addressCountry": "France"
-        },
-        "alumniOf": [
-          {
-            "@type": "EducationalOrganization",
-            "name": "Université de Technologie de Compiègne (UTC)"
-          },
-          {
-            "@type": "EducationalOrganization",
-            "name": "Holy Spirit University of Kaslik (USEK)"
-          },
-          {
-            "@type": "EducationalOrganization",
-            "name": "Collège Saint Joseph Antoura (CSJA), AEFE"
-          }
-        ],
-        "knowsAbout": [
-          "Python",
-          "C / C++",
-          "MATLAB / Simulink",
-          "Java",
-          "Assembly",
-          "Bash",
-          "LaTeX",
-          "ROS / ROS2",
-          "SLAM",
-          "NVIDIA Isaac Sim / Omniverse",
-          "Webots",
-          "SCANeR studio",
-          "Docker",
-          "Git",
-          "Linux / Unix",
-          "NI LabVIEW",
-          "PyTorch",
-          "Keras",
-          "TensorFlow",
-          "OpenCV",
-          "Deep Learning",
-          "Reinforcement Learning",
-          "Computer Vision",
-          "NLP",
-          "Transformers / BERT",
-          "RAG",
-          "Vision Transformers",
-          "YOLO",
-          "Feature Engineering",
-          "MPC",
-          "Kalman Filtering",
-          "Control under Uncertainty",
-          "Control Barrier Functions",
-          "Fuzzy Logic",
-          "Optimization",
-          "Microcontrollers",
-          "PLCs",
-          "Power Electronics",
-          "Project Management",
-          "Agile",
-          "Innovation & Entrepreneurship",
-          "Market Research",
-          "Business Impact Analysis",
-          "Leadership",
-          "Strategic Planning",
-          "Technical Communication",
-          "Teamwork"
-        ],
-        "sameAs": [
-          "https://www.linkedin.com/in/eliascharbelsalameh",
-          "https://github.com/eliascharbelsalameh"
-        ]
-      }
-    ]
-  }
-  </script>
-  <!-- /build:jsonld -->
 
-  <!-- Inline SVG favicon (no external file needed): the same "ECS" mark as the header -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231b2a4a'/%3E%3Ctext x='50' y='63' font-family='Consolas,Menlo,monospace' font-size='36' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EECS%3C/text%3E%3C/svg%3E" />
+  <!-- The tab icon, and the pictures of it that search results, home screens and
+       link previews need (they can't use an SVG): see favicon.svg -->
+  <link rel="icon" href="favicon.ico" sizes="48x48" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 
   <!-- Fonts: Roboto Mono (headings, numbers, labels) and Roboto (body text),
-       self-hosted in assets/fonts/ (declared in styles.css). Preloading them
-       lets the text settle on the right font sooner. -->
-  <link rel="preload" href="assets/fonts/roboto-mono-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="assets/fonts/roboto-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+       self-hosted in assets/fonts/ (declared in styles.css). Not preloaded:
+       system fonts of the same measurements stand in until they arrive. -->
 
-  <link rel="stylesheet" href="assets/css/styles.css" />
+  <!-- What the first screen needs of styles.css, written here by tools/build.mjs;
+       the whole stylesheet is linked right after the hero, where it holds back
+       only what comes below it. -->
+  <!-- build:css -->
+  <style>@font-face{font-family: "Roboto Mono";src: url("assets/fonts/roboto-mono-latin-wght.woff2") format("woff2");font-weight: 400 700;font-style: normal;font-display: swap;unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family: "Roboto";src: url("assets/fonts/roboto-latin-wght.woff2") format("woff2");font-weight: 400 700;font-style: normal;font-display: swap;unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family: "Roboto Stand-in";src: local("Arial");size-adjust: 99.7%;ascent-override: 93.1%;descent-override: 24.5%;line-gap-override: 0%}@font-face{font-family: "Roboto Stand-in";src: local("Arial");font-weight: 500;size-adjust: 102.5%;ascent-override: 90.5%;descent-override: 23.8%;line-gap-override: 0%}@font-face{font-family: "Roboto Stand-in";src: local("Arial Bold"),local("Arial-BoldMT");font-weight: 600 700;size-adjust: 93.8%;ascent-override: 98.9%;descent-override: 26%;line-gap-override: 0%}@font-face{font-family: "Mono Stand-in";src: local("Consolas");size-adjust: 109.15%;ascent-override: 96%;descent-override: 24.8%;line-gap-override: 0%}@font-face{font-family: "Mono Stand-in";src: local("Consolas Bold"),local("Consolas-Bold");font-weight: 600 700;size-adjust: 109.15%;ascent-override: 96%;descent-override: 24.8%;line-gap-override: 0%}@font-face{font-family: "Mono Stand-in Mac";src: local("Menlo-Regular"),local("Menlo");size-adjust: 99.68%;ascent-override: 105.1%;descent-override: 27.2%;line-gap-override: 0%}@font-face{font-family: "Mono Stand-in Mac";src: local("Menlo-Bold"),local("Menlo Bold");font-weight: 600 700;size-adjust: 99.68%;ascent-override: 105.1%;descent-override: 27.2%;line-gap-override: 0%}:root{--font-body: "Roboto","Roboto Stand-in",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--font-mono: "Roboto Mono","Mono Stand-in","Mono Stand-in Mac",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;--fs-micro: .75rem;--fs-meta: .8125rem;--fs-ui: .875rem;--fs-body: 1rem;--fs-title: 1.125rem;--fs-lead: clamp(1.125rem,2.2vw,1.375rem);--fs-h2: clamp(1.625rem,3.2vw,2rem);--fs-h1: clamp(1.875rem,5vw,3rem);--bg: #f5f6f9;--surface: #ffffff;--surface-2: #eef1f6;--text: #16202e;--text-muted: #5b6677;--border: #e2e7ef;--border-strong: #cfd6e2;--primary: #1b2a4a;--primary-ink: #ffffff;--accent: #2563eb;--accent-ink: #ffffff;--ok: #22c55e;--star: #eab308;--ink-mix: 55%;--star-mix: 45%;--glow: 8%;--grid-dot: color-mix(in srgb,var(--text) 10%,transparent);--shadow-sm: 0 1px 2px rgba(16,28,46,.06),0 2px 8px rgba(16,28,46,.05);--shadow-md: 0 6px 22px rgba(16,28,46,.10);--shadow-lift: 0 26px 52px -18px rgba(16,28,46,.34),0 10px 22px -10px rgba(16,28,46,.20);--radius: 10px;--radius-sm: 6px;--peek-scale: 1.02;--peek-lap: 6px;--mirror-gap: 14px;--mirror-dock: 8px;--wrap: 1080px;--ease: cubic-bezier(.22,.61,.36,1);--ease-out: cubic-bezier(.16,1,.3,1);--ease-in: cubic-bezier(.4,0,1,1)}html[data-theme="dark"]{--bg: #0d1220;--surface: #151c2c;--surface-2: #1c2436;--text: #e8edf5;--text-muted: #9aa7bd;--border: #28324a;--border-strong: #364159;--primary: #e8edf5;--primary-ink: #0d1220;--accent: #6f9bff;--accent-ink: #0d1220;--ink-mix: 55%;--glow: 13%;--grid-dot: color-mix(in srgb,var(--text) 8%,transparent);--shadow-sm: 0 1px 2px rgba(0,0,0,.3),0 2px 10px rgba(0,0,0,.25);--shadow-md: 0 8px 28px rgba(0,0,0,.4);--shadow-lift: 0 28px 60px -16px rgba(0,0,0,.7),0 10px 24px -10px rgba(0,0,0,.5)}*,*::before,*::after{box-sizing: border-box}html{scroll-behavior: smooth;scroll-padding-top: calc(var(--header-h,61px) + 6px)}@media (prefers-reduced-motion: reduce){html{scroll-behavior: auto}}body{margin: 0;font-family: var(--font-body);font-size: var(--fs-body);background: var(--bg);color: var(--text);line-height: 1.6;-webkit-font-smoothing: antialiased;text-rendering: optimizeLegibility}html{accent-color: var(--accent);caret-color: var(--accent);scrollbar-color: color-mix(in srgb,var(--text) 30%,transparent) var(--bg)}button{font: inherit}h1{font-family: var(--font-mono);line-height: 1.2;letter-spacing: -.02em;margin: 0}a{color: var(--accent);text-decoration: none}img{max-width: 100%;display: block}svg{fill: none;stroke: currentColor;stroke-width: 1.9}.wrap{width: min(100% - 2.5rem,var(--wrap));margin-inline: auto}.sr-only{position: absolute !important;width: 1px;height: 1px;padding: 0;margin: -1px;overflow: hidden;clip: rect(0 0 0 0);clip-path: inset(50%);white-space: nowrap;border: 0}:where(a,button,input,[tabindex]):focus-visible{outline: 3px solid var(--accent);outline-offset: 2px;border-radius: 6px}.skip-link{position: absolute;left: -9999px;top: 0;z-index: 100;background: var(--primary);color: var(--primary-ink);padding: .6rem 1rem;border-radius: 0 0 8px 0;font-weight: 600}.skip-link:focus{left: 0}.btn{display: inline-flex;align-items: center;gap: .5rem;padding: .6rem 1.05rem;border-radius: 999px;font-family: var(--font-mono);font-weight: 600;font-size: var(--fs-ui);cursor: pointer;border: 1.5px solid transparent;transition: transform .15s var(--ease),background .15s,box-shadow .15s;white-space: nowrap}.btn-primary{background: var(--accent);color: var(--accent-ink)}.btn-ghost{background: transparent;color: var(--text);border-color: var(--border-strong)}.btn-sm{padding: .42rem .85rem;gap: .4rem}.site-header{position: sticky;top: 0;z-index: 50;background: color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter: saturate(1.4) blur(10px);border-bottom: 1px solid var(--border)}.header-inner{display: flex;align-items: center;gap: 1rem;padding: .7rem 0}.brand{display: inline-flex;align-items: center;gap: .6rem;color: var(--text);font-weight: 700;flex: none}.brand-mark{display: grid;place-items: center;width: 34px;height: 34px;border-radius: 8px;flex: none;background: var(--primary);color: var(--primary-ink)}.brand-mark svg{width: 25px;height: auto;fill: currentColor;stroke: none;overflow: visible}.brand-name{font-family: var(--font-mono);font-size: var(--fs-body);letter-spacing: -.02em}.site-nav{display: flex;gap: 1.3rem;margin-left: auto}.site-nav a{position: relative;display: inline-flex;align-items: center;min-height: 32px;color: var(--text-muted);font-family: var(--font-mono);font-weight: 500;font-size: var(--fs-ui)}@media (min-width: 61.3125em){.site-nav.has-ink{position: relative}}.header-actions{display: flex;align-items: center;gap: .55rem;margin-left: 1.2rem}.header-contact{flex: none}.theme-toggle,.menu-toggle{display: grid;place-items: center;width: 38px;height: 38px;border-radius: 999px;flex: none;background: var(--surface);border: 1.5px solid var(--border-strong);color: var(--text);cursor: pointer}.theme-toggle .icon-moon{display: none}.menu-toggle{display: none}.lang-toggle{display: grid;place-items: center;height: 38px;min-width: 38px;padding: 0 .7rem;border-radius: 999px;flex: none;background: var(--surface);border: 1.5px solid var(--border-strong);color: var(--text);cursor: pointer;font-family: var(--font-mono);font-weight: 600;font-size: var(--fs-micro);letter-spacing: .03em;text-decoration: none}html[data-theme="dark"] .theme-toggle .icon-sun{display: none}html[data-theme="dark"] .theme-toggle .icon-moon{display: block}.hero{position: relative;isolation: isolate;overflow: clip;padding: clamp(2rem,5vw,4rem) 0 clamp(2rem,4vw,3rem)}.hero-fx{position: absolute;inset: 0;z-index: -1;width: 100%;height: 100%;pointer-events: none}.hero-inner{display: grid;grid-template-columns: minmax(0,1.5fr) minmax(0,1fr);grid-template-areas: "text visual" "stats stats";gap: clamp(1.5rem,3.5vw,2.75rem) clamp(1.5rem,4vw,3.5rem);align-items: center}.hero-text{grid-area: text}.hero-visual{grid-area: visual;display: flex;flex-direction: column;align-items: center;justify-content: center;gap: 1.25rem}.hero-stats{grid-area: stats}.hero-name{font-size: var(--fs-h1);font-weight: 700;letter-spacing: -.035em;line-height: 1.1;margin-bottom: .55rem}.flap-word{white-space: nowrap}.flap-ch{display: inline-block;transform-origin: 50% 55%}.hero-name .sr-only{-webkit-user-select: none;user-select: none}.hero-role{margin: 0 0 .6rem;font-weight: 600;font-size: var(--fs-body);line-height: 1.45;color: var(--accent);text-wrap: balance}.hero-loc{display: inline-flex;align-items: center;gap: .35rem;margin: 0 0 .7rem;color: var(--text-muted);font-size: var(--fs-ui);font-weight: 500}.hero-loc svg{flex: none}.hero-loc[hidden]{display: none}.hero-tagline{font-size: var(--fs-lead);line-height: 1.45;color: var(--text);margin: 0 0 .75rem;font-weight: 500}.hero-summary{color: var(--text-muted);font-size: var(--fs-body);max-width: 56ch;margin: 0 0 1.4rem}.hero-cta{display: flex;flex-wrap: wrap;align-items: center;gap: .6rem}.hero-explore{display: inline-flex;align-items: center;gap: .35rem;margin-left: .35rem;font-family: var(--font-mono);font-weight: 600;font-size: var(--fs-ui);padding: .35rem .15rem}.hero-stats{list-style: none;margin: 0;padding: 0;display: grid;grid-template-columns: repeat(3,minmax(0,1fr));gap: 1.1rem 1.5rem}.hero-stats li{border-top: 1px solid var(--border-strong);padding-top: .7rem;min-width: 0}.hero-stats .stat-value{display: block;font-family: var(--font-mono);font-size: var(--fs-lead);font-weight: 700;letter-spacing: -.02em;color: var(--text);line-height: 1.15;font-variant-numeric: tabular-nums}.hero-stats .stat-label{display: block;margin-top: .3rem;font-size: var(--fs-meta);line-height: 1.45;color: var(--text-muted)}.pcard{--cut: 18px;--bar-on: var(--primary);--bar-off: color-mix(in srgb,var(--text) 11%,transparent);--rx: 0deg;--ry: 0deg;position: relative;isolation: isolate;width: 100%;max-width: 23rem;margin: 0;padding: 1.15rem 1.25rem 1rem;filter: drop-shadow(0 10px 22px rgba(16,28,46,.10));transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));transition: transform .7s var(--ease-out)}html[data-theme="dark"] .pcard{filter: drop-shadow(0 12px 26px rgba(0,0,0,.45))}.pcard[hidden]{display: none}.pcard::before,.pcard::after{z-index: -2}.pcard-shade,.pcard-glare,.pcard-sweep{position: absolute;inset: 0;z-index: -1;pointer-events: none;clip-path: polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)));opacity: 0;transition: opacity .5s var(--ease)}.pcard-sweep{z-index: 2}.pcard-shade{background: radial-gradient(circle at var(--mx,50%) var(--my,30%),transparent 35%,rgba(16,28,46,.08) 100%)}.pcard-glare{background: radial-gradient(circle at var(--mx,50%) var(--my,30%),color-mix(in srgb,var(--accent) 11%,transparent),transparent 55%)}html[data-theme="dark"] .pcard-shade{background: radial-gradient(circle at var(--mx,50%) var(--my,30%),transparent 35%,rgba(0,0,0,.3) 100%)}html[data-theme="dark"] .pcard-glare{background: radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.11),transparent 55%)}.pcard-sweep{background: linear-gradient(105deg,transparent 36%,rgba(255,255,255,.8) 50%,transparent 64%) 130% 0 / 260% 100% no-repeat;mix-blend-mode: overlay}html[data-theme="dark"] .pcard-sweep{background-image: linear-gradient(105deg,transparent 36%,rgba(255,255,255,.2) 50%,transparent 64%);mix-blend-mode: screen}html.deal .pcard{animation: pcard-reveal .9s var(--ease-out) var(--deal,0ms) backwards}html.deal .pcard-sweep{animation: pcard-sweep .9s cubic-bezier(.4,0,.2,1) calc(var(--deal,0ms) + 1.3s) backwards}html.deal .pcard-ovr-num,html.deal .pa-val{animation: num-in .5s var(--ease-out) calc(var(--deal,0ms) + 320ms + var(--i,0) * 70ms) backwards}html.deal-late{--deal: 420ms}html.splash-out .hero-stats.sp-here,html.splash-out .hero-cta.sp-here{transition: opacity .35s var(--ease) .25s}html.splash-on:not(.splash-out) .hero-stats.sp-here,html.splash-on:not(.splash-out) .hero-cta.sp-here{opacity: 0}html.splash-on:not(.splash-out) .hero-cta.sp-here{visibility: hidden}html.splash-on:not(.splash-out) .pcard,html.splash-on:not(.splash-out) .pcard *{animation-play-state: paused !important}.pcard::before,.pcard::after{content: "";position: absolute;z-index: -1;clip-path: polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)))}.pcard::before{inset: 0;background: var(--border-strong)}.pcard::after{--cut: 17.4px;inset: 1.5px;background: var(--surface)}.pcard-top{position: relative;display: grid;grid-template-columns: auto minmax(0,1fr) auto;align-items: center;gap: .9rem;padding-bottom: .9rem;border-bottom: 1px dashed var(--border-strong)}.pcard-top::before{content: "";position: absolute;top: -1.15rem;left: 0;width: 2.5rem;height: 3px;background: var(--accent)}.pcard-ovr{margin: 0;display: grid;justify-items: center;align-content: center;gap: .3rem;padding-right: .9rem;border-right: 1px solid var(--border);align-self: stretch}.pcard-ovr-num{font-family: var(--font-mono);font-size: var(--fs-h2);font-weight: 700;line-height: 1;letter-spacing: -.04em;font-variant-numeric: tabular-nums;color: var(--text)}.pcard-ovr-lbl{font-family: var(--font-mono);font-size: var(--fs-micro);font-weight: 700;line-height: 1;letter-spacing: .12em;color: var(--accent)}.pcard-id{min-width: 0}.pcard-name{margin: 0;font-family: var(--font-mono);font-size: var(--fs-ui);font-weight: 700;line-height: 1.3;letter-spacing: .03em;text-transform: uppercase;overflow-wrap: break-word}.pcard-pos{margin: .3rem 0 0;font-size: var(--fs-meta);line-height: 1.4;color: var(--text-muted)}.pcard-photo{position: relative;width: 5.25rem;aspect-ratio: 1;flex: none;overflow: hidden;background: var(--surface-2);clip-path: polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}.pcard-img{width: 100%;height: 100%;object-fit: cover}.pcard-img[hidden]{display: none}.pcard-initials{position: absolute;inset: 0;display: grid;place-items: center;background: var(--primary);color: var(--primary-ink);font-family: var(--font-mono);font-size: var(--fs-lead);font-weight: 700;letter-spacing: .04em}.pcard-initials[hidden]{display: none}.pcard-attrs{list-style: none;margin: .9rem 0 0;padding: 0;display: grid;gap: .65rem}.pcard-attr{display: grid;grid-template-columns: 2.4rem minmax(0,1fr) auto;align-items: baseline;column-gap: .6rem;row-gap: .3rem}.pa-abbr{font-family: var(--font-mono);font-size: var(--fs-meta);font-weight: 700;letter-spacing: .06em;color: var(--accent)}.pa-name{min-width: 0;font-size: var(--fs-meta);color: var(--text-muted);white-space: nowrap;overflow: hidden;text-overflow: ellipsis}.pa-val{font-family: var(--font-mono);font-size: var(--fs-body);font-weight: 700;line-height: 1;font-variant-numeric: tabular-nums}.pa-bar{grid-column: 2 / -1;display: grid;grid-template-columns: repeat(10,minmax(0,1fr));gap: 3px;height: 6px}.pa-seg{position: relative;overflow: hidden;background: var(--bar-off);border-radius: 1px}.pa-seg i{position: absolute;inset: 0;background: var(--bar-on);transform-origin: left center;transform: scaleX(var(--f,0))}html.deal .pa-seg i{animation: pa-fill .3s var(--ease) both;animation-delay: calc(var(--deal,0ms) + 320ms + var(--i,0) * 70ms + var(--k,0) * 24ms)}.pcard-note{margin-top: .9rem;padding-top: .6rem;border-top: 1px dashed var(--border-strong);font-family: var(--font-mono);font-size: var(--fs-micro);line-height: 1.4;letter-spacing: .02em;color: var(--text-muted)}@media screen{html.app-pending main > :not(.hero),html.app-pending .site-footer{display: none}}html:not(.js) .controls,html:not(.js) .map,html:not(.js) .listen{display: none}body::before{content: "";position: fixed;inset: 0;z-index: -1;pointer-events: none;background-image: radial-gradient(circle at 12px 12px,var(--grid-dot) 1px,transparent 1.6px);background-size: 24px 24px}.listen{--p: 0;--lc: var(--accent);position: relative;display: inline-grid;place-items: center;flex: none;width: 32px;height: 32px;padding: 0;border-radius: 999px;cursor: pointer;color: var(--text-muted);background: var(--surface);border: 1px solid var(--border-strong);transition: color .15s,border-color .15s,background-color .15s,transform .15s var(--ease)}.listen-dot{position: relative;display: grid;place-items: center;width: 30px;height: 30px;flex: none}.listen-ring{position: absolute;inset: 0;width: 100%;height: 100%;rotate: -90deg;overflow: visible;pointer-events: none}.listen-ring circle{fill: none;stroke-width: 2.2;opacity: 0;transition: opacity .2s}.listen-track{stroke: color-mix(in srgb,var(--lc) 20%,transparent)}.listen-prog{stroke: var(--lc);stroke-linecap: round;stroke-dasharray: 100;stroke-dashoffset: calc(100 - var(--p) * 100)}.listen-ico{position: absolute;inset: 0;display: grid;place-items: center;transition: opacity .15s,transform .22s var(--ease-out)}.listen-ico svg{width: 16px;height: 16px;stroke-width: 2}.listen-ico.is-hold{opacity: 0;transform: scale(.55)}.listen.listen-text{display: inline-flex;align-items: center;width: auto;height: auto;gap: .45rem;padding: .45rem 1.05rem .45rem .55rem;color: var(--text);background: transparent;border: 1.5px solid var(--border-strong)}.listen.listen-text.btn-sm{padding: .3rem .85rem .3rem .45rem}.listen-text .listen-dot{color: var(--lc)}.listen-text .listen-dot{width: 22px;height: 22px}.listen-text .listen-ico svg{width: 14px;height: 14px}.hero-listens{display: flex;flex-wrap: wrap;justify-content: center;gap: .5rem}@media (prefers-reduced-motion: reduce){html.deal .pa-seg i,html.deal .pa-val,html.deal .pcard-ovr-num,html.deal .pcard-sweep{animation: none}.pcard,html.deal .pcard{animation: none;transition: none;transform: none}.brand-mark.is-landing{animation: none}.listen,.listen-ico{transition: none}.listen-ico.is-hold{transform: none}}@media (pointer: coarse){.btn,.hero-explore,.site-nav a{min-height: 44px}.theme-toggle,.menu-toggle,.lang-toggle{height: 44px;min-width: 44px}.listen:not(.listen-text){width: 40px;height: 40px}}@media (max-width: 61.25em){.menu-toggle{display: grid}.site-nav{display: none;position: absolute;top: calc(100% + 6px);right: 1.25rem;margin: 0;flex-direction: column;gap: 0;min-width: 12rem;padding: .35rem;background: var(--surface);border: 1px solid var(--border);border-radius: var(--radius);box-shadow: var(--shadow-md)}.site-nav a{padding: .65rem .8rem;border-radius: 8px;font-size: var(--fs-body);color: var(--text)}.header-actions{margin-left: auto;gap: .4rem}}@media (max-width: 53.75em){.hero-inner{grid-template-columns: minmax(0,1fr);grid-template-areas: "text" "stats" "visual"}.hero:not(:has(~ *)) .hero-visual{display: none}}@media (max-width: 45em){.brand-name{position: absolute;width: 1px;height: 1px;margin: -1px;overflow: hidden;clip: rect(0 0 0 0);clip-path: inset(50%);white-space: nowrap}}@media (max-width: 35em){.hero{padding: 1.5rem 0 2.4rem}.hero-inner{row-gap: 1.5rem}.hero-summary{margin-bottom: 1.1rem}.hero-cta{gap: .55rem .45rem}.hero-cta .btn{padding-inline: .7rem;gap: .35rem}.hero-stats{grid-template-columns: repeat(2,minmax(0,1fr));gap: .9rem 1rem}.hero-stats .stat-value{font-size: min(var(--fs-lead),4.4vw);letter-spacing: -.03em}.pcard{--cut: 14px;max-width: none;padding: 1rem 1rem .9rem}.pcard::after{--cut: 13.4px}.pcard-top{gap: .75rem;padding-bottom: .75rem}.pcard-top::before{top: -1rem}.pcard-ovr{padding-right: .75rem}.pcard-photo{width: 4.25rem}.pcard-attrs{margin-top: .75rem;gap: .55rem}}@media (max-width: 23.75em){.header-inner{gap: .7rem}.header-actions{gap: .3rem}.header-contact{padding-inline: .7rem}}@media (max-width: 17em){.header-contact span{position: absolute;width: 1px;height: 1px;overflow: hidden;clip-path: inset(50%);white-space: nowrap}}html.js{scrollbar-gutter: stable}html.splash-on .splash{--sp-face-hi: color-mix(in srgb,var(--accent) 52%,#ffffff);--sp-face-lo: color-mix(in srgb,var(--accent) 88%,#0a1633);--sp-side-hi: color-mix(in srgb,var(--accent) 52%,#0a1633);--sp-side-lo: color-mix(in srgb,var(--accent) 18%,#050a18);--sp-floor: rgba(16,28,46,.30);--sp-glow: color-mix(in srgb,var(--accent) 9%,var(--bg));position: absolute;z-index: 1000;pointer-events: none;display: grid;grid-template-rows: 100%;place-items: center;transition: opacity .42s var(--ease),visibility 0s linear .42s;animation: sp-failsafe .3s linear 4.5s forwards}html.splash-on .splash:not(.sp-set){display: none !important}html.splash-on .brand-mark:not(.is-landing){opacity: 0}.brand-mark.is-landing{animation: mark-land .5s var(--ease-out) both}html[data-theme="dark"].splash-on .splash{--sp-face-hi: color-mix(in srgb,var(--accent) 58%,#ffffff);--sp-face-lo: color-mix(in srgb,var(--accent) 80%,#0a1633);--sp-side-hi: color-mix(in srgb,var(--accent) 47%,#0a1633);--sp-side-lo: color-mix(in srgb,var(--accent) 16%,#03060f);--sp-floor: rgba(0,0,0,.55);--sp-glow: color-mix(in srgb,var(--accent) 14%,var(--bg))}.sp-art{width: min(78%,300px);height: auto;max-height: 100%;overflow: visible;stroke: none}.sp-line use{fill: none;stroke: var(--accent);stroke-width: 1.5;stroke-linejoin: round;stroke-dasharray: 1 1;stroke-dashoffset: 1;animation: sp-draw .45s cubic-bezier(.5,0,.3,1) both,sp-rim .24s ease .6s both}.sp-line use:nth-child(2){animation-delay: .05s,.6s}.sp-line use:nth-child(3){animation-delay: .11s,.6s}.sp-stop-hi{stop-color: var(--sp-face-hi)}.sp-stop-lo{stop-color: var(--sp-face-lo)}.sp-rise{animation: sp-rise .42s cubic-bezier(.45,0,.2,1) .18s both}.sp-wave{animation: sp-wave .54s linear .18s both}.sp-depth use{fill: color-mix(in srgb,var(--sp-side-lo) calc(var(--i) * 9%),var(--sp-side-hi));stroke: color-mix(in srgb,var(--sp-side-lo) calc(var(--i) * 9%),var(--sp-side-hi));stroke-width: 1.4;stroke-linejoin: round;transform: translate(calc(var(--i) * 1.05px),calc(var(--i) * 1.15px));animation: sp-extrude .3s cubic-bezier(.2,.9,.3,1.15) .57s both}.sp-floor{fill: url(#sp-floor-grad);transform-origin: 172px 134px;animation: sp-floor .3s ease-out .57s both}.sp-floor-in{stop-color: var(--sp-floor)}.sp-floor-out{stop-color: var(--sp-floor);stop-opacity: 0}.sp-sheen{fill: url(#sp-sheen-grad);animation: sp-sheen .33s cubic-bezier(.4,0,.2,1) .78s both}.sp-sheen-mid{stop-color: #ffffff;stop-opacity: .55}.sp-sheen-edge{stop-color: #ffffff;stop-opacity: 0}@media (prefers-reduced-motion: reduce){.splash *,.splash *::before{animation-duration: 1ms !important;animation-delay: 0s !important}}@media (forced-colors: active){.pcard,.pa-seg{outline: 1px solid}.pa-seg i{forced-color-adjust: none;background: Highlight}}@keyframes num-in{from{opacity: 0;transform: translateY(.55em)}}@keyframes pcard-reveal{from{opacity: 0;transform: perspective(900px) translateY(22px) rotateX(12deg) rotateY(-86deg) scale(.9)}50%{opacity: 1}to{opacity: 1;transform: perspective(900px) rotateX(0deg) rotateY(0deg)}}@keyframes pcard-sweep{from{opacity: 1;background-position: 130% 0}to{opacity: 1;background-position: -30% 0}}@keyframes pa-fill{from{transform: scaleX(0)}}@keyframes mark-land{from{opacity: 0;transform: scale(.62)}35%{opacity: 1}}@keyframes sp-failsafe{99%,to{opacity: 0;visibility: hidden;pointer-events: none}}@keyframes sp-draw{to{stroke-dashoffset: 0}}@keyframes sp-rim{to{stroke-opacity: .35}}@keyframes sp-rise{from{transform: translateY(128px)}to{transform: translateY(-16px)}}@keyframes sp-wave{from{transform: translateX(0)}to{transform: translateX(-120px)}}@keyframes sp-extrude{from{transform: translate(0,0);opacity: 0}20%{opacity: 1}}@keyframes sp-floor{from{opacity: 0;transform: scale(.6,.4)}}@keyframes sp-sheen{from{transform: translateX(-80px) skewX(-18deg)}to{transform: translateX(440px) skewX(-18deg)}}</style>
+  <!-- /build:css -->
 
   <!-- Set saved theme before first paint to avoid a flash. Also marks the page
        as scripted: "js" hides the controls that need JavaScript only when it's
-       off, and "app-pending" keeps the page body unpainted until app.js has
-       rendered it (no layout shift; app.js removes it, styles.css has a 3s
-       backstop). -->
+       off, and "app-pending" leaves out what is below the first screen until
+       app.js has rendered it (no layout shift; app.js removes it, and so do the
+       two lines below if app.js never gets here). The first screen itself is in
+       this file as app.js draws it, in both languages, so it shows at once.
+       "deal" lets the player card make its entrance (not for crawlers, nor
+       under reduced motion). -->
   <script>
     (function () {
-      document.documentElement.classList.add("js", "app-pending");
+      var d = document.documentElement;
+      d.classList.add("js", "app-pending");
+      function show() {
+        d.classList.remove("app-pending");
+        var b = window.ecsEarly;   // app.js isn't here: a link tapped meanwhile still leads where it should
+        if (b && b.href && !window.ecsApp) { window.ecsEarly = null; b.click(); }
+      }
+      window.addEventListener("load", function () { if (!window.ecsApp) show(); });   // app.js didn't load
+      setTimeout(show, 5000);   // or it stopped halfway, or the network hangs
+      if (!/bot|crawl|spider|slurp|preview|lighthouse|pagespeed|headless/i.test(navigator.userAgent) &&
+          !window.matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("deal");
+      function saved(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }   // (storage may be blocked)
       try {
-        var t = localStorage.getItem("theme") ||
+        var q = /[?&]lang=(fr|en)\b/.exec(location.search);
+        if ((q ? q[1] : saved("lang")) === "fr") d.lang = "fr";   // the French first screen (build:fr) goes in before the first paint
+        var t = saved("theme") ||
           (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
         document.documentElement.setAttribute("data-theme", t);
         var m = document.getElementById("meta-theme-color");
         if (m) m.setAttribute("content", t === "dark" ? "#0d1220" : "#f5f6f9");
       } catch (e) {}
     })();
+    // a tap on something that needs app.js or leads further down, before app.js is here: kept, and carried out as soon as it is
+    // (an e-mail or phone link too: opening one while the page loads makes the browser drop the scripts still on their way)
+    document.addEventListener("click", function (ev) {
+      var b = document.documentElement.classList.contains("app-pending") && ev.target.closest && ev.target.closest("#theme-toggle, #lang-toggle, #menu-toggle, .listen, a[href^='#'], a[href^='mailto:'], a[href^='tel:']");
+      if (b) { ev.preventDefault(); ev.stopImmediatePropagation(); window.ecsEarly = b; }
+    }, true);
   </script>
 
   <!-- Intro splash (#splash, first thing in <body>): decided here, before first
@@ -195,22 +100,20 @@
     (function () {
       var d = document.documentElement, ended = false;
       try {
-        if (sessionStorage.getItem("ecs-intro") ||
+        if (sessionStorage.getItem("ecs-intro") || /^#entry-/.test(location.hash) || /[?&](q|skill|cat|featured|present|sort|view)=/.test(location.search) ||
             window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
             document.visibilityState === "hidden" ||
             /bot|crawl|spider|slurp|preview|lighthouse|pagespeed|headless/i.test(navigator.userAgent)) return;
         sessionStorage.setItem("ecs-intro", "1");
       } catch (e) { return; }   // no session storage: skip it rather than replay it on every page
-      d.classList.add("splash-on");
+      d.classList.add("splash-on", "deal-late");
       function cleanup() {
         d.classList.remove("splash-on", "splash-out", "splash-flying");
-        var held = document.querySelectorAll("[data-splash-inert]");
-        for (var i = 0; i < held.length; i++) { held[i].inert = false; held[i].removeAttribute("data-splash-inert"); }
         var s = document.getElementById("splash");
         if (s && s.parentNode) s.parentNode.removeChild(s);
       }
       // Ends the intro: at once (now), by flying the mark into the header
-      // (`fly` is part 2's flight, about .75s; it returns false if it can't
+      // (`fly` is part 2's flight, about .55s; it returns false if it can't
       // run), or with a short fade (about .45s). app.js listens for
       // "ecs:intro-end" to deal the player card in.
       window.ecsIntroEnd = function (now, fly) {
@@ -232,10 +135,11 @@
 <body class="page-home">
   <!-- Intro splash: "ecs" in Roboto Mono Bold, as vector outlines (so it can't
        flash a fallback font), drawn, filled and extruded by CSS (styles.css,
-       "Intro splash"), then flown into the header's brand mark (the script at
-       the end of <body>). Removed from the page once it has played. -->
-  <div class="splash" id="splash" role="img" aria-label="Elias Charbel Salameh" hidden>
-    <div class="sp-bg" aria-hidden="true"></div>
+       "Intro splash") where the player card is about to be, beside the text or
+       under it, so the page can be read and used meanwhile; then flown into the
+       header's brand mark (the script right after the hero). Removed from the
+       page once it has played. -->
+  <div class="splash" id="splash" aria-hidden="true" hidden>
     <svg class="sp-art" viewBox="-12 -18 368 172" aria-hidden="true" focusable="false">
       <defs>
         <path id="sp-e" pathLength="1" d="M55.4 112.2Q71.1 112.2 82.6 106.1Q94.1 100 99.4 92.5L85.5 77.5Q80.7 83.7 73 86.8Q65.3 89.9 57.1 89.9Q51.3 89.9 46.4 88.1Q41.5 86.3 37.7 83Q34 79.8 31.8 75.8Q29.6 71.9 28.2 65.4V65.1H101.6V53.3Q101.6 41.4 98.3 31.6Q95 21.7 88.7 14.7Q82.3 7.7 73.2 3.9Q64 0 52.3 0Q41 0 31.4 4.1Q21.8 8.2 14.8 15.6Q7.8 23 3.9 33.2Q0 43.5 0 55.9V59.9Q0 70.8 4 80.3Q7.9 89.9 15.2 96.9Q22.5 104 32.7 108.1Q42.9 112.2 55.4 112.2ZM52.1 22.5Q57.4 22.5 61.5 24.1Q65.5 25.8 68.3 28.6Q71.1 31.5 72.7 35.4Q74.3 39.3 74.3 43.7V45.9H28.7Q29.7 40.6 31.7 36.3Q33.7 32 36.7 28.9Q39.6 25.8 43.5 24.1Q47.4 22.5 52.1 22.5Z"/>
@@ -266,7 +170,6 @@
       </g>
       <g class="sp-line"><use href="#sp-e"/><use href="#sp-c"/><use href="#sp-s"/></g>
     </svg>
-    <div class="sp-name" data-text="Elias Charbel Salameh" aria-hidden="true"></div>
   </div>
 
   <a class="skip-link" href="#timeline" data-i18n="skip">Skip to timeline</a>
@@ -292,10 +195,11 @@
           <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg>
           <span data-i18n="contact_btn">Contact</span>
         </a>
-        <!-- accessible name and title are set by app.js and start with the visible "FR" / "EN" -->
-        <button class="lang-toggle" id="lang-toggle" type="button" aria-label="FR, switch to French" title="FR, switch to French">
+        <!-- the page in the other language; with JavaScript, app.js translates in place instead of
+             loading it. Its name starts with the visible "FR" / "EN" -->
+        <a class="lang-toggle" id="lang-toggle" href="fr/" hreflang="fr" aria-label="FR, switch to French" title="FR, switch to French" data-i18n-aria="lang_switch" data-i18n-title="lang_switch">
           <span id="lang-label">FR</span>
-        </button>
+        </a>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark / light" title="Toggle dark / light" data-i18n-aria="theme_toggle" data-i18n-title="theme_toggle">
           <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8" stroke-linecap="round"/></svg>
           <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
@@ -311,10 +215,11 @@
     <!-- ============================= HERO ============================= -->
     <!-- The "build:NAME" regions on this page hold a static copy of the
          data.js content (name, role, figures, every timeline entry, skills,
-         contact links), written by tools/build.mjs, for search engines, link
-         previews and visitors without JavaScript. app.js replaces each one
-         with the interactive version. Don't edit inside them: edit data.js and
-         run `node tools/build.mjs`. -->
+         contact links), written by tools/build.mjs. Everyone sees the first
+         screen's from the start, and app.js keeps them as they are; those below
+         are for search engines, link previews and visitors without JavaScript,
+         and app.js puts the interactive version in their place. Don't edit
+         inside them: edit data.js and run `node tools/build.mjs`. -->
     <section class="hero" id="about">
       <!-- the rover that maps the hero and drives where you point (assets/js/rover.js) -->
       <canvas class="hero-fx" id="hero-fx" aria-hidden="true"></canvas>
@@ -323,34 +228,117 @@
           <!-- build:hero -->
           <h1 class="hero-name" id="hero-name">Elias Charbel SALAMEH</h1>
           <p class="hero-role" id="hero-role">CIFRE PhD Candidate at Stellantis</p>
-          <p class="hero-loc" id="hero-loc"><span>Bordeaux, France</span></p>
-          <p class="hero-tagline" id="hero-tagline">Combining model-based control and data-driven solutions to provide low consumption and certifiable smart automotive algorithms.</p>
-          <p class="hero-summary" id="hero-summary">Hands-on experience across control systems, computer vision, SLAM and deep learning.</p>
-          <div class="hero-cta" id="hero-cta">
-            <a class="btn btn-primary" href="mailto:esalameh@proton.me">Email me</a>
-            <a class="btn btn-ghost" href="https://www.linkedin.com/in/eliascharbelsalameh" rel="me">LinkedIn</a>
-            <a class="btn btn-ghost" href="https://github.com/eliascharbelsalameh" rel="me">GitHub</a>
-            <a class="btn btn-ghost" href="blog/">Blog</a>
-          </div>
+          <p class="hero-loc" id="hero-loc"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Bordeaux, France</span></p>
+          <p class="hero-tagline" id="hero-tagline">Combining model-based control and AI to build smart automotive algorithms that use little energy and can be certified.</p>
+          <p class="hero-summary" id="hero-summary">Hands-on experience with adaptive cruise control (MPC, safe reinforcement learning), SLAM on a quadruped robot and computer vision for car assembly lines.</p>
+          <div class="hero-cta" id="hero-cta"><a class="btn btn-primary" href="mailto:&#101;&#115;&#97;&#108;&#97;&#109;&#101;&#104;&#64;&#112;&#114;&#111;&#116;&#111;&#110;&#46;&#109;&#101;"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg><span>Email me</span></a><a class="btn btn-ghost" href="https://www.linkedin.com/in/eliascharbelsalameh" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="currentColor"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4M11 17v-7" stroke="currentColor"/></svg><span>LinkedIn</span></a><a class="btn btn-ghost" href="https://github.com/eliascharbelsalameh" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.300-4.6-1.1-4.6-5a4 4 0 0 1 1-2.7c-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7a4 4 0 0 1 1 2.7c0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.8v2.7c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg><span>GitHub</span></a><button class="listen btn btn-ghost listen-text" type="button" data-clip="section-intro" data-title="Introduction" aria-pressed="false" aria-label="Listen to the introduction"><span class="listen-dot" aria-hidden="true"><svg class="listen-ring" viewBox="0 0 36 36" focusable="false"><circle class="listen-track" cx="18" cy="18" r="16"/><circle class="listen-prog" cx="18" cy="18" r="16" pathLength="100"/></svg><span class="listen-ico is-say"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.4h3.1L12 5.6v12.8l-4.9-3.8H4z" stroke-linejoin="round"/><path d="M15.6 9.2a3.9 3.9 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8" stroke-linecap="round"/></svg></span><span class="listen-ico is-hold"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6.5v11M15 6.5v11" stroke-linecap="round" stroke-width="2.7"/></svg></span></span><span class="listen-txt">Listen</span></button><a class="hero-explore" href="#timeline">Explore the timeline<span class="hero-explore-ico"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
           <!-- /build:hero -->
         </div>
         <div class="hero-visual">
           <!-- "player card": photo, name, position and the rated skill groups,
-               built by app.js from profile + skills (`rating`, `abbr`) in data.js -->
-          <figure class="pcard" id="player-card" hidden></figure>
+               from profile + skills (`rating`, `abbr`) in data.js -->
+          <!-- build:visual -->
+          <figure class="pcard" id="player-card"><div class="pcard-top"><p class="pcard-ovr"><span class="pcard-ovr-num" aria-hidden="true">94</span><span class="pcard-ovr-lbl" aria-hidden="true">OVR</span><span class="sr-only">Overall rating: 94 out of 99</span></p><div class="pcard-id"><p class="pcard-name">Elias Charbel SALAMEH</p><p class="pcard-pos">PhD candidate · control &amp; AI</p></div><div class="pcard-photo"><img class="pcard-img" width="160" height="160" decoding="async" src="assets/images/profile-card.webp" alt="Portrait of Elias Charbel SALAMEH"><span class="pcard-initials" aria-hidden="true" hidden>ECS</span></div></div><ul class="pcard-attrs" aria-label="Skill ratings"><li class="pcard-attr" style="--i:0"><span class="pa-abbr" aria-hidden="true">PRG</span><span class="pa-name" aria-hidden="true">Programming</span><span class="pa-val" aria-hidden="true">90</span><span class="sr-only">Programming: 90 out of 99</span><span class="pa-bar" aria-hidden="true"><span class="pa-seg is-on"><i style="--f:1.00;--k:0"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:1"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:2"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:3"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:4"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:5"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:6"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:7"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:8"></i></span><span class="pa-seg"></span></span></li><li class="pcard-attr" style="--i:1"><span class="pa-abbr" aria-hidden="true">ROB</span><span class="pa-name" aria-hidden="true">Robotics &amp; Simulation</span><span class="pa-val" aria-hidden="true">91</span><span class="sr-only">Robotics &amp; Simulation: 91 out of 99</span><span class="pa-bar" aria-hidden="true"><span class="pa-seg is-on"><i style="--f:1.00;--k:0"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:1"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:2"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:3"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:4"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:5"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:6"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:7"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:8"></i></span><span class="pa-seg is-on"><i style="--f:0.10;--k:9"></i></span></span></li><li class="pcard-attr" style="--i:2"><span class="pa-abbr" aria-hidden="true">AI</span><span class="pa-name" aria-hidden="true">AI &amp; Machine Learning</span><span class="pa-val" aria-hidden="true">97</span><span class="sr-only">AI &amp; Machine Learning: 97 out of 99</span><span class="pa-bar" aria-hidden="true"><span class="pa-seg is-on"><i style="--f:1.00;--k:0"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:1"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:2"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:3"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:4"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:5"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:6"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:7"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:8"></i></span><span class="pa-seg is-on"><i style="--f:0.70;--k:9"></i></span></span></li><li class="pcard-attr" style="--i:3"><span class="pa-abbr" aria-hidden="true">CTL</span><span class="pa-name" aria-hidden="true">Control &amp; Systems</span><span class="pa-val" aria-hidden="true">94</span><span class="sr-only">Control &amp; Systems: 94 out of 99</span><span class="pa-bar" aria-hidden="true"><span class="pa-seg is-on"><i style="--f:1.00;--k:0"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:1"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:2"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:3"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:4"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:5"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:6"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:7"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:8"></i></span><span class="pa-seg is-on"><i style="--f:0.40;--k:9"></i></span></span></li><li class="pcard-attr" style="--i:4"><span class="pa-abbr" aria-hidden="true">MGT</span><span class="pa-name" aria-hidden="true">Management &amp; Soft Skills</span><span class="pa-val" aria-hidden="true">96</span><span class="sr-only">Management &amp; Soft Skills: 96 out of 99</span><span class="pa-bar" aria-hidden="true"><span class="pa-seg is-on"><i style="--f:1.00;--k:0"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:1"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:2"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:3"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:4"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:5"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:6"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:7"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:8"></i></span><span class="pa-seg is-on"><i style="--f:0.60;--k:9"></i></span></span></li></ul><figcaption class="pcard-note">Self-assessed ratings, out of 99</figcaption><span class="pcard-shade" aria-hidden="true"></span><span class="pcard-glare" aria-hidden="true"></span><span class="pcard-sweep" aria-hidden="true"></span></figure>
+          <div class="hero-listens"><button class="listen btn btn-ghost btn-sm listen-text" type="button" data-clip="section-card" data-title="About this card" aria-pressed="false" aria-label="About this card"><span class="listen-dot" aria-hidden="true"><svg class="listen-ring" viewBox="0 0 36 36" focusable="false"><circle class="listen-track" cx="18" cy="18" r="16"/><circle class="listen-prog" cx="18" cy="18" r="16" pathLength="100"/></svg><span class="listen-ico is-say"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.4h3.1L12 5.6v12.8l-4.9-3.8H4z" stroke-linejoin="round"/><path d="M15.6 9.2a3.9 3.9 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8" stroke-linecap="round"/></svg></span><span class="listen-ico is-hold"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6.5v11M15 6.5v11" stroke-linecap="round" stroke-width="2.7"/></svg></span></span><span class="listen-txt">This card</span></button><button class="listen btn btn-ghost btn-sm listen-text" type="button" data-clip="section-rover" data-title="About the robot" aria-pressed="false" aria-label="About the robot"><span class="listen-dot" aria-hidden="true"><svg class="listen-ring" viewBox="0 0 36 36" focusable="false"><circle class="listen-track" cx="18" cy="18" r="16"/><circle class="listen-prog" cx="18" cy="18" r="16" pathLength="100"/></svg><span class="listen-ico is-say"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.4h3.1L12 5.6v12.8l-4.9-3.8H4z" stroke-linejoin="round"/><path d="M15.6 9.2a3.9 3.9 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8" stroke-linecap="round"/></svg></span><span class="listen-ico is-hold"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6.5v11M15 6.5v11" stroke-linecap="round" stroke-width="2.7"/></svg></span></span><span class="listen-txt">The robot</span></button></div>
+          <!-- /build:visual -->
         </div>
         <ul class="hero-stats" id="hero-stats" aria-label="Key figures" data-i18n-aria="stats_label">
           <!-- build:stats -->
-          <li><span class="stat-value">990/990</span><span class="stat-label">TOEIC English (C1)</span></li>
-          <li><span class="stat-value">5.0/5.0</span><span class="stat-label">Master&#39;s GPA (excellent)</span></li>
-          <li><span class="stat-value">NVIDIA Certified</span><span class="stat-label">AI Model &amp; Application Development</span></li>
-          <li><span class="stat-value">42</span><span class="stat-label">Judges led at WRO 2025</span></li>
-          <li><span class="stat-value">3</span><span class="stat-label">Languages: English C1, French C1 (professional), Arabic (native)</span></li>
-          <li><span class="stat-value">166 kg</span><span class="stat-label">Squat, one-rep max</span></li>
+          <li><span class="stat-value">990/990</span> <span class="stat-label">TOEIC English (C1)</span></li>
+          <li><span class="stat-value">5.0/5.0</span> <span class="stat-label">Master&#39;s GPA (excellent)</span></li>
+          <li><span class="stat-value">NVIDIA Certified</span> <span class="stat-label">AI Model &amp; Application Development</span></li>
+          <li><span class="stat-value">42</span> <span class="stat-label">Judges led at WRO 2025</span></li>
+          <li><span class="stat-value">3</span> <span class="stat-label">Languages: English C1, French C1 (professional), Arabic (native)</span></li>
+          <li><span class="stat-value">166 kg</span> <span class="stat-label">Squat, one-rep max</span></li>
           <!-- /build:stats -->
         </ul>
       </div>
     </section>
+    <!-- build:fr -->
+    <template id="hero-fr"><div><h1 class="hero-name" id="hero-name">Elias Charbel SALAMEH</h1><p class="hero-role" id="hero-role">Doctorant CIFRE chez Stellantis</p><p class="hero-loc" id="hero-loc"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Bordeaux, France</span></p><p class="hero-tagline" id="hero-tagline">Alliant commande à base de modèles et IA pour concevoir des algorithmes automobiles intelligents, économes en énergie et certifiables.</p><p class="hero-summary" id="hero-summary">Expérience pratique : régulateur de vitesse adaptatif (MPC, apprentissage par renforcement sûr), SLAM sur robot quadrupède, vision par ordinateur pour lignes d&#39;assemblage automobile.</p><div class="hero-cta" id="hero-cta"><a class="btn btn-primary" href="mailto:&#101;&#115;&#97;&#108;&#97;&#109;&#101;&#104;&#64;&#112;&#114;&#111;&#116;&#111;&#110;&#46;&#109;&#101;"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg><span>M&#39;écrire</span></a><a class="btn btn-ghost" href="https://www.linkedin.com/in/eliascharbelsalameh" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="currentColor"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4M11 17v-7" stroke="currentColor"/></svg><span>LinkedIn</span></a><a class="btn btn-ghost" href="https://github.com/eliascharbelsalameh" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.300-4.6-1.1-4.6-5a4 4 0 0 1 1-2.7c-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7a4 4 0 0 1 1 2.7c0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.8v2.7c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg><span>GitHub</span></a><button class="listen btn btn-ghost listen-text" type="button" data-clip="section-intro" data-title="Introduction" aria-pressed="false" aria-label="Écouter l&#39;introduction"><span class="listen-dot" aria-hidden="true"><svg class="listen-ring" viewBox="0 0 36 36" focusable="false"><circle class="listen-track" cx="18" cy="18" r="16"/><circle class="listen-prog" cx="18" cy="18" r="16" pathLength="100"/></svg><span class="listen-ico is-say"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.4h3.1L12 5.6v12.8l-4.9-3.8H4z" stroke-linejoin="round"/><path d="M15.6 9.2a3.9 3.9 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8" stroke-linecap="round"/></svg></span><span class="listen-ico is-hold"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6.5v11M15 6.5v11" stroke-linecap="round" stroke-width="2.7"/></svg></span></span><span class="listen-txt">Écouter</span></button><a class="hero-explore" href="#timeline">Explorer le parcours<span class="hero-explore-ico"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div></div><div><figure class="pcard" id="player-card"><div class="pcard-top"><p class="pcard-ovr"><span class="pcard-ovr-num" aria-hidden="true">94</span><span class="pcard-ovr-lbl" aria-hidden="true">GÉN</span><span class="sr-only">Note générale : 94 sur 99</span></p><div class="pcard-id"><p class="pcard-name">Elias Charbel SALAMEH</p><p class="pcard-pos">Doctorant · automatique &amp; IA</p></div><div class="pcard-photo"><img class="pcard-img" width="160" height="160" decoding="async" src="assets/images/profile-card.webp" alt="Portrait d&#39;Elias Charbel SALAMEH"><span class="pcard-initials" aria-hidden="true" hidden>ECS</span></div></div><ul class="pcard-attrs" aria-label="Notes par compétence"><li class="pcard-attr" style="--i:0"><span class="pa-abbr" aria-hidden="true">PRG</span><span class="pa-name" aria-hidden="true">Programmation</span><span class="pa-val" aria-hidden="true">90</span><span class="sr-only">Programmation : 90 sur 99</span><span class="pa-bar" aria-hidden="true"><span class="pa-seg is-on"><i style="--f:1.00;--k:0"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:1"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:2"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:3"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:4"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:5"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:6"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:7"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:8"></i></span><span class="pa-seg"></span></span></li><li class="pcard-attr" style="--i:1"><span class="pa-abbr" aria-hidden="true">ROB</span><span class="pa-name" aria-hidden="true">Robotique &amp; simulation</span><span class="pa-val" aria-hidden="true">91</span><span class="sr-only">Robotique &amp; simulation : 91 sur 99</span><span class="pa-bar" aria-hidden="true"><span class="pa-seg is-on"><i style="--f:1.00;--k:0"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:1"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:2"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:3"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:4"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:5"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:6"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:7"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:8"></i></span><span class="pa-seg is-on"><i style="--f:0.10;--k:9"></i></span></span></li><li class="pcard-attr" style="--i:2"><span class="pa-abbr" aria-hidden="true">IA</span><span class="pa-name" aria-hidden="true">IA &amp; apprentissage automatique</span><span class="pa-val" aria-hidden="true">97</span><span class="sr-only">IA &amp; apprentissage automatique : 97 sur 99</span><span class="pa-bar" aria-hidden="true"><span class="pa-seg is-on"><i style="--f:1.00;--k:0"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:1"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:2"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:3"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:4"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:5"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:6"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:7"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:8"></i></span><span class="pa-seg is-on"><i style="--f:0.70;--k:9"></i></span></span></li><li class="pcard-attr" style="--i:3"><span class="pa-abbr" aria-hidden="true">CMD</span><span class="pa-name" aria-hidden="true">Commande &amp; systèmes</span><span class="pa-val" aria-hidden="true">94</span><span class="sr-only">Commande &amp; systèmes : 94 sur 99</span><span class="pa-bar" aria-hidden="true"><span class="pa-seg is-on"><i style="--f:1.00;--k:0"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:1"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:2"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:3"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:4"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:5"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:6"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:7"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:8"></i></span><span class="pa-seg is-on"><i style="--f:0.40;--k:9"></i></span></span></li><li class="pcard-attr" style="--i:4"><span class="pa-abbr" aria-hidden="true">MGT</span><span class="pa-name" aria-hidden="true">Management &amp; savoir-être</span><span class="pa-val" aria-hidden="true">96</span><span class="sr-only">Management &amp; savoir-être : 96 sur 99</span><span class="pa-bar" aria-hidden="true"><span class="pa-seg is-on"><i style="--f:1.00;--k:0"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:1"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:2"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:3"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:4"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:5"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:6"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:7"></i></span><span class="pa-seg is-on"><i style="--f:1.00;--k:8"></i></span><span class="pa-seg is-on"><i style="--f:0.60;--k:9"></i></span></span></li></ul><figcaption class="pcard-note">Notes auto-évaluées, sur 99</figcaption><span class="pcard-shade" aria-hidden="true"></span><span class="pcard-glare" aria-hidden="true"></span><span class="pcard-sweep" aria-hidden="true"></span></figure><div class="hero-listens"><button class="listen btn btn-ghost btn-sm listen-text" type="button" data-clip="section-card" data-title="À propos de cette carte" aria-pressed="false" aria-label="À propos de cette carte"><span class="listen-dot" aria-hidden="true"><svg class="listen-ring" viewBox="0 0 36 36" focusable="false"><circle class="listen-track" cx="18" cy="18" r="16"/><circle class="listen-prog" cx="18" cy="18" r="16" pathLength="100"/></svg><span class="listen-ico is-say"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.4h3.1L12 5.6v12.8l-4.9-3.8H4z" stroke-linejoin="round"/><path d="M15.6 9.2a3.9 3.9 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8" stroke-linecap="round"/></svg></span><span class="listen-ico is-hold"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6.5v11M15 6.5v11" stroke-linecap="round" stroke-width="2.7"/></svg></span></span><span class="listen-txt">Cette carte</span></button><button class="listen btn btn-ghost btn-sm listen-text" type="button" data-clip="section-rover" data-title="À propos du robot" aria-pressed="false" aria-label="À propos du robot"><span class="listen-dot" aria-hidden="true"><svg class="listen-ring" viewBox="0 0 36 36" focusable="false"><circle class="listen-track" cx="18" cy="18" r="16"/><circle class="listen-prog" cx="18" cy="18" r="16" pathLength="100"/></svg><span class="listen-ico is-say"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.4h3.1L12 5.6v12.8l-4.9-3.8H4z" stroke-linejoin="round"/><path d="M15.6 9.2a3.9 3.9 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8" stroke-linecap="round"/></svg></span><span class="listen-ico is-hold"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6.5v11M15 6.5v11" stroke-linecap="round" stroke-width="2.7"/></svg></span></span><span class="listen-txt">Robot</span></button></div></div><ul><li><span class="stat-value">990/990</span> <span class="stat-label">TOEIC anglais (C1)</span></li><li><span class="stat-value">5,0/5,0</span> <span class="stat-label">Moyenne de master (excellent)</span></li><li><span class="stat-value">NVIDIA Certified</span> <span class="stat-label">AI Model &amp; Application Development</span></li><li><span class="stat-value">42</span> <span class="stat-label">Juges encadrés à la WRO 2025</span></li><li><span class="stat-value">3</span> <span class="stat-label">Langues : anglais C1, français C1 (professionnel), arabe (langue maternelle)</span></li><li><span class="stat-value">166 kg</span> <span class="stat-label">Squat, record sur une répétition</span></li></ul></template>
+    <script>
+      if (document.documentElement.lang === "fr") (function (labels, parts) {
+        [".hero-text", ".hero-visual", ".hero-stats"].forEach(function (s, i) { document.querySelector(s).innerHTML = parts[i].innerHTML; });
+        document.querySelectorAll(".site-header [data-i18n]").forEach(function (el) { el.textContent = labels[el.getAttribute("data-i18n")]; });
+      })({"nav_about":"Profil","nav_highlights":"Points forts","nav_timeline":"Parcours","nav_skills":"Compétences","nav_blog":"Blog","contact_btn":"Contact"}, document.getElementById("hero-fr").content.children);
+    </script>
+    <!-- /build:fr -->
+
+    <!-- Intro splash, part 2: put the letters where the player card will be (the
+         part of it that is on screen; on phones where the key figures or, on a
+         small one, the buttons go) and, when they are finished, fly them into the
+         header's brand mark while what belongs there comes in. Before the first
+         paint, so nothing jumps. -->
+    <script>
+      (function () {
+        var d = document.documentElement, s = document.getElementById("splash");
+        if (!s) return;
+        if (!d.classList.contains("splash-on")) { s.parentNode.removeChild(s); return; }
+        var spot, r, low;
+        [110, 60].forEach(function (room) {   // the first of the three with room on the screen, or else with a little room
+          [".hero-visual", ".hero-stats", ".hero-cta"].forEach(function (q) {
+            var e = document.querySelector(q), b = e && e.getBoundingClientRect(), l = b ? Math.min(b.bottom, window.innerHeight) : 0;
+            if (!spot && b && l - b.top >= room) { spot = e; r = b; low = l; }
+          });
+        });
+        s.classList.add("sp-set");   // in its place: it may be painted now
+        // no room for it, or no styles: straight to the page
+        if (!spot || window.getComputedStyle(s).display === "none") { window.ecsIntroEnd(true); return; }
+        spot.classList.add("sp-here");
+        s.style.left = r.left + "px"; s.style.top = (r.top + window.pageYOffset) + "px";
+        s.style.width = r.width + "px"; s.style.height = (low - r.top) + "px";
+        setTimeout(function () { window.ecsIntroEnd(false, fly); }, 1050);
+        // the letters were placed for this window: another width (a turned phone) ends the intro, and so does a scroll while they fly
+        var width = window.innerWidth;
+        window.addEventListener("resize", function () { if (window.innerWidth !== width) window.ecsIntroEnd(true); });
+        window.addEventListener("scroll", function () { if (d.classList.contains("splash-flying")) window.ecsIntroEnd(true); }, { passive: true });
+
+        /* The flight: the 3D letters tilt away, shed their depth and shrink onto
+           the header's mark (FLIP: measured once, then one transform), and the
+           mark settles in as the letters arrive. Returns false (so the splash
+           just fades) if anything it needs is missing. */
+        function fly(done) {
+          var art = s.querySelector(".sp-art"), word = s.querySelector(".sp-line"),
+              mark = document.querySelector(".site-header .brand-mark"),
+              glyphs = mark && mark.querySelector("svg");
+          if (!art || !word || !glyphs || !art.animate) return false;
+          var a = art.getBoundingClientRect(), w = word.getBoundingClientRect(), g = glyphs.getBoundingClientRect();
+          if (!w.width || !g.width || g.bottom < 0) return false;
+          var k = g.width / w.width,
+              cx = w.left + w.width / 2, cy = w.top + w.height / 2,
+              tx = g.left + g.width / 2 - cx, ty = g.top + g.height / 2 - cy,
+              T = 560, p = "perspective(900px) ";
+          function at(f, s2, rx, ry) {
+            return p + "translate(" + (tx * f).toFixed(1) + "px," + (ty * f).toFixed(1) + "px) scale(" + s2.toFixed(4) + ") rotateX(" + rx + "deg) rotateY(" + ry + "deg)";
+          }
+          d.classList.add("splash-flying");
+          art.style.transformOrigin = (cx - a.left).toFixed(1) + "px " + (cy - a.top).toFixed(1) + "px";
+          var flight = art.animate([
+            { transform: at(0, 1, 0, 0), opacity: 1, easing: "cubic-bezier(.55, 0, .75, .25)" },
+            { transform: at(.22, 1 + (k - 1) * .3, 20, -26), opacity: 1, offset: .38, easing: "cubic-bezier(.2, .7, .25, 1)" },
+            { transform: at(1, k, 0, 0), opacity: 1, offset: .74 },
+            { transform: at(1, k, 0, 0), opacity: 0 }
+          ], { duration: T, fill: "forwards" });
+          function fade(sel, ms, delay) {
+            var el = s.querySelector(sel);
+            if (el) el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms, delay: delay || 0, easing: "ease-out", fill: "forwards" });
+          }
+          fade(".sp-depth", 233); fade(".sp-floor", 171);
+          // the mark takes over as the letters arrive (a short cross-fade)
+          setTimeout(function () {
+            mark.classList.add("is-landing");
+            mark.addEventListener("animationend", function () { mark.classList.remove("is-landing"); }, { once: true });
+          }, T * .58);
+          var over = false;
+          function finish() { if (over) return; over = true; done(); }
+          flight.finished.then(finish, finish);
+          setTimeout(finish, T + 300);
+          return true;
+        }
+      })();
+    </script>
+
+    <link rel="stylesheet" href="assets/css/styles.css" />
 
     <!-- ========================== HIGHLIGHTS ========================== -->
     <!-- Tiles for every `featured` entry in data.js, rendered by app.js -->
@@ -358,7 +346,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2 data-i18n="hl_h">Highlights</h2>
-          <p class="section-sub" data-i18n="hl_sub">The work I'd show first. Open one to see it in context in the timeline.</p>
+          <p class="section-sub" data-i18n="hl_sub">The work I'd show first.</p>
         </div>
         <div class="hl-grid" id="highlights-grid"></div>
       </div>
@@ -369,7 +357,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2 data-i18n="timeline_h">Timeline of efforts</h2>
-          <p class="section-sub" data-i18n="timeline_sub">Every role, project, award and contribution, most important first. Open any card for its details, or filter and sort to focus on what you care about.</p>
+          <p class="section-sub" data-i18n="timeline_sub">Every role, project and award, most important first. Open a card for its details.</p>
         </div>
 
         <!-- Career map: every entry as a bar in its lane, rendered by app.js.
@@ -379,7 +367,7 @@
         <div class="map" id="career-map" aria-hidden="true">
           <div class="map-head">
             <h3 class="map-title" data-i18n="map_h">At a glance</h3>
-            <span class="map-hint" data-i18n="map_hint">Each bar is an entry below. Select one to open it.</span>
+            <span class="map-hint" data-i18n="map_hint">Each bar is an entry. Select one to open it.</span>
           </div>
           <div class="map-frame">
             <div class="map-scroll" tabindex="-1"><div class="map-inner" id="map-inner"></div></div>
@@ -460,81 +448,81 @@
             <ul class="tl-static-list">
               <li class="tl-static-item">
                 <h4>CIFRE PhD: Mixed AI / Control for Embedded Automotive Algorithms</h4>
-                <p class="tl-static-meta"><span>Dec 2026 – Present</span> · Stellantis / IMS Bordeaux · Talence, France</p>
+                <p class="tl-static-when"><span>Dec 2026 – Present</span> · Stellantis / IMS Bordeaux · Talence, France</p>
                 <p>Industry-funded (CIFRE) doctorate with Stellantis and the IMS laboratory, on mixed AI / model-based approaches for low-consumption, certifiable embedded smart automotive algorithms.</p>
-                <p class="tl-static-tags">CIFRE · Embedded AI · Certifiability · Automotive · Control Systems</p>
-                <p class="tl-static-links"><a href="https://www.ims-bordeaux.fr/">IMS, integration lab (CNRS / Univ. Bordeaux / Bordeaux INP)</a> · <a href="https://www.stellantis.com/">Stellantis, global automotive manufacturer</a> · <a href="mailto:eliascharbel.salameh@stellantis.com">Work e-mail: eliascharbel.salameh@stellantis.com</a></p>
+                <p class="tl-static-keys">CIFRE · Embedded AI · Certifiability · Automotive · Control Systems</p>
+                <p class="tl-static-links"><a href="https://www.ims-bordeaux.fr/">IMS, integration lab (CNRS / Univ. Bordeaux / Bordeaux INP)</a> · <a href="https://www.stellantis.com/">Stellantis, global automotive manufacturer</a> · <a href="mailto:&#101;&#108;&#105;&#97;&#115;&#99;&#104;&#97;&#114;&#98;&#101;&#108;&#46;&#115;&#97;&#108;&#97;&#109;&#101;&#104;&#64;&#115;&#116;&#101;&#108;&#108;&#97;&#110;&#116;&#105;&#115;&#46;&#99;&#111;&#109;">Work e-mail: &#101;&#108;&#105;&#97;&#115;&#99;&#104;&#97;&#114;&#98;&#101;&#108;&#46;&#115;&#97;&#108;&#97;&#109;&#101;&#104;&#64;&#115;&#116;&#101;&#108;&#108;&#97;&#110;&#116;&#105;&#115;&#46;&#99;&#111;&#109;</a></p>
               </li>
               <li class="tl-static-item">
                 <h4>NVIDIA-Certified Associate: AI Model &amp; Application Development</h4>
-                <p class="tl-static-meta"><span>Dec 2026</span> · NVIDIA</p>
+                <p class="tl-static-when"><span>Dec 2026</span> · NVIDIA</p>
                 <p>NVIDIA certification in building, customizing and deploying AI applications, from agentic AI and LLM inference to infrastructure sizing and physical AI.</p>
                 <ul><li>Associate-level NVIDIA certification focused on how modern AI applications are built, customized and deployed.</li><li>Topics: agentic AI, LLM inference optimization, data preparation and data flywheels, retrieval-augmented generation (RAG), model customization, AI models, NVIDIA AI Enterprise and Blueprints, infrastructure sizing, and physical AI.</li><li>Exam NCA-AMAD, certification ID 205125438. Issued December 23, 2026, valid through December 23, 2028.</li></ul>
-                <p class="tl-static-tags">Agentic AI · LLM Inference · RAG · Fine-tuning · Data Flywheel · NVIDIA AI Enterprise · Physical AI</p>
+                <p class="tl-static-keys">Agentic AI · LLM Inference · RAG · Fine-tuning · Data Flywheel · NVIDIA AI Enterprise · Physical AI</p>
                 <p class="tl-static-links"><a href="https://credential.nvidia.com/9b1b6489-0292-4138-8218-f55897ad243e" target="_blank" rel="noopener noreferrer">Verify the certification</a></p>
               </li>
               <li class="tl-static-item">
                 <h4>Teaching Assistant (vacataire), Linear Systems Dynamics (TP)</h4>
-                <p class="tl-static-meta"><span>Sep 2026 – Present</span> · Université de Bordeaux · Talence, France</p>
+                <p class="tl-static-when"><span>Sep 2026 – Present</span> · Université de Bordeaux · Talence, France</p>
                 <p>Leading hands-on lab sessions (TP) for the course “Dynamique des Systèmes Linéaires”.</p>
                 <ul><li>Guide students through modelling, time- and frequency-domain analysis and stability of linear systems.</li><li>Run the lab sessions in simulation with MATLAB/Simulink.</li><li>27 hours of lab teaching across 3 groups of 25 students (75 students in total).</li></ul>
-                <p class="tl-static-tags">Teaching · Linear Systems · Control · MATLAB/Simulink · Mentoring</p>
+                <p class="tl-static-keys">Teaching · Linear Systems · Control · MATLAB/Simulink · Mentoring</p>
               </li>
               <li class="tl-static-item">
                 <h4>R&amp;D Intern, Robotics &amp; Intelligent Systems</h4>
-                <p class="tl-static-meta"><span>Feb 2026 – Jul 2026</span> · OpenLab Stellantis–IMS–SANPSY · Bordeaux, France</p>
+                <p class="tl-static-when"><span>Feb 2026 – Jul 2026</span> · OpenLab Stellantis–IMS–SANPSY · Bordeaux, France</p>
                 <p>Improvement of Adaptive Cruise Control (ACC) under uncertainty for connected automated vehicles, blending robust control with learning.</p>
-                <ul><li>Research of a mixed control approach between AI and modeling methods for ACC under uncertainty within ADAS for connected automated vehicles (CAV).</li><li>Implemented and benchmarked robust MPC, soft-constrained MPC and reinforcement learning across varied speed profiles (MATLAB/Simulink, Python, SCANeR studio, C).</li><li>Developed a mixed Safe-RL ACC with Control Barrier Functions (SFRL-ACC + CBF).</li><li>Validated each approach in simulation on common speed profiles with cruise speeds, speed changes in wide ranges, and sudden braking.</li></ul>
-                <p class="tl-static-tags">MPC · Reinforcement Learning · Control Barrier Functions · ADAS · SCANeR studio · MATLAB/Simulink</p>
+                <ul><li>Researched a mixed control approach, combining AI and model-based methods, for ACC under uncertainty within ADAS for connected automated vehicles (CAV).</li><li>Implemented and benchmarked robust MPC, soft-constrained MPC and reinforcement learning across varied speed profiles (MATLAB/Simulink, Python, SCANeR studio, C).</li><li>Developed a mixed Safe-RL ACC with Control Barrier Functions (SFRL-ACC + CBF).</li><li>Validated each approach in simulation on common speed profiles with cruise speeds, speed changes in wide ranges, and sudden braking.</li></ul>
+                <p class="tl-static-keys">MPC · Reinforcement Learning · Control Barrier Functions · ADAS · SCANeR studio · MATLAB/Simulink</p>
               </li>
               <li class="tl-static-item">
                 <h4>Quadcopter Trajectory Tracking with Backstepping Control</h4>
-                <p class="tl-static-meta"><span>Nov 2025 – Jan 2026</span> · UTC, Control of Autonomous Cooperative Robots · Compiègne, France</p>
+                <p class="tl-static-when"><span>Nov 2025 – Jan 2026</span> · UTC, Control of Autonomous Cooperative Robots · Compiègne, France</p>
                 <p>Modelled a quadcopter with quaternions and flew it along 3D paths with a backstepping controller, alone and in a three-drone formation.</p>
                 <ul><li>Quaternion model of the quadcopter (no gimbal-lock singularities) and a backstepping control law with a Lyapunov stability proof, simulated in MATLAB.</li><li>Tracked a fixed point, a cylinder, a rising spiral and a rising figure-eight (lemniscate), from near and far starts, with different gains and with noise on the states.</li><li>Leader-follower formation of three quadcopters, based on consensus, with offsets that keep a safe distance.</li><li>Team project with Stefano Musso Piantelli.</li></ul>
-                <p class="tl-static-tags">Backstepping · Quadcopter · Quaternions · Lyapunov · Multi-agent control · MATLAB</p>
+                <p class="tl-static-keys">Backstepping · Quadcopter · Quaternions · Lyapunov · Multi-agent control · MATLAB</p>
                 <p class="tl-static-links"><a href="https://github.com/eliascharbelsalameh/Quadcopter_Backstepping_Control">GitHub</a></p>
               </li>
               <li class="tl-static-item">
                 <h4>M.Sc. · Complex Systems Eng.: Automation &amp; Robotics of Intelligent Systems</h4>
-                <p class="tl-static-meta"><span>Sep 2025 – Sep 2026</span> · Université de Technologie de Compiègne (UTC) · Compiègne, France</p>
+                <p class="tl-static-when"><span>Sep 2025 – Sep 2026</span> · Université de Technologie de Compiègne (UTC) · Compiègne, France</p>
                 <p>Double-degree M2 with USEK, GPA 5.0/5.0, highest honors. Research-project lead.</p>
-                <ul><li>Leading a research project on Hyperdimensional Computing applied to neuromorphic vision.</li><li>Coursework: advanced control of dynamic systems, control of cooperative autonomous robots, estimation for robotic navigation, robotic vision, systems-of-systems, modeling &amp; propagation of uncertainty, optimization, biomimicry.</li></ul>
-                <p class="tl-static-tags">Robotics · Control · Estimation · Optimization · Robotic Vision</p>
+                <ul><li>Led a research project on hyperdimensional computing applied to neuromorphic vision.</li><li>Coursework: advanced control of dynamic systems, control of cooperative autonomous robots, estimation for robotic navigation, robotic vision, systems-of-systems, modeling &amp; propagation of uncertainty, optimization, biomimicry.</li></ul>
+                <p class="tl-static-keys">Robotics · Control · Estimation · Optimization · Robotic Vision</p>
               </li>
               <li class="tl-static-item">
                 <h4>FORSA: French Government Excellence Scholarship</h4>
-                <p class="tl-static-meta"><span>Aug 2025 – Aug 2026</span> · French Government · France</p>
+                <p class="tl-static-when"><span>Aug 2025 – Aug 2026</span> · French Government · France</p>
                 <p>Awarded the competitive FORSA excellence scholarship for graduate study in France.</p>
               </li>
               <li class="tl-static-item">
                 <h4>Head of Judges, World Robot Olympiad (WRO) Lebanon 2025</h4>
-                <p class="tl-static-meta"><span>Jul 2025</span> · World Robot Olympiad Lebanon · Lebanon</p>
+                <p class="tl-static-when"><span>Jul 2025</span> · World Robot Olympiad Lebanon · Lebanon</p>
                 <p>Led and coordinated 42 judges across all categories of the national robotics olympiad.</p>
                 <ul><li>Managed 42 judges across every competition category.</li><li>Capped three consecutive years judging the WRO national competition.</li></ul>
-                <p class="tl-static-tags">Judging · Event leadership · Robotics</p>
+                <p class="tl-static-keys">Judging · Event leadership · Robotics</p>
               </li>
               <li class="tl-static-item">
                 <h4>Final Year Project: SLAM on Unitree AlienGo</h4>
-                <p class="tl-static-meta"><span>Feb 2025 – May 2025</span> · USEK, Robotics Department · Jounieh, Lebanon</p>
+                <p class="tl-static-when"><span>Feb 2025 – May 2025</span> · USEK, Robotics Department · Jounieh, Lebanon</p>
                 <p>Studied and implemented a SLAM pipeline for autonomous navigation of a quadruped robot.</p>
                 <ul><li>Study and preliminary implementation of a SLAM algorithm (ROS1) on the Unitree AlienGo quadruped.</li><li>Fused 3D LiDAR, IMU and an Intel RealSense D435i depth camera to improve navigation robustness and performance.</li></ul>
-                <p class="tl-static-tags">SLAM · ROS1 · 3D LiDAR · RealSense D435i · Quadruped</p>
+                <p class="tl-static-keys">SLAM · ROS1 · 3D LiDAR · RealSense D435i · Quadruped</p>
               </li>
               <li class="tl-static-item">
                 <h4>Machine Learning &amp; Computer Vision Intern</h4>
-                <p class="tl-static-meta"><span>Feb 2025 – Mar 2025</span> · inmind.ai academy · Mkalles, Lebanon</p>
-                <p>Built an end-to-end computer-vision pipeline for BMW factory inference (98.4% mAP).</p>
-                <ul><li>Designed an end-to-end CV pipeline for BMW assembly-line item detection with YOLOv5 (mAP[0.5–0.95] = 98.4%).</li><li>Across the track, worked the modern AI stack: Transformers/BERT, RAG, CNNs, point clouds and Vision Transformers.</li><li>Stack: PyTorch, Python, Docker / Docker-Compose, Git, NVIDIA Omniverse; synthetic data, CI/CD, FastAPI, containerization.</li><li>Got offered an interview with the BMW technical team based on the program performance, but decided to proceed with a Robotics/Control Systems Specialization in UTC since they had conflicting timelines.</li></ul>
-                <p class="tl-static-tags">YOLOv5 · Computer Vision · PyTorch · Transformers / BERT · RAG · Vision Transformers · Docker · Synthetic Data · FastAPI</p>
+                <p class="tl-static-when"><span>Feb 2025 – Mar 2025</span> · inmind.ai academy · Mkalles, Lebanon</p>
+                <p>Built an end-to-end computer-vision pipeline that detects BMW assembly-line items (98.4% mAP).</p>
+                <ul><li>Designed an end-to-end CV pipeline for BMW assembly-line item detection with YOLOv5 (mAP[0.5–0.95] = 98.4%).</li><li>Across the track, worked the modern AI stack: Transformers/BERT, RAG, CNNs, point clouds and Vision Transformers.</li><li>Stack: PyTorch, Python, Docker / Docker-Compose, Git, NVIDIA Omniverse; synthetic data, CI/CD, FastAPI, containerization.</li><li>Was offered an interview with the BMW technical team based on performance in the program, but chose the Robotics/Control Systems specialization at UTC because the timelines conflicted.</li></ul>
+                <p class="tl-static-keys">YOLOv5 · Computer Vision · PyTorch · Transformers / BERT · RAG · Vision Transformers · Docker · Synthetic Data · FastAPI</p>
                 <p class="tl-static-links"><a href="#contact">Source code on request</a></p>
               </li>
               <li class="tl-static-item">
                 <h4>B.E., Electrical &amp; Electronics Engineering</h4>
-                <p class="tl-static-meta"><span>Sep 2021 – Aug 2026</span> · Holy Spirit University of Kaslik (USEK) · Jounieh, Lebanon</p>
-                <p>Bachelor of Engineering, double-degree with UTC (GPA 93.34/100, High Distinction).</p>
+                <p class="tl-static-when"><span>Sep 2021 – Aug 2026</span> · Holy Spirit University of Kaslik (USEK) · Jounieh, Lebanon</p>
+                <p>Bachelor of Engineering, double degree with UTC (GPA 93.34/100, High Distinction).</p>
                 <ul><li>GPA 93.34/100, High Distinction (≈ 18.7/20).</li><li>Coursework in control, automation, AI, plus project management, agile methodology and innovation &amp; entrepreneurship.</li><li>USEK Merit Scholarship across the full program (2021–2026).</li></ul>
-                <p class="tl-static-tags">Electrical Eng. · Control · Automation</p>
+                <p class="tl-static-keys">Electrical Eng. · Control · Automation</p>
               </li>
             </ul>
           </div>
@@ -543,122 +531,122 @@
             <ul class="tl-static-list">
               <li class="tl-static-item">
                 <h4>R&amp;D Engineer, Embedded AI &amp; Control (CDD)</h4>
-                <p class="tl-static-meta"><span>Sep 2026 – Nov 2026</span> · ADERA · Bordeaux, France</p>
+                <p class="tl-static-when"><span>Sep 2026 – Nov 2026</span> · ADERA · Bordeaux, France</p>
                 <p>Mixed AI / model-based approaches for low-consumption, certifiable embedded smart automotive algorithms.</p>
                 <ul><li>Same supervisors and same research project as the CIFRE doctorate with Stellantis and IMS that followed it: the thesis work, started ahead of time.</li></ul>
-                <p class="tl-static-tags">Embedded AI · Certifiability · Automotive · Energy Efficiency · Control Systems</p>
-              </li>
-              <li class="tl-static-item">
-                <h4>IEEE RAS IAB Startups &amp; Entrepreneurship (volunteer)</h4>
-                <p class="tl-static-meta"><span>Jul 2026 – Present</span> · IEEE Robotics and Automation Society · Remote</p>
-                <p>The Industrial Activities board is responsible for all industrial related matters and the growth of the industrial community within RAS, both by promoting the participation of industrial partners in current activities and thus creating more links with academics, and by proposing new actions beneficial to this community.</p>
-                <p class="tl-static-tags">Leadership · Entrepreneurship · Partnerships · Events</p>
+                <p class="tl-static-keys">Embedded AI · Certifiability · Automotive · Energy Efficiency · Control Systems</p>
               </li>
               <li class="tl-static-item">
                 <h4>Cooperative Control of 6 Robots in Rendezvous</h4>
-                <p class="tl-static-meta"><span>Nov 2025 – Jan 2026</span> · UTC, Control of Autonomous Cooperative Robots · Compiègne, France</p>
+                <p class="tl-static-when"><span>Nov 2025 – Jan 2026</span> · UTC, Control of Autonomous Cooperative Robots · Compiègne, France</p>
                 <p>Designed a distributed control scheme driving six robots to a common rendezvous.</p>
                 <ul><li>Multi-agent control design for consensus / rendezvous of six mobile robots.</li><li>Studied stability and convergence of cooperative control laws.</li></ul>
-                <p class="tl-static-tags">Multi-agent control · Consensus · Cooperative robotics</p>
+                <p class="tl-static-keys">Multi-agent control · Consensus · Cooperative robotics</p>
               </li>
               <li class="tl-static-item">
                 <h4>Hyperdimensional Computing for Neuromorphic Vision</h4>
-                <p class="tl-static-meta"><span>Sep 2025 – Jan 2026</span> · UTC, Research Project (lead) · Compiègne, France</p>
-                <p>Leading research into hyperdimensional computing applied to event-based / neuromorphic vision.</p>
-                <ul><li>Investigating HDC representations for spatio-temporal, event-based vision.</li><li>Project lead: scoping, literature, and experimental direction.</li></ul>
-                <p class="tl-static-tags">Hyperdimensional Computing · Neuromorphic Vision · Event-based Vision</p>
+                <p class="tl-static-when"><span>Sep 2025 – Jan 2026</span> · UTC, Research Project (lead) · Compiègne, France</p>
+                <p>Led research into hyperdimensional computing applied to event-based / neuromorphic vision.</p>
+                <ul><li>Investigated HDC representations for spatio-temporal, event-based vision.</li><li>Project lead: scoping, literature, and experimental direction.</li></ul>
+                <p class="tl-static-keys">Hyperdimensional Computing · Neuromorphic Vision · Event-based Vision</p>
               </li>
               <li class="tl-static-item">
                 <h4>Chair, IEEE USEK Student Branch</h4>
-                <p class="tl-static-meta"><span>Dec 2024 – Jul 2025</span> · IEEE · Jounieh, Lebanon</p>
-                <p>Led the branch to an IEEE Regional Exemplary Student Branch Awards (2025).</p>
+                <p class="tl-static-when"><span>Dec 2024 – Jul 2025</span> · IEEE · Jounieh, Lebanon</p>
+                <p>Led the branch to an IEEE Regional Exemplary Student Branch Award (2025).</p>
                 <ul><li>Led a multidisciplinary team; built industry–academia links with IEEE Lebanon, Zaka AI, Semicolon, LebThree and EXEO.</li><li>Branch won the IEEE Regional Exemplary Student Branch Award for the third consecutive year (2025).</li><li>Technical Ambassador at Zaka AI, delivering AI sessions.</li></ul>
-                <p class="tl-static-tags">Leadership · Community · Partnerships · Events</p>
+                <p class="tl-static-keys">Leadership · Community · Partnerships · Events</p>
+              </li>
+              <li class="tl-static-item">
+                <h4>Huawei ICT Innovation Competition: 3rd place, MECA region</h4>
+                <p class="tl-static-when"><span>Sep 2024 – Dec 2024</span> · Huawei · MECA Region</p>
+                <p>Placed 3rd in the MECA region of the Huawei ICT Innovation Competition.</p>
+                <p class="tl-static-keys">Innovation · Competition</p>
+              </li>
+              <li class="tl-static-item">
+                <h4>Co-founder, Byssus (textile-waste recycling)</h4>
+                <p class="tl-static-when"><span>Jun 2024 – Present</span> · Byssus · Jounieh, Lebanon</p>
+                <p>Co-founded a textile-waste recycling startup; won a $1,500 prototyping grant.</p>
+                <ul><li>Co-created a startup tackling textile-waste recycling; winners of a $1,500 grant at ACIE USEK IdeaLab #3.</li><li>Contributed to the design of automated systems and prototyping of innovative solutions.</li></ul>
+                <p class="tl-static-keys">Entrepreneurship · Automation · Prototyping · Sustainability</p>
+              </li>
+              <li class="tl-static-item">
+                <h4>Teaching &amp; Research Assistant</h4>
+                <p class="tl-static-when"><span>Sep 2023 – Jun 2025</span> · USEK, Electrical &amp; Electronics Eng. · Jounieh, Lebanon</p>
+                <p>Supported labs and built automated grading workflows for 40+ students each semester.</p>
+                <ul><li>Ran lab sessions and departmental academic support for 40+ students per semester.</li><li>Introduced automated methods for evaluating and grading submissions (incl. power-systems courses).</li><li>Entrusted with class management and development; fostered new collaboration opportunities with faculty leaders.</li></ul>
+                <p class="tl-static-keys">Teaching · Automation · Mentoring</p>
+              </li>
+              <li class="tl-static-item">
+                <h4>IEEE RAS IAB Startups &amp; Entrepreneurship (volunteer)</h4>
+                <p class="tl-static-when"><span>Jul 2026 – Present</span> · IEEE Robotics and Automation Society · Remote</p>
+                <p>The Industrial Activities board is responsible for all industrial related matters and the growth of the industrial community within RAS, both by promoting the participation of industrial partners in current activities and thus creating more links with academics, and by proposing new actions beneficial to this community.</p>
+                <p class="tl-static-keys">Leadership · Entrepreneurship · Partnerships · Events</p>
               </li>
               <li class="tl-static-item">
                 <h4>AI Model Portfolio: Vision &amp; Regression</h4>
-                <p class="tl-static-meta"><span>Sep 2024 – May 2025</span> · Academic USEK Projects · Lebanon</p>
-                <p>A set of from-scratch ML models: image classification, regression and medical diagnosis. All the below projects are part of my Machine Learning and Deep Learning coursework at USEK, where I implemented each model from scratch (no pre-trained weights or transfer learning) to deepen my understanding of the underlying algorithms and architectures. The datasets are either public or in the github repositories.</p>
+                <p class="tl-static-when"><span>Sep 2024 – May 2025</span> · Academic USEK Projects · Lebanon</p>
+                <p>A set of from-scratch ML models: image classification, regression and medical diagnosis. All the projects below are part of my Machine Learning and Deep Learning coursework at USEK, where I implemented each model from scratch (no pre-trained weights or transfer learning) to deepen my understanding of the underlying algorithms and architectures. The datasets are either public or in the GitHub repositories.</p>
                 <ul><li>Fashion-MNIST: MLP/CNN/ANN implemented from scratch (99.61%).</li><li>Animals-10: multi-class image classifier (92%).</li><li>Cats vs Dogs: binary image classifier (95%).</li><li>Breast-cancer diagnosis: classifier up to 99% accuracy.</li><li>Function approximation: regression with MSE 0.0006.</li></ul>
-                <p class="tl-static-tags">CNN · Classification · Regression · Keras</p>
+                <p class="tl-static-keys">CNN · Classification · Regression · Keras</p>
                 <p class="tl-static-links"><a href="https://github.com/eliascharbelsalameh/Fashion_MNIST-AI">Fashion-MNIST</a> · <a href="https://github.com/eliascharbelsalameh/animals-10_AI">Animals-10</a> · <a href="https://github.com/eliascharbelsalameh/cats_and_dogs-AI">Cats vs Dogs</a> · <a href="https://github.com/eliascharbelsalameh/WISC_BCancer_diagnonsis_AI">Breast Cancer</a> · <a href="https://github.com/eliascharbelsalameh/Function_Approximation-AI">Function Approx.</a></p>
               </li>
               <li class="tl-static-item">
                 <h4>Martial-Arts Assistant on Pepper (HRI)</h4>
-                <p class="tl-static-meta"><span>Sep 2024 – Jan 2025</span> · USEK (GIN456) · Jounieh, Lebanon</p>
+                <p class="tl-static-when"><span>Sep 2024 – Jan 2025</span> · USEK (GIN456) · Jounieh, Lebanon</p>
                 <p>Built a martial-arts assistant on the Pepper social robot, focused on human-robot interaction.</p>
                 <ul><li>Built the stance lesson (use case 4): Pepper demonstrates a stance on video, then photographs the student.</li><li>Wrote the vision side: YOLOv8 pose estimation scores the stance from the photo, exchanged with the robot over SFTP.</li><li>Applied human-robot interaction (HRI) principles.</li></ul>
-                <p class="tl-static-tags">HRI · Social Robotics · Pepper · Pose Estimation · YOLOv8</p>
+                <p class="tl-static-keys">HRI · Social Robotics · Pepper · Pose Estimation · YOLOv8</p>
                 <p class="tl-static-links"><a href="https://github.com/eliascharbelsalameh/GIN456-Martial_Arts">GitHub · Pepper app</a> · <a href="https://github.com/eliascharbelsalameh/GIN456-Martial_Arts-AI">GitHub · pose estimation</a></p>
               </li>
               <li class="tl-static-item">
-                <h4>Huawei ICT Innovation Competition: 3rd place, MECA region</h4>
-                <p class="tl-static-meta"><span>Sep 2024 – Dec 2024</span> · Huawei · MECA Region</p>
-                <p>Placed 3rd in the MECA region of the Huawei ICT Innovation Competition.</p>
-                <p class="tl-static-tags">Innovation · Competition</p>
-              </li>
-              <li class="tl-static-item">
                 <h4>Seeds for the Future: MECA Program</h4>
-                <p class="tl-static-meta"><span>Aug 2024</span> · Huawei · Uzbekistan / MECA</p>
+                <p class="tl-static-when"><span>Aug 2024</span> · Huawei · Uzbekistan / MECA</p>
                 <p>Selected for Huawei&#39;s flagship MECA talent program; Tech4Good pitch team.</p>
-                <p class="tl-static-tags">ICT · Tech4Good · Leadership</p>
+                <p class="tl-static-keys">ICT · Tech4Good · Leadership</p>
               </li>
               <li class="tl-static-item">
                 <h4>Retrieval-Augmented Generation Chatbot (Web App)</h4>
-                <p class="tl-static-meta"><span>Aug 2024</span> · Personal Project · Lebanon</p>
+                <p class="tl-static-when"><span>Aug 2024</span> · Personal Project · Lebanon</p>
                 <p>Led development of a RAG chatbot web app built with Streamlit.</p>
-                <p class="tl-static-tags">RAG · LLM · NLP · Streamlit</p>
+                <p class="tl-static-keys">RAG · LLM · NLP · Streamlit</p>
                 <p class="tl-static-links"><a href="https://github.com/eliascharbelsalameh/Chatbot_RAG_Webapp">GitHub</a></p>
               </li>
               <li class="tl-static-item">
                 <h4>Telecommunications Intern, RAN Capacity</h4>
-                <p class="tl-static-meta"><span>Jul 2024 – Aug 2024</span> · Alfa Telecommunications · Dekwaneh, Lebanon</p>
+                <p class="tl-static-when"><span>Jul 2024 – Aug 2024</span> · Alfa Telecommunications · Dekwaneh, Lebanon</p>
                 <p>Optimised and managed Radio Access Network (RAN) capacity for a national telecom operator.</p>
                 <ul><li>Analysed network-performance data and helped plan and deploy network resources.</li><li>Identified efficiency improvements using advanced analytical tools and strategic capacity planning.</li></ul>
-                <p class="tl-static-tags">RAN · Telecom · Network Optimization · Data Analysis</p>
-              </li>
-              <li class="tl-static-item">
-                <h4>Co-founder, Byssus (textile-waste recycling)</h4>
-                <p class="tl-static-meta"><span>Jun 2024 – Present</span> · Byssus · Jounieh, Lebanon</p>
-                <p>Co-founded a textile-waste recycling startup; won a $1,500 prototyping grant.</p>
-                <ul><li>Co-created a startup tackling textile-waste recycling; winners of a $1,500 grant at ACIE USEK IdeaLab #3.</li><li>Contributed to the design of automated systems and prototyping of innovative solutions.</li></ul>
-                <p class="tl-static-tags">Entrepreneurship · Automation · Prototyping · Sustainability</p>
+                <p class="tl-static-keys">RAN · Telecom · Network Optimization · Data Analysis</p>
               </li>
               <li class="tl-static-item">
                 <h4>Self-Balancing Robot</h4>
-                <p class="tl-static-meta"><span>Mar 2024</span> · Personal Project · Lebanon</p>
+                <p class="tl-static-when"><span>Mar 2024</span> · Personal Project · Lebanon</p>
                 <p>Built a two-wheeled self-balancing robot as a base for humanoid / rover work.</p>
                 <ul><li>Designed and built a two-wheel self-balancing robot, a foundation for more advanced platforms (humanoid, rover).</li></ul>
-                <p class="tl-static-tags">Control · Embedded · Robotics</p>
+                <p class="tl-static-keys">Control · Embedded · Robotics</p>
                 <p class="tl-static-links"><a href="https://github.com/eliascharbelsalameh/self-balancing-robot">GitHub</a></p>
               </li>
               <li class="tl-static-item">
                 <h4>Vice Chair, IEEE USEK Student Branch</h4>
-                <p class="tl-static-meta"><span>Dec 2023 – Dec 2024</span> · IEEE · Jounieh, Lebanon</p>
+                <p class="tl-static-when"><span>Dec 2023 – Dec 2024</span> · IEEE · Jounieh, Lebanon</p>
                 <p>Participated in the organization of the IEEE Student Branch.</p>
-                <ul><li>Co-Led a multidisciplinary team; built industry–academia links with IEEE Lebanon, Zaka AI, Semicolon, LebThree and EXEO.</li><li>Branch the IEEE Regional Exemplary Student Branch Award of 2024.</li><li>Ambassador for IEEE Day 2024 and IEEEXtreme 17.0: coordinated 50 students and a $745 budget across a two-day event.</li><li>Technical Ambassador at Zaka AI, delivering AI sessions.</li></ul>
-                <p class="tl-static-tags">Leadership · Community · Partnerships · Events</p>
-              </li>
-              <li class="tl-static-item">
-                <h4>Teaching &amp; Research Assistant</h4>
-                <p class="tl-static-meta"><span>Sep 2023 – Jun 2025</span> · USEK, Electrical &amp; Electronics Eng. · Jounieh, Lebanon</p>
-                <p>Supported labs and built automated grading workflows for 40+ students each semester.</p>
-                <ul><li>Ran lab sessions and departmental academic support for 40+ students per semester.</li><li>Introduced automated methods for evaluating and grading submissions (incl. power-systems courses).</li><li>Entrusted with class management and development; fostered new collaboration opportunities with faculty leaders.</li></ul>
-                <p class="tl-static-tags">Teaching · Automation · Mentoring</p>
+                <ul><li>Co-led a multidisciplinary team; built industry–academia links with IEEE Lebanon, Zaka AI, Semicolon, LebThree and EXEO.</li><li>Branch won the IEEE Regional Exemplary Student Branch Award of 2024.</li><li>Ambassador for IEEE Day 2024 and IEEEXtreme 17.0: coordinated 50 students and a $745 budget across a two-day event.</li><li>Technical Ambassador at Zaka AI, delivering AI sessions.</li></ul>
+                <p class="tl-static-keys">Leadership · Community · Partnerships · Events</p>
               </li>
               <li class="tl-static-item">
                 <h4>Electrical Engineering Intern</h4>
-                <p class="tl-static-meta"><span>Aug 2023</span> · EMCO Group · Hazmieh, Lebanon</p>
+                <p class="tl-static-when"><span>Aug 2023</span> · EMCO Group · Hazmieh, Lebanon</p>
                 <p>Helped design the electrical system for a water-treatment plant (Cabinda Angola Refinery).</p>
                 <ul><li>EPB design: wiring diagrams and layouts from P&amp;ID; cable-tray routing and schedules.</li><li>Prepared work orders, instrumentation and PLC I/O lists; exposure to power electrical, automation (PLC) and panel-board design.</li></ul>
-                <p class="tl-static-tags">Electrical Design · PLC · Automation · P&amp;ID</p>
+                <p class="tl-static-keys">Electrical Design · PLC · Automation · P&amp;ID</p>
               </li>
               <li class="tl-static-item">
                 <h4>Treasurer, IEEE USEK Student Branch</h4>
-                <p class="tl-static-meta"><span>Dec 2022 – Dec 2023</span> · IEEE · Jounieh, Lebanon</p>
-                <p>Helped the branch to the IEEE Regional Exemplary Student Branch Awards of 2023.</p>
+                <p class="tl-static-when"><span>Dec 2022 – Dec 2023</span> · IEEE · Jounieh, Lebanon</p>
+                <p>Helped the branch win the IEEE Regional Exemplary Student Branch Award of 2023.</p>
                 <ul><li>Branch won the IEEE Regional Exemplary Student Branch Award of 2023.</li><li>Kept the books for the IEEE USEK SB.</li><li>Developed a new method to register members to the IEEE Membership, making their experience smoother and more efficient.</li><li>Increased the membership of the branch by 74% in one year.</li><li>IEEE SYPLC&#39;23 Treasury Team Member.</li></ul>
-                <p class="tl-static-tags">Leadership · Community · Partnerships · Events · Reporting · Treasury Management</p>
+                <p class="tl-static-keys">Leadership · Community · Partnerships · Events · Reporting · Treasury Management</p>
               </li>
             </ul>
           </div>
@@ -667,124 +655,124 @@
             <ul class="tl-static-list">
               <li class="tl-static-item">
                 <h4>Judo</h4>
-                <p class="tl-static-meta"><span>Oct 2026 – Present</span> · Arts Martiaux Pessac Madran</p>
-                <p class="tl-static-tags">Judo · Martial arts · Discipline</p>
-              </li>
-              <li class="tl-static-item">
-                <h4>Reading: &quot;The Prince&quot; by Nicolo Machiavelli</h4>
-                <p class="tl-static-meta"><span>Jun 2026 – Present</span> · Reading</p>
-                <p>The Prince by Machiavelli, a classic on power, strategy and leadership.</p>
-                <p class="tl-static-tags">Reading · Self-development</p>
+                <p class="tl-static-when"><span>Oct 2026 – Present</span> · Arts Martiaux Pessac Madran</p>
+                <p class="tl-static-keys">Judo · Martial arts · Discipline</p>
               </li>
               <li class="tl-static-item">
                 <h4>IEEE Young Professionals R8 LEAD 2.0 Program</h4>
-                <p class="tl-static-meta"><span>May 2026 – Jul 2026</span> · IEEE Region 8 · Remote</p>
+                <p class="tl-static-when"><span>May 2026 – Jul 2026</span> · IEEE Region 8 · Remote</p>
                 <p>Leadership development and networking program for IEEE Young Professionals in Region 8.</p>
                 <ul><li>IEEE R8 YP Member Activities.</li><li>IEEE MGA YP Opportunities.</li><li>IEEE vTools</li><li>IEEE Collabratec.</li><li>IEEE Volunteer Ethics.</li><li>Leadership sessions.</li></ul>
-                <p class="tl-static-tags">Leadership · Community · Partnerships · Events</p>
-              </li>
-              <li class="tl-static-item">
-                <h4>Reading: &quot;Mastery&quot; by Robert Greene</h4>
-                <p class="tl-static-meta"><span>Apr 2026 – Present</span> · Reading</p>
-                <p>Better understanding the level of &quot;Mastery&quot;, on the path from apprenticeship to expertise.</p>
-                <p class="tl-static-tags">Reading · Self-development</p>
+                <p class="tl-static-keys">Leadership · Community · Partnerships · Events</p>
               </li>
               <li class="tl-static-item">
                 <h4>RISE for Collaboration: Research Program</h4>
-                <p class="tl-static-meta"><span>Apr 2026 – May 2026</span> · RISE · Remote</p>
-                <p>Completed for the RISE for Collaboration research program.</p>
-              </li>
-              <li class="tl-static-item">
-                <h4>Reading: &quot;Rich Dad Poor Dad&quot; by Robert Kiyosaki</h4>
-                <p class="tl-static-meta"><span>Mar 2026 – Apr 2026</span> · Reading</p>
-                <p>Finished reading Rich Dad Poor Dad: personal finance and investing mindset.</p>
-                <p class="tl-static-tags">Reading · Personal Finance</p>
-              </li>
-              <li class="tl-static-item">
-                <h4>AI for Research and Insights - Gemini</h4>
-                <p class="tl-static-meta"><span>2025</span> · Coursera · Online</p>
-                <p>Applying AI to research workflows and insight generation.</p>
-              </li>
-              <li class="tl-static-item">
-                <h4>AI Fundamentals - Gemini</h4>
-                <p class="tl-static-meta"><span>2025</span> · Coursera · Online</p>
-                <p>Foundations of artificial intelligence and core ML concepts.</p>
-              </li>
-              <li class="tl-static-item">
-                <h4>Deadlift: 180 kg (1-rep-max PR)</h4>
-                <p class="tl-static-meta"><span>Jun 2025</span> · Strength training</p>
-                <p>Hit a 180 kg deadlift, a one-rep-max personal record.</p>
-                <p class="tl-static-tags">Strength · Powerlifting · 180 kg</p>
-              </li>
-              <li class="tl-static-item">
-                <h4>Started playing chess</h4>
-                <p class="tl-static-meta"><span>Jun 2025</span> · Chess</p>
-                <p>Took up chess: strategy, pattern recognition and endgame practice.</p>
-                <p class="tl-static-tags">Chess · Strategy</p>
+                <p class="tl-static-when"><span>Apr 2026 – May 2026</span> · RISE · Remote</p>
+                <p>Completed the RISE for Collaboration research program.</p>
               </li>
               <li class="tl-static-item">
                 <h4>Emotion Analysis: NLP Classifier</h4>
-                <p class="tl-static-meta"><span>Mar 2025</span> · Personal Project · Lebanon</p>
+                <p class="tl-static-when"><span>Mar 2025</span> · Personal Project · Lebanon</p>
                 <p>Built an NLP classifier for categorical emotion prediction.</p>
-                <p class="tl-static-tags">NLP · Classification · Deep Learning</p>
+                <p class="tl-static-keys">NLP · Classification · Deep Learning</p>
                 <p class="tl-static-links"><a href="https://github.com/eliascharbelsalameh/emotion_analysis">GitHub</a></p>
               </li>
               <li class="tl-static-item">
                 <h4>ROS2 Workshop (IC2AI&#39;25)</h4>
-                <p class="tl-static-meta"><span>Feb 2025</span> · IEEE Lebanon, Joint Chapter RA/IM/CS · Lebanon</p>
+                <p class="tl-static-when"><span>Feb 2025</span> · IEEE Lebanon, Joint Chapter RA/IM/CS · Lebanon</p>
                 <p>Hands-on ROS2 training at the IC2AI&#39;25 workshop.</p>
               </li>
               <li class="tl-static-item">
                 <h4>AI Bootcamp</h4>
-                <p class="tl-static-meta"><span>Jun 2024 – Jul 2024</span> · ZAKA AI · Lebanon</p>
+                <p class="tl-static-when"><span>Jun 2024 – Jul 2024</span> · ZAKA AI · Lebanon</p>
                 <p>Intensive bootcamp in AI, machine learning and deep learning.</p>
-                <p class="tl-static-tags">AI · Machine Learning · Deep Learning</p>
-              </li>
-              <li class="tl-static-item">
-                <h4>Back Squat: 140 kg x 5</h4>
-                <p class="tl-static-meta"><span>Feb 2024</span> · Strength training</p>
-                <p>Hit a 140 kg back-squat, a five-rep-max personal record.</p>
-                <p class="tl-static-tags">Strength · Powerlifting · 140 kg</p>
+                <p class="tl-static-keys">AI · Machine Learning · Deep Learning</p>
               </li>
               <li class="tl-static-item">
                 <h4>Back Squat: 166 kg (1-rep-max PR)</h4>
-                <p class="tl-static-meta"><span>Nov 2023</span> · Strength training</p>
+                <p class="tl-static-when"><span>Nov 2023</span> · Strength training</p>
                 <p>Hit a 166 kg back-squat, a one-rep-max personal record.</p>
-                <p class="tl-static-tags">Strength · Powerlifting · 166 kg</p>
+                <p class="tl-static-keys">Strength · Powerlifting · 166 kg</p>
               </li>
               <li class="tl-static-item">
                 <h4>Level Up Leadership Program 2023</h4>
-                <p class="tl-static-meta"><span>Oct 2023 – Dec 2023</span> · Level Up · Lebanon</p>
+                <p class="tl-static-when"><span>Oct 2023 – Dec 2023</span> · Level Up · Lebanon</p>
                 <p>Completed a structured leadership-development program.</p>
               </li>
               <li class="tl-static-item">
-                <h4>Bench Press: 120 kg × 2</h4>
-                <p class="tl-static-meta"><span>Sep 2023</span> · Strength training</p>
-                <p>Benched 120 kg for 2 reps.</p>
-                <p class="tl-static-tags">Strength · Bench Press · 120 kg</p>
-              </li>
-              <li class="tl-static-item">
                 <h4>Installing Solar PV Systems for Residential Use</h4>
-                <p class="tl-static-meta"><span>Jun 2023</span> · Apave · Lebanon</p>
+                <p class="tl-static-when"><span>Jun 2023</span> · Apave · Lebanon</p>
                 <p>Certified in the design and installation of residential solar photovoltaic systems.</p>
-                <p class="tl-static-tags">Solar PV · Power Systems</p>
-              </li>
-              <li class="tl-static-item">
-                <h4>Completed an 8K run</h4>
-                <p class="tl-static-meta"><span>Nov 2021</span> · Running</p>
-                <p>Finished an 8K road run: endurance goal completed.</p>
-                <p class="tl-static-tags">Running · Endurance · 8K</p>
+                <p class="tl-static-keys">Solar PV · Power Systems</p>
               </li>
               <li class="tl-static-item">
                 <h4>French &amp; Lebanese Double Baccalaureate: General Sciences</h4>
-                <p class="tl-static-meta"><span>Sep 2006 – Jun 2021</span> · Collège Saint Joseph Antoura (CSJA), AEFE · Antoura, Lebanon</p>
+                <p class="tl-static-when"><span>Sep 2006 – Jun 2021</span> · Collège Saint Joseph Antoura (CSJA), AEFE · Antoura, Lebanon</p>
                 <p>AEFE double baccalaureate in general sciences: 16.23/20, highest honors.</p>
+              </li>
+              <li class="tl-static-item">
+                <h4>Reading: &quot;The Prince&quot; by Niccolò Machiavelli</h4>
+                <p class="tl-static-when"><span>Jun 2026 – Present</span> · Reading</p>
+                <p>The Prince by Machiavelli, a classic on power, strategy and leadership.</p>
+                <p class="tl-static-keys">Reading · Self-development</p>
+              </li>
+              <li class="tl-static-item">
+                <h4>Reading: &quot;Mastery&quot; by Robert Greene</h4>
+                <p class="tl-static-when"><span>Apr 2026 – Present</span> · Reading</p>
+                <p>Better understanding the level of &quot;Mastery&quot;, on the path from apprenticeship to expertise.</p>
+                <p class="tl-static-keys">Reading · Self-development</p>
+              </li>
+              <li class="tl-static-item">
+                <h4>Reading: &quot;Rich Dad Poor Dad&quot; by Robert Kiyosaki</h4>
+                <p class="tl-static-when"><span>Mar 2026 – Apr 2026</span> · Reading</p>
+                <p>Finished reading Rich Dad Poor Dad: personal finance and investing mindset.</p>
+                <p class="tl-static-keys">Reading · Personal Finance</p>
+              </li>
+              <li class="tl-static-item">
+                <h4>AI for Research and Insights - Gemini</h4>
+                <p class="tl-static-when"><span>2025</span> · Coursera · Online</p>
+                <p>Applying AI to research workflows and insight generation.</p>
+              </li>
+              <li class="tl-static-item">
+                <h4>AI Fundamentals - Gemini</h4>
+                <p class="tl-static-when"><span>2025</span> · Coursera · Online</p>
+                <p>Foundations of artificial intelligence and core ML concepts.</p>
+              </li>
+              <li class="tl-static-item">
+                <h4>Deadlift: 180 kg (1-rep-max PR)</h4>
+                <p class="tl-static-when"><span>Jun 2025</span> · Strength training</p>
+                <p>Hit a 180 kg deadlift, a one-rep-max personal record.</p>
+                <p class="tl-static-keys">Strength · Powerlifting · 180 kg</p>
+              </li>
+              <li class="tl-static-item">
+                <h4>Started playing chess</h4>
+                <p class="tl-static-when"><span>Jun 2025</span> · Chess</p>
+                <p>Took up chess: strategy, pattern recognition and endgame practice.</p>
+                <p class="tl-static-keys">Chess · Strategy</p>
+              </li>
+              <li class="tl-static-item">
+                <h4>Back Squat: 140 kg x 5</h4>
+                <p class="tl-static-when"><span>Feb 2024</span> · Strength training</p>
+                <p>Hit a 140 kg back-squat, a five-rep-max personal record.</p>
+                <p class="tl-static-keys">Strength · Powerlifting · 140 kg</p>
+              </li>
+              <li class="tl-static-item">
+                <h4>Bench Press: 120 kg × 2</h4>
+                <p class="tl-static-when"><span>Sep 2023</span> · Strength training</p>
+                <p>Benched 120 kg for 2 reps.</p>
+                <p class="tl-static-keys">Strength · Bench Press · 120 kg</p>
+              </li>
+              <li class="tl-static-item">
+                <h4>Completed an 8K run</h4>
+                <p class="tl-static-when"><span>Nov 2021</span> · Running</p>
+                <p>Finished an 8K road run: endurance goal completed.</p>
+                <p class="tl-static-keys">Running · Endurance · 8K</p>
               </li>
             </ul>
           </div>
           <!-- /build:timeline -->
         </div>
-        <p class="empty-state" id="empty-state" hidden><span data-i18n="empty">No entries match your filters.</span> <button class="link-btn" id="empty-reset" type="button" data-i18n="empty_reset">Reset filters</button></p>
+        <p class="empty-state" id="empty-state" hidden><span data-i18n="empty">No entries match your filters.</span> <button class="link-btn" id="empty-reset" type="button" data-i18n="empty_reset">Reset filters</button> <a id="empty-skills" href="#skills" hidden></a></p>
       </div>
     </section>
 
@@ -793,15 +781,15 @@
       <div class="wrap">
         <div class="section-head">
           <h2 data-i18n="skills_h">Skills &amp; toolbox</h2>
-          <p class="section-sub" data-i18n="skills_sub">Technologies and methods used across the work above. Select a highlighted one to see where it was used.</p>
+          <p class="section-sub" data-i18n="skills_sub">Select a highlighted skill to see the work that used it.</p>
         </div>
         <div class="skills-grid" id="skills-grid">
           <!-- build:skills -->
           <div class="skill-group"><h3><span>Programming</span></h3><ul><li>Python</li><li>C / C++</li><li>MATLAB / Simulink</li><li>Java</li><li>Assembly</li><li>Bash</li><li>LaTeX</li></ul></div>
           <div class="skill-group"><h3><span>Robotics &amp; Simulation</span></h3><ul><li>ROS / ROS2</li><li>SLAM</li><li>NVIDIA Isaac Sim / Omniverse</li><li>Webots</li><li>SCANeR studio</li><li>Docker</li><li>Git</li><li>Linux / Unix</li><li>NI LabVIEW</li></ul></div>
           <div class="skill-group"><h3><span>AI &amp; Machine Learning</span></h3><ul><li>PyTorch</li><li>Keras</li><li>TensorFlow</li><li>OpenCV</li><li>Deep Learning</li><li>Reinforcement Learning</li><li>Computer Vision</li><li>NLP</li><li>Transformers / BERT</li><li>RAG</li><li>Vision Transformers</li><li>YOLO</li><li>Feature Engineering</li></ul></div>
-          <div class="skill-group"><h3><span>Control &amp; Systems</span></h3><ul><li>MPC</li><li>Kalman Filtering</li><li>Control under Uncertainty</li><li>Control Barrier Functions</li><li>Fuzzy Logic</li><li>Optimization</li><li>Microcontrollers</li><li>PLCs</li><li>Power Electronics</li></ul></div>
-          <div class="skill-group"><h3><span>Management &amp; Soft</span></h3><ul><li>Project Management</li><li>Agile</li><li>Innovation &amp; Entrepreneurship</li><li>Market Research</li><li>Business Impact Analysis</li><li>Leadership</li><li>Strategic Planning</li><li>Technical Communication</li><li>Teamwork</li></ul></div>
+          <div class="skill-group"><h3><span>Control &amp; Systems</span></h3><ul><li>MPC</li><li>Kalman Filtering</li><li>Control under Uncertainty</li><li>Control Barrier Functions</li><li>Fuzzy Logic</li><li>Optimization</li><li>Microcontrollers</li><li>PLC</li><li>Power Electronics</li></ul></div>
+          <div class="skill-group"><h3><span>Management &amp; Soft Skills</span></h3><ul><li>Project Management</li><li>Agile</li><li>Innovation &amp; Entrepreneurship</li><li>Market Research</li><li>Business Impact Analysis</li><li>Leadership</li><li>Strategic Planning</li><li>Technical Communication</li><li>Teamwork</li></ul></div>
           <div class="skill-group"><h3><span>Languages</span></h3><ul><li>English (C1, TOEIC 990/990)</li><li>French (professional, C1)</li><li>Arabic (native)</li></ul></div>
           <!-- /build:skills -->
         </div>
@@ -818,10 +806,10 @@
         <p class="footer-lead" data-i18n="contact_sub">Steady state reached. Let's talk.</p>
         <div class="footer-links" id="footer-links">
           <!-- build:footer -->
-          <a class="btn btn-ghost" href="mailto:esalameh@proton.me">esalameh@proton.me</a>
+          <a class="btn btn-ghost" href="mailto:&#101;&#115;&#97;&#108;&#97;&#109;&#101;&#104;&#64;&#112;&#114;&#111;&#116;&#111;&#110;&#46;&#109;&#101;">&#101;&#115;&#97;&#108;&#97;&#109;&#101;&#104;&#64;&#112;&#114;&#111;&#116;&#111;&#110;&#46;&#109;&#101;</a>
           <a class="btn btn-ghost" href="https://www.linkedin.com/in/eliascharbelsalameh" rel="me">LinkedIn</a>
           <a class="btn btn-ghost" href="https://github.com/eliascharbelsalameh" rel="me">GitHub</a>
-          <a class="btn btn-ghost" href="tel:+33783757669">+33 7 83 75 76 69</a>
+          <a class="btn btn-ghost" href="tel:&#43;&#51;&#51;&#55;&#56;&#51;&#55;&#53;&#55;&#54;&#54;&#57;">&#43;&#51;&#51;&#32;&#55;&#32;&#56;&#51;&#32;&#55;&#53;&#32;&#55;&#54;&#32;&#54;&#57;</a>
           <!-- /build:footer -->
         </div>
         <span class="sr-only" id="copy-status" role="status"></span>
@@ -881,90 +869,205 @@
     <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
 
-  <!-- Intro splash, part 2: while it plays, everything behind it is inert (no
-       focus, clicks or screen-reader browsing). At about 1.75s the finished
-       mark flies into the header's brand mark while the page appears behind
-       it (about .75s more). A click, Esc, Enter or Space ends it early with a
-       short fade instead. -->
-  <script>
-    (function () {
-      var d = document.documentElement, s = document.getElementById("splash");
-      if (!s) return;
-      if (!d.classList.contains("splash-on")) { s.parentNode.removeChild(s); return; }
-      // the stylesheet didn't load, so the splash can't show: don't hold the page
-      if (window.getComputedStyle(s).display === "none") { window.ecsIntroEnd(true); return; }
-      var kids = document.body.children;
-      for (var i = 0; i < kids.length; i++) {
-        var el = kids[i];
-        if (el === s || el.tagName === "SCRIPT" || el.inert) continue;
-        el.inert = true;
-        el.setAttribute("data-splash-inert", "");
-      }
-      function end() { window.ecsIntroEnd(); }
-      s.addEventListener("click", end);
-      document.addEventListener("keydown", function (ev) {
-        if (d.classList.contains("splash-on") && /^(Escape|Enter| )$/.test(ev.key)) { ev.preventDefault(); end(); }
-      });
-      // the caption is real text: show it only once its font is ready
-      if (document.fonts && document.fonts.load) {
-        document.fonts.load('600 13px "Roboto Mono"', "E").then(function () { s.classList.add("has-font"); }, function () {});
-      }
-      setTimeout(function () { window.ecsIntroEnd(false, fly); }, 1750);
-
-      /* The flight: the 3D letters tilt away, shed their depth and shrink onto
-         the header's mark (FLIP: measured once, then one transform), the
-         backdrop fades so the page is there underneath, and the mark settles
-         in as the letters arrive. Returns false (so the splash just fades)
-         if anything it needs is missing. */
-      function fly(done) {
-        var art = s.querySelector(".sp-art"), word = s.querySelector(".sp-line"),
-            mark = document.querySelector(".site-header .brand-mark"),
-            glyphs = mark && mark.querySelector("svg");
-        if (!art || !word || !glyphs || !art.animate) return false;
-        var a = art.getBoundingClientRect(), w = word.getBoundingClientRect(), g = glyphs.getBoundingClientRect();
-        if (!w.width || !g.width || g.bottom < 0) return false;
-        var k = g.width / w.width,
-            cx = w.left + w.width / 2, cy = w.top + w.height / 2,
-            tx = g.left + g.width / 2 - cx, ty = g.top + g.height / 2 - cy,
-            T = 720, p = "perspective(900px) ";
-        function at(f, s2, rx, ry) {
-          return p + "translate(" + (tx * f).toFixed(1) + "px," + (ty * f).toFixed(1) + "px) scale(" + s2.toFixed(4) + ") rotateX(" + rx + "deg) rotateY(" + ry + "deg)";
+  <!-- Structured data for search engines (schema.org Person, WebSite and
+       ProfilePage), written by tools/build.mjs from data.js -->
+  <!-- build:jsonld -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://eliascharbelsalameh.github.io/#website",
+        "url": "https://eliascharbelsalameh.github.io/",
+        "name": "Elias Charbel Salameh",
+        "description": "CIFRE PhD candidate at Stellantis, working on robotics, control and AI for certifiable, low-consumption automotive algorithms.",
+        "inLanguage": "en",
+        "publisher": {
+          "@id": "https://eliascharbelsalameh.github.io/#person"
         }
-        d.classList.add("splash-flying");
-        art.style.transformOrigin = (cx - a.left).toFixed(1) + "px " + (cy - a.top).toFixed(1) + "px";
-        var flight = art.animate([
-          { transform: at(0, 1, 0, 0), opacity: 1, easing: "cubic-bezier(.55, 0, .75, .25)" },
-          { transform: at(.22, 1 + (k - 1) * .3, 20, -26), opacity: 1, offset: .38, easing: "cubic-bezier(.2, .7, .25, 1)" },
-          { transform: at(1, k, 0, 0), opacity: 1, offset: .74 },
-          { transform: at(1, k, 0, 0), opacity: 0 }
-        ], { duration: T, fill: "forwards" });
-        function fade(sel, ms, delay) {
-          var el = s.querySelector(sel);
-          if (el) el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms, delay: delay || 0, easing: "ease-out", fill: "forwards" });
-        }
-        fade(".sp-depth", 300); fade(".sp-floor", 220); fade(".sp-name", 180); fade(".sp-bg", 520, 140);
-        var hero = document.querySelector(".hero-inner");
-        if (hero) hero.animate([
-          { transform: "perspective(1400px) translateY(28px) rotateX(5deg)" }, { transform: "none" }
-        ], { duration: 900, delay: 120, easing: "cubic-bezier(.16, 1, .3, 1)" });
-        // the mark takes over as the letters arrive (a short cross-fade)
-        setTimeout(function () {
-          mark.classList.add("is-landing");
-          mark.addEventListener("animationend", function () { mark.classList.remove("is-landing"); }, { once: true });
-        }, T * .58);
-        var over = false;
-        function finish() { if (over) return; over = true; done(); }
-        flight.finished.then(finish, finish);
-        setTimeout(finish, T + 300);
-        return true;
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://eliascharbelsalameh.github.io/#profile",
+        "url": "https://eliascharbelsalameh.github.io/",
+        "name": "Elias Charbel Salameh · CIFRE PhD Candidate at Stellantis",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@id": "https://eliascharbelsalameh.github.io/#website"
+        },
+        "mainEntity": {
+          "@id": "https://eliascharbelsalameh.github.io/#person"
+        },
+        "dateModified": "2026-12-24T00:00:00+01:00"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://eliascharbelsalameh.github.io/#person",
+        "name": "Elias Charbel Salameh",
+        "url": "https://eliascharbelsalameh.github.io/",
+        "image": "https://eliascharbelsalameh.github.io/assets/images/profile.jpg",
+        "jobTitle": "CIFRE PhD Candidate at Stellantis",
+        "description": "Combining model-based control and AI to build smart automotive algorithms that use little energy and can be certified. Hands-on experience with adaptive cruise control (MPC, safe reinforcement learning), SLAM on a quadruped robot and computer vision for car assembly lines.",
+        "email": "mailto:\u0065\u0073\u0061\u006c\u0061\u006d\u0065\u0068\u0040\u0070\u0072\u006f\u0074\u006f\u006e\u002e\u006d\u0065",
+        "telephone": "\u002b\u0033\u0033\u0020\u0037\u0020\u0038\u0033\u0020\u0037\u0035\u0020\u0037\u0036\u0020\u0036\u0039",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Bordeaux",
+          "addressCountry": "France"
+        },
+        "worksFor": [
+          {
+            "@type": "Organization",
+            "name": "Stellantis",
+            "url": "https://www.stellantis.com/"
+          }
+        ],
+        "affiliation": [
+          {
+            "@type": "Organization",
+            "name": "IMS Bordeaux",
+            "url": "https://www.ims-bordeaux.fr/"
+          }
+        ],
+        "alumniOf": [
+          {
+            "@type": "EducationalOrganization",
+            "name": "Université de Technologie de Compiègne (UTC)"
+          },
+          {
+            "@type": "EducationalOrganization",
+            "name": "Holy Spirit University of Kaslik (USEK)"
+          },
+          {
+            "@type": "EducationalOrganization",
+            "name": "Collège Saint Joseph Antoura (CSJA), AEFE"
+          }
+        ],
+        "hasCredential": [
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "NVIDIA-Certified Associate: AI Model & Application Development",
+            "credentialCategory": "certification",
+            "dateCreated": "2026-12",
+            "url": "https://credential.nvidia.com/9b1b6489-0292-4138-8218-f55897ad243e",
+            "recognizedBy": {
+              "@type": "Organization",
+              "name": "NVIDIA"
+            }
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "M.Sc. · Complex Systems Eng.: Automation & Robotics of Intelligent Systems",
+            "credentialCategory": "degree",
+            "dateCreated": "2026-09",
+            "recognizedBy": {
+              "@type": "EducationalOrganization",
+              "name": "Université de Technologie de Compiègne (UTC)"
+            }
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "B.E., Electrical & Electronics Engineering",
+            "credentialCategory": "degree",
+            "dateCreated": "2026-08",
+            "recognizedBy": {
+              "@type": "EducationalOrganization",
+              "name": "Holy Spirit University of Kaslik (USEK)"
+            }
+          }
+        ],
+        "award": [
+          "FORSA: French Government Excellence Scholarship (2025)",
+          "Huawei ICT Innovation Competition: 3rd place, MECA region (2024)"
+        ],
+        "memberOf": [
+          {
+            "@type": "Organization",
+            "name": "IEEE Robotics and Automation Society"
+          }
+        ],
+        "knowsLanguage": [
+          {
+            "@type": "Language",
+            "name": "English"
+          },
+          {
+            "@type": "Language",
+            "name": "French"
+          },
+          {
+            "@type": "Language",
+            "name": "Arabic"
+          }
+        ],
+        "knowsAbout": [
+          "Python",
+          "C / C++",
+          "MATLAB / Simulink",
+          "Java",
+          "Assembly",
+          "Bash",
+          "LaTeX",
+          "ROS / ROS2",
+          "SLAM",
+          "NVIDIA Isaac Sim / Omniverse",
+          "Webots",
+          "SCANeR studio",
+          "Docker",
+          "Git",
+          "Linux / Unix",
+          "NI LabVIEW",
+          "PyTorch",
+          "Keras",
+          "TensorFlow",
+          "OpenCV",
+          "Deep Learning",
+          "Reinforcement Learning",
+          "Computer Vision",
+          "NLP",
+          "Transformers / BERT",
+          "RAG",
+          "Vision Transformers",
+          "YOLO",
+          "Feature Engineering",
+          "MPC",
+          "Kalman Filtering",
+          "Control under Uncertainty",
+          "Control Barrier Functions",
+          "Fuzzy Logic",
+          "Optimization",
+          "Microcontrollers",
+          "PLC",
+          "Power Electronics",
+          "Project Management",
+          "Agile",
+          "Innovation & Entrepreneurship",
+          "Market Research",
+          "Business Impact Analysis",
+          "Leadership",
+          "Strategic Planning",
+          "Technical Communication",
+          "Teamwork"
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/in/eliascharbelsalameh",
+          "https://github.com/eliascharbelsalameh"
+        ]
       }
-    })();
+    ]
+  }
   </script>
+  <!-- /build:jsonld -->
 
-  <!-- Data first, then the app that renders it (deferred scripts run in order) -->
+  <!-- When a visitor is about to open a blog page (the pointer rests on its link,
+       or a finger goes down on it), the browser gets it ready out of sight, so it
+       opens at once (Chrome and Edge; the others ignore this) -->
+  <script type="speculationrules">{ "prerender": [{ "where": { "and": [{ "href_matches": "blog/*" }, { "not": { "selector_matches": "[href$='.xml']" } }] }, "eagerness": "moderate" }] }</script>
+
+  <!-- Data first, then the app that renders it (deferred scripts run in order).
+       app.js fetches the narration's captions and the rover once the page works. -->
   <script src="assets/js/data.js" defer></script>
-  <script src="assets/js/narration.js" defer></script>
   <script src="assets/js/app.js" defer></script>
-  <script src="assets/js/rover.js" defer></script>
 </body>
 </html>

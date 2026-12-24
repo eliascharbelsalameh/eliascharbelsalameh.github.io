@@ -35,10 +35,11 @@ the MIT License, like the rest of the code.
 There is nothing to install. With Node 18 or newer:
 
 1. Make your change (the README's file map says what lives where).
-2. Run `node tools/build.mjs`. It regenerates the parts of `index.html`,
-   `blog/`, `404.html` and `sitemap.xml` that come from the content. Commit
-   what it changes: the check on every push and pull request runs
-   `node tools/build.mjs --check` and fails if they are out of date.
+2. Run `node tools/build.mjs`. It regenerates the parts of `index.html`, `fr/`,
+   `blog/`, `404.html` and `sitemap.xml` that come from the content,
+   `styles.css` and `app.js`. Commit what it changes: the check on every push
+   and pull request runs `node tools/build.mjs --check` and fails if they are
+   out of date.
 3. Preview it through a local server, as in the README's
    [Preview locally](../README.md#2-preview-locally) section. Check the light
    and dark themes, English and French, a phone width, and your system's

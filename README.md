@@ -3,16 +3,19 @@
 An interactive, filterable **timeline portfolio**. Every role, project, award and
 contribution is one entry, shown most important first (or by date), as a grid of
 cards or a compact list. Visitors can toggle whole categories on/off (Research,
-Technical, Academic, Project Mgmt, Leadership, Volunteering, Community, Awards)
-or search the whole thing.
+Technical, Academic, Project Mgmt, Leadership, Volunteering, Community, Awards,
+Personal) or search the whole thing.
 
 - **No dependencies.** Plain HTML/CSS/JS, so it will keep working untouched for years.
 - **Edit one file.** All content lives in [`assets/js/data.js`](assets/js/data.js).
 - **One command after editing:** `node tools/build.mjs` (Node 18 or newer, nothing
-  to install). It writes the blog pages and refreshes the copy of your content
-  that search engines read. The site works without it; it just goes stale for
-  crawlers until you run it. See [5. Blog](#5-blog) and [6. Search engines](#6-search-engines-and-link-previews).
-- **Light & dark mode**, fully responsive (phone / tablet / desktop), and print-friendly.
+  to install). It writes the blog pages, the French page and the copy of your
+  content that visitors see first and search engines read. Without it the site
+  still works, but it opens on the old text for a moment and stays out of date
+  for search engines. See [5. Blog](#5-blog) and [6. Search engines](#6-search-engines-and-link-previews).
+- **English and French**, each at its own address (`/` and `/fr/`).
+- **Light & dark mode**, fully responsive (phone / tablet / desktop), and it
+  prints as a two-page CV.
 - **A blog** of real static pages, written in Markdown.
 
 ---
@@ -22,7 +25,10 @@ or search the whole thing.
 Open **`assets/js/data.js`** in any text editor. It is heavily commented. You can:
 
 - Change your name, role, summary, contact links, the player card's position line
-  and the hero's key figures (top `profile` block).
+  and the hero's key figures (top `profile` block). When your role changes, change
+  `pageTitle` and `pageDescription` there too (and their `_fr` twins): they are the
+  tab title and the text in search results and link previews. Then redraw the
+  [link-preview pictures](#6-search-engines-and-link-previews).
 - Add / edit / remove timeline entries (the `timeline` array).
 - Add or rename filter categories (the `categories` array).
 - Edit the skills and your player-card ratings (`skills` array).
@@ -33,10 +39,12 @@ Then run, from the project folder:
 node tools/build.mjs
 ```
 
-It copies the new content into `index.html` (for search engines and visitors
-without JavaScript) and updates `sitemap.xml`. Bump `profile.updated` when you
-make a real change: it's the footer's "last updated" date and the home page's
-`<lastmod>` in the sitemap.
+It copies the new content into `index.html` and `fr/index.html` (what visitors
+see first, and what search engines read) and updates `sitemap.xml`. Run it after
+changing `styles.css` or `app.js` too: the first screen's styles, icons and
+button labels are copied into the pages from there. Bump `profile.updated` when
+you make a real change: it's the footer's "last updated" date and the home
+page's `<lastmod>` in the sitemap.
 
 ### Add a new timeline entry
 Copy any `{ … }` block inside the `timeline` array, paste it, and edit the text.
@@ -53,6 +61,7 @@ Only `title`, `start` and `categories` are required. Example:
   kind: "honor",               // icon + map lane: experience | research | education | project |
                                //   leadership | honor | certification | fitness
   categories: ["award"],       // any ids from the `categories` array
+  result: "What came of it.",  // optional: one line, always visible on the card
   summary: "One-line summary.",
   highlights: ["Bullet one.", "Bullet two."],   // optional
   tags: ["Keyword", "Tool"],                     // optional
@@ -73,12 +82,13 @@ it; nothing else needs editing. Featured entries should be 5.
 In the default view only **Key work** shows: the other two tiers wait behind one
 "Show N more" button under it, so a first read is about ten entries. Keep
 importance 5 for those (currently 11). Any search, filter or skill, the Date
-order, or a link to one of the hidden entries shows them all; printing always
-prints every entry.
+order, or a link to one of the hidden entries shows them all.
 
 ### Views and the three levels of detail
 Visitors pick **Grid** (cards, two columns; one on phones) or **List** (one compact
-row per entry). Either way each card starts compact: dates, title and organisation.
+row per entry). Either way each card starts compact: dates, title, organisation
+and, for an entry with a `result`, that one line, so visitors read the outcome
+without opening anything. All the **Key work** entries have one.
 
 - **Preview, "projected":** resting the mouse on a card for a moment, or reaching
   its **Details** button with the keyboard, projects the card out of the timeline.
@@ -101,17 +111,29 @@ row per entry). Either way each card starts compact: dates, title and organisati
   all bullets, image, categories and links. The details unfold from the card and
   the cards below slide down; **Close** folds them away.
 - **On touch screens** there is no hover, so the first tap opens the preview in
-  place, with a **Full details** button inside it.
+  place, with a **Full details** button inside it. In the grid on phones,
+  **Details** is just its arrow, under the listen button.
 
-**Expand all** opens every visible card fully, and printing always prints every
-card with its full details, one per row, in the light theme (even if the visitor
-is in dark mode).
+**Expand all** opens every visible card fully.
+
+### Printing gives a CV
+Printing the home page, or saving it as a PDF, gives a CV of about two pages in
+the visitor's language, whatever the filters, the theme or the screen: name, role
+and contact details, the summary, then the entries by lane (newest first) and the
+skills. An entry's `importance` decides how much of it is printed: 5 gets its
+summary, its links and two bullets, 4 its summary, 3 one line; 1, 2 and
+`personal` entries are left out. The two bullets are the first two, unless the
+entry names others: `cv: [3, 1]` prints its third, then its first. **They are
+what a recruiter reads on paper**, so pick them for that. app.js "PRINT" builds
+the CV from `data.js` at the moment of printing; styles.css "Print" lays it out.
+Without JavaScript the full list is printed instead.
 
 ### Choose your Highlights
 `featured: true` does two things: it stars the entry in the timeline, and it puts the
 entry in the **Highlights** row of large tiles near the top of the page. Keep it to
 **about 6**. The row only works if it's selective, and on phones it becomes a
-swipeable strip. Tiles appear newest first.
+swipeable strip. Tiles appear newest first and show the entry's `result` (its
+summary if it has none).
 
 ### The "At a glance" map
 Every entry is drawn automatically as a bar (or a dot, for one-off events) on a
@@ -133,12 +155,14 @@ arrow and a note such as "since 2006".)
 
 ### Skills that link to your work
 A skill in the `skills` array becomes a clickable filter when it appears, as a
-whole word, in at least one timeline entry's title, summary, bullets or tags, in
-either language. "YOLO" also finds "YOLOv5", and "Transformers / BERT" matches
-either name. Clicking it shows just those entries, already opened. Skills that
-match nothing stay plain, so a skill you want linked needs to be mentioned
-somewhere in the timeline. To stop a whole group from linking, add `link: false`
-to it, as the Languages group does.
+whole word, in at least one timeline entry's title, organisation, summary,
+bullets or tags, in either language. "YOLO" also finds "YOLOv5", and
+"Transformers / BERT" matches either name. Clicking it shows just those entries,
+already opened. Skills that match nothing stay plain, so a skill you want linked
+needs to be mentioned somewhere in the timeline. To stop a whole group from
+linking, add `link: false` to it, as the Languages group does. If the group has an
+`items_fr` list, add the French name at the same place in it: the two lists are
+matched by position.
 
 ### Add an image to an entry
 1. Drop the file into **`assets/images/`** (e.g. `wro2025.jpg`).
@@ -146,11 +170,21 @@ to it, as the Languages group does.
 
 If an image path is missing, the card just shows no image; nothing breaks.
 
-### Add your profile photo
-Drop a square photo at **`assets/images/profile.jpg`** and it appears on the player
-card in the hero. (Only if the file can't load do your initials show instead, in
-capitals, from `profile.initials`.) To use a different path, edit `profile.photo`
-in `data.js`.
+### Change your profile photo
+It is there in two sizes: **`assets/images/profile.jpg`** (square, for search
+engines and the link-preview pictures) and **`assets/images/profile-card.webp`**
+(the same at 204×204, for the player card in the hero: 3 KB instead of 33).
+Replace the first, then make the second from it:
+
+```powershell
+ffmpeg -y -i assets/images/profile.jpg -vf scale=204:204 assets/images/profile-card.webp
+```
+
+No ffmpeg? Delete the `photoCard` line in `data.js` and the card uses
+`profile.jpg`. The paths are `profile.photo` and `profile.photoCard`. If the photo
+can't load, your initials show instead, in capitals, from `profile.initials`.
+Then redraw the [link-preview pictures](#6-search-engines-and-link-previews),
+which show `profile.jpg`.
 
 ### The player card (your ratings)
 Next to your name, the hero shows a "player card" in the spirit of FIFA Ultimate
@@ -182,13 +216,17 @@ updates by itself when you add or remove skills.
 `profile.stats` is the row of figures under the hero (three per row, two on
 phones, so six fills it evenly). Each has a `value` and a `label`, plus optional
 `value_fr` / `label_fr` (e.g. `value_fr: "5,0/5,0"` for French number formatting).
-Labels are in sentence case.
+Labels are in sentence case. On phones and other narrow screens the figures come
+before the player card.
 
 ### Fonts
 The site uses **Roboto Mono** for headings, numbers, labels and buttons (the
 terminal feel) and **Roboto** for running text. Both are self-hosted in
-`assets/fonts/` (latin subset, variable weight, SIL Open Font License, see
-`assets/fonts/LICENSE.txt`), so the page loads no third-party font service.
+`assets/fonts/` (SIL Open Font License, see `assets/fonts/LICENSE.txt`), so the
+page loads no third-party font service. To load fast, the two files hold only
+what the site uses: weights 400 to 700, and the letters and signs of English and
+French. Anything else (a Greek letter, an arrow) shows in a system font. Until
+they arrive, system fonts resized to match stand in, so no line moves.
 
 ### Category colours
 Each category's `color` in `data.js` is used for icons, dots and map bars on both
@@ -200,11 +238,12 @@ or a status.
 ### Contact buttons
 The hero's first button is **Email me** (from `profile.email`), followed by
 LinkedIn and GitHub. In the footer, the e-mail address has a **copy** button
-beside it (a tick and "Copied" confirm it; screen readers hear it too). The header has a **Contact** button at every width that jumps
-to the contact block at the bottom. The header's **Blog** link and the footer's
-**Blog · Atom feed** links lead to the blog. The copy of your contact links in
-`index.html` (for visitors and crawlers without JavaScript) is written by
-`node tools/build.mjs`, so you only ever change them in `data.js`.
+beside it (a tick and "Copied" confirm it; screen readers hear it too). The header
+has a **Contact** button at every width that jumps to the contact block at the
+bottom. The header's **Blog** link and the footer's **Blog · Atom feed** links lead
+to the blog, which is in English; someone who was reading the French page comes back
+to it from there. The copy of your contact links in `index.html` and `fr/index.html`
+is written by `node tools/build.mjs`, so you only ever change them in `data.js`.
 
 ### CV download (off by default)
 The timeline itself is the showcase, so there is no "Download CV" button unless you ask
@@ -279,7 +318,9 @@ check only reports; it never blocks or changes the deployment.
 ### Optional: a project repo instead
 If you'd rather keep it in a repo with another name (e.g. `portfolio`), that's
 fine too: Pages will serve it at `https://eliascharbelsalameh.github.io/portfolio/`.
-Use the same Settings → Pages steps.
+Use the same Settings → Pages steps, then put that address in the places listed at
+the end of this file and run the build: the 404 page, the canonical links and the
+sitemap start from it.
 
 ### Optional: custom domain
 In **Settings → Pages → Custom domain** you can later point your own domain
@@ -307,10 +348,12 @@ subset instead of the whole timeline:
 | `…github.io/?skill=MPC` | the entries where you used MPC |
 | `…github.io/?view=list` | the compact list instead of the grid |
 | `…github.io/?sort=date` | date order (year groups) instead of importance |
-| `…github.io/?lang=fr` | opens in French |
+| `…github.io/fr/` | the French page (the older `?lang=fr` still works) |
 
-Params combine freely. Opening the plain URL always shows everything, in the
-default grid view sorted by importance.
+Params combine freely, on `/fr/` too. Opening the plain URL always gives the default
+view: the key work, as a grid, sorted by importance. A `?skill=` link uses the
+skill's English name in `data.js`: after renaming a skill, old links to it open the
+default view.
 
 ### Link straight to one entry
 Every card has its own address, `#entry-…`. Clicking a Highlights tile or a bar on the
@@ -319,31 +362,38 @@ scrolls to that card and opens it fully, in whichever order and view the visitor
 has chosen. The address is made from the English title and start date, so
 **editing the words of an entry's title changes its link** (punctuation changes
 don't). Add `id: "phd"` to an entry in `data.js` to pin it to `#entry-phd` instead.
+Its narration is filed under the same name, so rename the key in `scripts.json` and
+the clips too ([section 7](#7-logos-figures-and-narration)), or the card loses its
+listen button.
 
 ### Visitor shortcuts
 - **`/`**: jump to the search box; **`Esc`**: close a card preview, or clear the search box.
 - **⌘/Ctrl-click a category chip** (inside **Filters**): isolate that one category instead of toggling it.
-- Search ignores accents, so `compiegne` finds *Compiègne*.
+- Search ignores accents, so `compiegne` finds *Compiègne*, and matches words from
+  their beginning, so `ros` finds *ROS* but not *across*. If no entry matches but
+  one of your skills does, the page says so and links there.
 
 ### The intro animation
 The first time someone opens the site in a browser session, an intro plays for
-about 2.2 seconds: your initials "ecs" are drawn in outline, fill with colour from
-below, extrude into 3D and catch a sweep of light, with your name underneath, then
-the mark flies into the header's "ecs" logo while the page appears behind it
-(about 2.5 seconds in all). While it plays the page can't be scrolled, clicked
-or tabbed into; a click, `Esc`, `Enter` or `Space` ends it early with a short fade.
+about 1.6 seconds: your initials "ecs" are drawn in outline, fill with colour from
+below, extrude into 3D and catch a sweep of light, then fly into the header's
+"ecs" logo while the player card is dealt into the place they leave. It covers
+no text: it plays beside your introduction (on phones under it, where the key
+figures or, on a small screen, the buttons then appear), and the page can be read
+and scrolled meanwhile.
 
 - **Once per session:** going to a blog post and back, or reloading, doesn't replay
   it. A new tab or a new browser session does.
 - **Never shown** to visitors who ask their system for reduced motion, to search
-  engines and link-preview bots, to tabs opened in the background, or without
-  JavaScript. The page is fully there underneath the whole time.
+  engines and link-preview bots, to tabs opened in the background, without
+  JavaScript, on a link to one entry or a filtered view, or where the screen has
+  no room for it (a phone held sideways, or a very small one).
 - **Can't get stuck:** it removes itself after 4 seconds whatever happens, and a
   CSS backstop hides it even if every script fails.
 - It lives in `index.html` (the `#splash` block and two small scripts, all
   commented) and the "Intro splash" section of `styles.css`, in the site's own
   colours for each theme. To turn it off, delete the `#splash` block and the two
-  scripts marked "Intro splash".
+  scripts marked "Intro splash", then run the build.
 
 ### The rover (the hero's background)
 Behind the hero lives a small robot that drives to wherever the visitor points
@@ -362,14 +412,17 @@ Behind the hero lives a small robot that drives to wherever the visitor points
   traces its edges.
 - A readout under the hero shows it live (paths kept, map points, speed).
 
-On page load it drives once across the hero (about 3 seconds) and parks; after
+Its script is fetched once the page is up and idle. It then drives once across
+the hero (about 3 seconds) and parks; after
 that it only moves when the visitor points somewhere, and stops when it gets
 there (it backs off and replans once if it's stuck, then gives up), so nothing
 keeps moving on its own. Under reduced motion it shows a still, already-scanned
 map; crawlers, print and visitors without JavaScript don't get it at all. It is
 all in `assets/js/rover.js` (plus the canvas in `index.html` and "Hero rover" in
 `styles.css`) and reads nothing from `data.js`. To remove it, delete the
-`<canvas id="hero-fx">` and the `rover.js` script tag.
+`<canvas id="hero-fx">` in `index.html` and `loadScript("assets/js/rover.js");`
+in app.js (`initLater`), then run the build. Its listen button goes with it; the
+terminal's `rover` command is in app.js "TERMINAL".
 
 ### The terminal (for the curious)
 Press `` ` `` anywhere (or **>_ Terminal** in the footer) for a small shell over
@@ -382,19 +435,18 @@ and focus goes back), in both languages, and its output is read out by screen
 readers. app.js "TERMINAL"; styles.css "Terminal".
 
 ### The other animations
-- **The name** settles like a split-flap departure board: each letter flips
-  through a few glyphs before landing, once per page load and again, quicker,
-  when a mouse passes over it. Screen readers hear the plain name.
+- **The name** turns over like a split-flap departure board, letter by letter,
+  once per page load and again, quicker, when a mouse passes over it. It is
+  always the right letter that turns, so the name can be read all along. Screen
+  readers hear the plain name.
 - **Grid paper:** a faint dot grid lies under every page (the blog too), and with
   a mouse the dots around the pointer light up in the accent colour.
 - **Section headings** carry their number (01, 02…) and are typed onto the
   page as they scroll in: a block cursor runs across, revealing them, then goes.
-- **Player card:** turns face-up into place on each page load, then the ratings
-  count up as their bars fill and a band of light crosses it. With a mouse, it
-  tilts toward the pointer.
-- **Key figures** count up alongside the ratings (on phones, when you first scroll
-  to them). Screen readers hear the real values throughout, and search engines
-  never see a half-counted number.
+- **Player card:** turns face-up into place on each page load, the ratings slide
+  in as their bars fill, and a band of light crosses it. With a mouse, it tilts
+  toward the pointer. Its numbers, like the key figures, are the real ones from
+  the start: nothing counts up from zero.
 - **Cards** rise into place in 3D as you scroll to them (browsers without
   scroll-driven animations, such as Firefox, simply show them).
 - **Filtering, re-sorting and the fold are animated:** the cards that stay glide
@@ -439,7 +491,7 @@ All of it is plain CSS and JavaScript (styles.css "Card motion", "Player card",
 "The projection", "The mirror", "Theme switch", "Grid paper", "Section
 headings", "Footer finale" and "Terminal"; app.js `showPeek`, `project`,
 `renderMirror`, `mirrorPlace`,
-`animateLayout`, `morphLevel`, `dealIn`, `revealCard`, `revealStats`,
+`animateLayout`, `morphLevel`, `dealIn`,
 `initCardTilt`, `initSpotlight`, `initGridGlow`, `flapName`, `initScrub`,
 `initTerm`, `drawMapOnce`, `switchTheme`, `placeInk`; and `assets/js/rover.js`).
 
@@ -499,10 +551,12 @@ overly long titles or descriptions.
 ### What the build writes
 | File | What it is |
 | --- | --- |
+| `index.html` | the parts between its `<!-- build:… -->` markers |
+| `fr/index.html` | the same page in French |
 | `blog/<name>/index.html` | one page per post |
 | `blog/index.html` | the listing, newest first |
 | `blog/feed.xml` | Atom feed (readers find it from every page's `<head>`) |
-| `sitemap.xml` | home, blog and every post, each with its `<lastmod>` |
+| `sitemap.xml` | home in both languages, blog and every post, each with its `<lastmod>` |
 | `404.html` | the "page not found" page GitHub Pages shows for any address that doesn't exist, in the site's own look, with links back (not indexed by search engines) |
 
 Commit these generated files: GitHub Pages serves them as they are. Don't edit
@@ -516,28 +570,41 @@ layout stops a French version later.
 
 ## 6. Search engines and link previews
 
-- **Your content is in the HTML.** The page is drawn by JavaScript, so
-  `node tools/build.mjs` also writes a plain copy of `data.js` into
-  `index.html` (between `<!-- build:… -->` markers): name, role, summary, key
-  figures, every timeline entry and the skills. Search engines, link previews
-  and visitors without JavaScript read that; `app.js` replaces it with the
-  interactive page. With JavaScript on, the page body appears only once it's
-  drawn, so it never jumps. Don't edit inside the markers.
+- **Your content is in the HTML.** `node tools/build.mjs` writes a copy of
+  `data.js` into `index.html` (between `<!-- build:… -->` markers): name, role,
+  summary, player card, key figures, every timeline entry and the skills. Search
+  engines, link previews and visitors without JavaScript read all of it.
+  Everyone else sees its first screen at once, because the styles that part
+  needs are written into the page too; `app.js` then adds the interactive rest
+  below, so nothing jumps, and the rover and the narration's captions are
+  fetched last. Don't edit inside the markers.
 - **Structured data** (JSON-LD, built from `data.js`): Person, WebSite and
-  ProfilePage on the home page; Blog on the listing; BlogPosting and
-  BreadcrumbList on each post.
-- **One address per page.** The French view (`?lang=fr`, or the FR button) is the
-  same page translated in place, so it isn't listed as a separate French page for
-  search engines: its French text isn't in the HTML. Giving it its own
-  indexable page would mean a static `/fr/` copy (a possible next step).
-- **Link-preview image:** `assets/images/og-cover.png` (1200×630) is a screenshot
-  of `tools/og-cover.html`. Its text is typed into that file, so if your role
-  changes, edit it and re-create the PNG with Edge (PowerShell, from the project
-  folder):
+  ProfilePage on the home page; Blog and BreadcrumbList on the listing;
+  BlogPosting and BreadcrumbList on each post.
+- **One address per language.** The build also writes `fr/index.html`: the same
+  page, already in French, from the `…_fr` fields of `data.js` and the French
+  words in `app.js` (`I18N`). Nothing is written twice. The FR/EN button is a
+  link between the two, each page names the other (`hreflang`), and both are in
+  the sitemap. With JavaScript the button still translates the page in place.
+- **Link-preview pictures:** `assets/images/og-cover.jpg` and `og-cover-fr.jpg`
+  (1200×630) are screenshots of `tools/og-cover.html`, which reads your name, role
+  and position line from `data.js` and shows `profile.jpg`. When one of these
+  changes, re-create both with Edge (PowerShell, from the project folder):
 
   ```powershell
-  & "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=3000 --screenshot="$PWD\assets\images\og-cover.png" "$PWD\tools\og-cover.html"
+  foreach ($l in "en", "fr") {
+    $out = "$PWD\assets\images\og-cover$(if ($l -eq 'fr') { '-fr' }).jpg"
+    & "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=3000 --screenshot="$out" "file:///$PWD/tools/og-cover.html?lang=$l" | Out-Null
+  }
   ```
+
+  `og-cover.png` is the older picture, kept for links that were shared before.
+- **Icons:** `favicon.svg` (browsers), `favicon.ico` (search engines and older
+  browsers; Google doesn't list SVG among the formats it reads) and
+  `apple-touch-icon.png` (phone home screens), all drawn from the header's "ecs".
+- **Contact details** are written into the built pages as character codes, which
+  browsers and search engines read normally and most address-collecting robots
+  don't (`shy()` in `tools/build.mjs`). `data.js` itself still has them as text.
 
 - `robots.txt` lets everything in except `posts/` and `tools/` (sources, not
   pages) and points at the sitemap.
@@ -618,12 +685,14 @@ portfolio/
 │   │   └── site.js         # theme toggle and grid light on the blog and 404 pages
 │   ├── audio/              # the narration clips, <key>.<lang>.mp3
 │   ├── fonts/              # Roboto + Roboto Mono (self-hosted) + LICENSE.txt
-│   └── images/             # entry images, profile.jpg, og-cover.png, logos/, figures/
+│   └── images/             # entry images, profile.jpg, og-cover*.jpg, logos/, figures/
 ├── posts/                  # ← YOUR BLOG POSTS (Markdown)
 ├── blog/                   # generated: post pages, listing, feed.xml
+├── fr/                     # generated: the French home page
+├── favicon.svg / .ico      # the site's icon (plus apple-touch-icon.png)
 ├── tools/
 │   ├── build.mjs           # node tools/build.mjs: blog + static copy + sitemap
-│   ├── og-cover.html       # source of the link-preview image
+│   ├── og-cover.html       # source of the link-preview pictures
 │   └── narration/          # the narration scripts, and the tool that makes the audio files
 ├── .github/
 │   ├── workflows/          # the "generated files up to date" check
@@ -643,6 +712,7 @@ portfolio/
 
 > The site address `https://eliascharbelsalameh.github.io` is written in
 > `tools/build.mjs` (`SITE`, used for every generated page, the feed and the
-> sitemap), `robots.txt`, `tools/og-cover.html` and the `<link rel="canonical">` /
-> `og:` / feed tags in `index.html`. If the site ever moves to a custom domain,
-> update it in those places and rebuild.
+> sitemap), the feed link near the top of `index.html`, `robots.txt`,
+> `tools/og-cover.html`, and `.github/` (`SECURITY.md` and the two forms in
+> `ISSUE_TEMPLATE/`). If the site ever moves to a custom domain, update it in
+> those places and rebuild.

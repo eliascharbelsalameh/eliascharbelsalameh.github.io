@@ -32,6 +32,16 @@
     function done() { root.classList.remove("vt-theme"); }
     vt.finished.then(done, done);
   }
+  /* someone who was reading the home page in French (app.js notes it) comes back
+     to it in French: this page's links home lead to /fr/ */
+  try {
+    var brand = document.querySelector("a.brand"), home = brand && brand.pathname;
+    if (home && sessionStorage.getItem("lang") === "fr") {
+      Array.prototype.forEach.call(document.links, function (a) {
+        if (a.host === location.host && a.pathname === home) a.pathname = home + "fr/";
+      });
+    }
+  } catch (e) {}
   var btn = document.getElementById("theme-toggle");
   if (btn) btn.addEventListener("click", function () {
     var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";

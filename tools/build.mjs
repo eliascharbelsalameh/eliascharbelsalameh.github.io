@@ -13,9 +13,11 @@
    2. Home page: rewrites the regions of index.html between
       <!-- build:NAME --> and <!-- /build:NAME --> from assets/js/data.js, so
       the name, role, summary, key figures, every timeline entry, the skills,
-      the contact links and the structured data (JSON-LD) are in the HTML for
-      search engines, link previews and visitors without JavaScript.
-      app.js replaces those regions with the interactive version as usual.
+      the contact links and the structured data (JSON-LD) are in the HTML: the
+      first screen for everyone, the rest for search engines, link previews and
+      visitors without JavaScript. app.js then adds the interactive version.
+      fr/index.html is the same page in French: index.html with the …_fr fields
+      of data.js and the French interface texts of app.js (I18N).
    3. sitemap.xml: home, blog and every post, each with its <lastmod>.
    4. 404.html: the page GitHub Pages shows for any address that doesn't exist,
       in the site's own header, footer and theme (not indexed).
@@ -31,9 +33,11 @@ import { fileURLToPath } from "node:url";
 /* --------------------------------- config --------------------------------- */
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://eliascharbelsalameh.github.io";   // no trailing slash; change here if the domain changes
+const HOME = { en: `${SITE}/`, fr: `${SITE}/fr/` };   // the home page's address in each language
 const POSTS_DIR = "posts";
 const BLOG_DIR = "blog";
-const OG_IMAGE = "assets/images/og-cover.png";
+const OG_IMAGE = "assets/images/og-cover.jpg";
+const OG_IMAGE_FR = "assets/images/og-cover-fr.jpg";
 const OG_IMAGE_SIZE = { w: 1200, h: 630 };
 const BLOG_TITLE = "Blog";
 const BLOG_DESCRIPTION = "Notes on robotics, control and AI for embedded automotive systems, and on the projects behind them.";
@@ -91,6 +95,16 @@ function loadData() {
   if (!D || !D.profile) throw new Error("assets/js/data.js did not define window.PORTFOLIO.profile");
   return D;
 }
+
+/* the interface texts (labels, month names, tiers) in both languages, from app.js */
+function loadUi() {
+  const m = read("assets/js/app.js").match(/\n  var I18N = (\{[\s\S]*?\n  \});/);
+  if (!m) throw new Error("assets/js/app.js: no `var I18N = {…};` found");
+  return vm.runInNewContext(`(${m[1]})`);
+}
+/* data.js in French: a field that has a `…_fr` twin takes its value */
+const inFrench = (x) => Array.isArray(x) ? x.map(inFrench) : !x || typeof x !== "object" ? x
+  : Object.fromEntries(Object.keys(x).filter((k) => !k.endsWith("_fr")).map((k) => [k, inFrench(x[k + "_fr"] ?? x[k])]));
 
 /* ================================ MARKDOWN ================================= */
 /* A deliberately small Markdown dialect, enough for a technical blog:
@@ -386,6 +400,7 @@ function loadPosts() {
     if (!slug) throw new Error(`${file}: can't make a URL slug from the file name`);
     if (seen.has(slug)) throw new Error(`${file}: same URL (blog/${slug}/) as ${seen.get(slug)}`);
     seen.set(slug, file);
+    if (data.image && !exists(data.image.replace(/^\//, ""))) warn(`${file}: image "${data.image}" not found; check the path`);
     if (data.title.length > 70) warn(`${file}: title is ${data.title.length} characters; search results show about 60`);
     if (data.description.length > 170 || data.description.length < 50) warn(`${file}: description is ${data.description.length} characters; 50 to 160 reads best in search results`);
     const tags = Array.isArray(data.tags) ? data.tags : data.tags ? [data.tags] : [];
@@ -430,7 +445,9 @@ const CONTACT_ICONS = {
   github: `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a4 4 0 0 1 1-2.7c-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7a4 4 0 0 1 1 2.7c0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.8v2.7c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>`,
   phone: `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 4h3l1.5 4-2 1.5a11 11 0 0 0 5 5l1.5-2 4 1.5V18a2 2 0 0 1-2.2 2A15 15 0 0 1 4 6.2 2 2 0 0 1 5 4z"/></svg>`
 };
-const FAVICON = `<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231b2a4a'/%3E%3Ctext x='50' y='63' font-family='Consolas,Menlo,monospace' font-size='36' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EECS%3C/text%3E%3C/svg%3E" />`;
+const icons = (rel) => `<link rel="icon" href="${rel}favicon.ico" sizes="48x48" />
+  <link rel="icon" href="${rel}favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="${rel}apple-touch-icon.png" />`;
 
 function pageHead(o, P) {
   const img = o.image || `${SITE}/${OG_IMAGE}`;
@@ -443,6 +460,7 @@ function pageHead(o, P) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${esc(o.title)}</title>
   <meta name="description" content="${esc(o.description)}" />
+  <meta name="robots" content="max-image-preview:large" />
   <meta name="author" content="${esc(P.displayName)}" />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" id="meta-theme-color" content="#f5f6f9" />
@@ -467,7 +485,7 @@ ${o.article.tags.map((t) => `  <meta property="article:tag" content="${esc(t)}" 
   <meta name="twitter:description" content="${esc(o.description)}" />
   <meta name="twitter:image" content="${esc(img)}" />
 
-  ${FAVICON}
+  ${icons(o.rel)}
   <link rel="preload" href="${o.rel}assets/fonts/roboto-mono-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="${o.rel}assets/fonts/roboto-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="${o.rel}assets/css/styles.css" />
@@ -540,6 +558,17 @@ function contactLinks(P, withPhone = true) {
   return out;
 }
 
+/* E-mail addresses and the phone number leave this script as character codes
+   (&#101;… in HTML, \\u0065… in JSON-LD). Browsers, search engines, feed and
+   screen readers show them as before; the simple robots that search pages for
+   name@domain to send spam mostly don't decode them. */
+function shy(page, P) {
+  const what = new RegExp([P.phone, P.phone && P.phone.replace(/\s+/g, "")].filter(Boolean).map((s) => s.replace("+", "\\+")).concat("[\\w.+-]+@[\\w-]+(?:\\.[\\w-]+)+").join("|"), "g");
+  const codes = (s, one) => [...s].map((c) => one(c.charCodeAt(0))).join("");
+  return page.split(/(<script type="application\/ld\+json">[\s\S]*?<\/script>)/).map((part, i) => part.replace(what, (s) =>
+    i % 2 ? codes(s, (n) => "\\u" + n.toString(16).padStart(4, "0")) : codes(s, (n) => `&#${n};`))).join("");
+}
+
 /* ----------------------------- structured data ----------------------------- */
 const PERSON_ID = `${SITE}/#person`;
 const WEBSITE_ID = `${SITE}/#website`;
@@ -559,14 +588,31 @@ function parisDateTime(date) {
 
 /* The full Person, built from data.js only:
    - jobTitle / description: profile.role, profile.tagline + summary
-   - worksFor: ongoing (end: "present") featured experience entries
+   - worksFor: ongoing (end: "present") featured experience and research entries;
+     "A / B" in `org` is the employer, then the host lab (affiliation), each
+     with the entry's link whose label starts with its first word
    - alumniOf: education entries in the "academic" category
-   - knowsAbout: the items of the rated skill groups (the ones on the player card) */
+   - hasCredential: those entries (degrees) and the certifications, from importance 4 up
+   - award: the honors
+   - memberOf: ongoing leadership entries
+   - knowsLanguage: the "Languages" skill group; knowsAbout: the items of the
+     rated groups (the ones on the player card) */
 function personFull(D, P) {
   const loc = (P.location || "").split(",").map((s) => s.trim()).filter(Boolean);
   const orgs = (pred) => [...new Set(D.timeline.filter(pred).map((t) => t.org).filter(Boolean))];
-  const worksFor = orgs((t) => t.kind === "experience" && t.end === "present" && t.featured);
-  const alumniOf = orgs((t) => t.kind === "education" && (t.categories || []).includes("academic"));
+  const ongoing = (t) => t.end === "present", study = (t) => t.kind === "education" && (t.categories || []).includes("academic");
+  const jobs = D.timeline.filter((t) => ["experience", "research"].includes(t.kind) && ongoing(t) && t.featured).map((t) =>
+    (t.org || "").split(" / ").filter(Boolean).map((name) => ({ "@type": "Organization", name, url: (t.links || []).find((l) => (l.label || "").startsWith(name.split(" ")[0]))?.url })));
+  const worksFor = jobs.map((o) => o[0]).filter(Boolean), labs = jobs.flatMap((o) => o.slice(1));
+  const alumniOf = orgs(study);
+  const memberOf = orgs((t) => t.kind === "leadership" && ongoing(t));
+  const credentials = D.timeline.filter((t) => (study(t) || t.kind === "certification") && imp(t) >= 4).map((t) => ({
+    "@type": "EducationalOccupationalCredential", name: t.title, credentialCategory: study(t) ? "degree" : "certification",
+    dateCreated: t.end || t.start, url: (t.links || []).find((l) => (l.url || "").startsWith("https:"))?.url,
+    recognizedBy: { "@type": study(t) ? "EducationalOrganization" : "Organization", name: t.org }
+  }));
+  const awards = D.timeline.filter((t) => t.kind === "honor").map((t) => `${t.title} (${t.start.slice(0, 4)})`);
+  const languages = (D.skills.find((g) => /^lang/i.test(g.group)) || {}).items || [];
   const knowsAbout = D.skills.filter((g) => typeof g.rating === "number").flatMap((g) => g.items || []);
   const person = {
     "@type": "Person", "@id": PERSON_ID,
@@ -577,8 +623,13 @@ function personFull(D, P) {
     email: P.email ? `mailto:${P.email}` : undefined,
     telephone: P.phone || undefined,
     address: loc.length ? { "@type": "PostalAddress", addressLocality: loc[0], addressCountry: loc[1] } : undefined,
-    worksFor: worksFor.length ? worksFor.map((n) => ({ "@type": "Organization", name: n })) : undefined,
+    worksFor: worksFor.length ? worksFor : undefined,
+    affiliation: labs.length ? labs : undefined,
     alumniOf: alumniOf.length ? alumniOf.map((n) => ({ "@type": "EducationalOrganization", name: n })) : undefined,
+    hasCredential: credentials.length ? credentials : undefined,
+    award: awards.length ? awards : undefined,
+    memberOf: memberOf.length ? memberOf.map((n) => ({ "@type": "Organization", name: n })) : undefined,
+    knowsLanguage: languages.length ? languages.map((l) => ({ "@type": "Language", name: l.replace(/ \(.*/, "") })) : undefined,
     knowsAbout: knowsAbout.length ? knowsAbout : undefined,
     sameAs: [P.linkedin, P.github].filter(Boolean)
   };
@@ -586,57 +637,156 @@ function personFull(D, P) {
 }
 
 /* =============================== HOME PAGE ================================= */
+/* ============================== FIRST SCREEN =============================== */
+/* The hero, the player card and the key figures exactly as app.js draws them
+   (renderHero, renderCard, listenButton), so a visitor reads them while the
+   scripts are still on their way and nothing moves when they take over: app.js
+   keeps what is already right (its fill()) and redraws only what differs. The
+   icons and the interface texts are lifted out of app.js, so there is one copy
+   of each. English goes into the page itself; French into a <template> that is
+   swapped in before the first paint for visitors who read the site in French. */
+const APP = read("assets/js/app.js");
+function lift(name) {
+  const m = APP.match(new RegExp(`\\n  var ${name} = (\\{[\\s\\S]*?\\n  \\});`));
+  if (!m) throw new Error(`assets/js/app.js: "var ${name} = {…}" not found`);
+  return vm.runInNewContext(`(${m[1]})`);
+}
+const ICO = { ...lift("SOCIAL"), ...lift("GLYPH"), ring: APP.match(/var RING = '(.*?)';/)[1] }, UI = lift("I18N");
+
+function firstScreen(D, P, lang) {
+  const T = UI[lang], t = (o, k) => (lang === "fr" && o[`${k}_fr`] != null ? o[`${k}_fr`] : o[k]) || "";
+  const listen = (key, title, label, cls, text) => `<button class="listen ${cls}" type="button" data-clip="${key}" data-title="${esc(title)}" aria-pressed="false" aria-label="${esc(label)}">` +
+    `<span class="listen-dot" aria-hidden="true">${ICO.ring}<span class="listen-ico is-say">${ICO.speaker}</span><span class="listen-ico is-hold">${ICO.pause}</span></span><span class="listen-txt">${esc(text)}</span></button>`;
+  const link = (l) => `<a class="btn ${l.kind === "mail" ? "btn-primary" : "btn-ghost"}" href="${esc(l.href)}"${l.ext ? ' target="_blank" rel="noopener"' : ""}>${ICO[l.kind]}<span>${esc(l.kind === "mail" ? T.email_me : l.label)}</span></a>`;
+  const text = [
+    `<h1 class="hero-name" id="hero-name">${esc(P.name)}</h1>`,
+    `<p class="hero-role" id="hero-role">${esc(t(P, "role"))}</p>`,
+    P.location ? `<p class="hero-loc" id="hero-loc">${ICO.pin}<span>${esc(t(P, "location"))}</span></p>` : `<p class="hero-loc" id="hero-loc" hidden></p>`,
+    `<p class="hero-tagline" id="hero-tagline">${esc(t(P, "tagline"))}</p>`,
+    `<p class="hero-summary" id="hero-summary">${esc(t(P, "summary"))}</p>`,
+    `<div class="hero-cta" id="hero-cta">${contactLinks(P, false).concat(P.cv ? { kind: "cv", href: P.cv, label: T.cv, ext: true } : []).map(link).join("")}${listen("section-intro", T.np_intro, T.listen_intro, "btn btn-ghost listen-text", T.listen)}` +
+      `<a class="hero-explore" href="#timeline">${esc(T.explore)}<span class="hero-explore-ico">${ICO.arrow}</span></a></div>`
+  ];
+
+  const rating = (g) => (g.rating == null || g.rating === "" || !isFinite(+g.rating) ? null : Math.max(0, Math.min(99, Math.round(+g.rating))));
+  const rated = D.skills.filter((g) => rating(g) !== null), ovr = Math.round(rated.reduce((a, g) => a + rating(g), 0) / rated.length);
+  const bar = (v) => Array.from({ length: 10 }, (_, k) => {
+    const f = Math.max(0, Math.min(1, v / 10 - k));
+    return f > 0 ? `<span class="pa-seg is-on"><i style="--f:${f.toFixed(2)};--k:${k}"></i></span>` : `<span class="pa-seg"></span>`;
+  }).join("");
+  const row = (g, i) => `<li class="pcard-attr" style="--i:${i}"><span class="pa-abbr" aria-hidden="true">${esc(t(g, "abbr"))}</span><span class="pa-name" aria-hidden="true">${esc(t(g, "group"))}</span>` +
+    `<span class="pa-val" aria-hidden="true">${rating(g)}</span><span class="sr-only">${esc(T.card_attr(t(g, "group"), rating(g)))}</span><span class="pa-bar" aria-hidden="true">${bar(rating(g))}</span></li>`;
+  const visual = [
+    `<figure class="pcard" id="player-card"${rated.length || P.photo ? "" : " hidden"}><div class="pcard-top">${rated.length ? `<p class="pcard-ovr"><span class="pcard-ovr-num" aria-hidden="true">${ovr}</span><span class="pcard-ovr-lbl" aria-hidden="true">${esc(T.card_ovr)}</span><span class="sr-only">${esc(T.card_overall(ovr))}</span></p>` : ""}` +
+      `<div class="pcard-id"><p class="pcard-name">${esc(P.name)}</p>${P.position ? `<p class="pcard-pos">${esc(t(P, "position"))}</p>` : ""}</div>` +
+      `<div class="pcard-photo">${P.photo ? `<img class="pcard-img" width="160" height="160" decoding="async" src="${esc(P.photoCard || P.photo)}" alt="${esc(T.card_photo_alt(P.name))}">` : ""}<span class="pcard-initials" aria-hidden="true"${P.photo ? " hidden" : ""}>${esc(String(P.initials || "").toUpperCase())}</span></div></div>` +
+      (rated.length ? `<ul class="pcard-attrs" aria-label="${esc(T.card_attrs_label)}">${rated.map(row).join("")}</ul><figcaption class="pcard-note">${esc(T.card_note)}</figcaption>` : "") +
+      ["shade", "glare", "sweep"].map((n) => `<span class="pcard-${n}" aria-hidden="true"></span>`).join("") + `</figure>`,
+    `<div class="hero-listens">${["card", "rover"].filter((k) => k === "card" || read("index.html").includes(`id="hero-fx"`)).map((k) => listen(`section-${k}`, T[`listen_${k}`], T[`listen_${k}`], "btn btn-ghost btn-sm listen-text", T[`listen_${k}_s`])).join("")}</div>`
+  ];
+  const stats = (P.stats || []).map((s) => `<li><span class="stat-value">${esc(t(s, "value"))}</span> <span class="stat-label">${esc(t(s, "label"))}</span></li>`);
+  return { text, visual, stats };
+}
+/* the French first screen, inert until the script right after it needs it */
+function firstScreenFr(D, P) {
+  const f = firstScreen(D, P, "fr"), head = [...new Set([...read("index.html").matchAll(/<header[\s\S]*?<\/header>/g)][0][0].match(/data-i18n="\w+"/g).map((m) => m.slice(11, -1)))];
+  return [
+    `<template id="hero-fr"><div>${f.text.join("")}</div><div>${f.visual.join("")}</div><ul>${f.stats.join("")}</ul></template>`,
+    `<script>`,
+    `  if (document.documentElement.lang === "fr") (function (labels, parts) {`,
+    `    [".hero-text", ".hero-visual", ".hero-stats"].forEach(function (s, i) { document.querySelector(s).innerHTML = parts[i].innerHTML; });`,
+    `    document.querySelectorAll(".site-header [data-i18n]").forEach(function (el) { el.textContent = labels[el.getAttribute("data-i18n")]; });`,
+    `  })(${JSON.stringify(Object.fromEntries(head.map((k) => [k, UI.fr[k]])))}, document.getElementById("hero-fr").content.children);`,
+    `</script>`
+  ];
+}
+
 /* Static copies of what app.js renders, for crawlers and no-JS visitors. With
-   JavaScript on, the page body stays unpainted until app.js has replaced
-   them (html.app-pending in styles.css), so visitors never see the swap. */
-const fmtShort = (d) => {
+   JavaScript on, those below the first screen are left out until app.js has
+   replaced them (html.app-pending in styles.css), so visitors never see the swap. */
+const fmtShort = (d, T) => {
   if (!d) return "";
-  if (d === "upcoming") return "Upcoming";
-  if (d === "present") return "Present";
+  if (d === "upcoming") return T.upcoming;
   const [y, m] = String(d).split("-");
-  return m ? `${MONTHS_SHORT[+m - 1]} ${y}` : y;
+  return m ? `${T.months[+m - 1]} ${y}` : y;
 };
 const dateKey = (d) => d === "upcoming" ? 1e6 : d === "present" ? 999999 : !d ? 0 : (() => { const [y, m] = String(d).split("-"); return +y * 12 + (m ? +m : 6); })();
 const byDate = (a, b) => (dateKey(b.start) - dateKey(a.start)) || (dateKey(b.end || b.start) - dateKey(a.end || a.start));
 const imp = (t) => { const v = +t.importance; return v >= 1 && v <= 5 ? Math.round(v) : 3; };
 
-function homeRegions(D, P) {
+/* The rules the first screen needs, taken out of styles.css by their selectors
+   and written into <head>, so the first paint waits for no other file. The full
+   stylesheet follows right after the hero and has the last word, so an old
+   value shows only for a moment; but a line deleted from styles.css stays in
+   force until the next build. */
+const FIRST_SCREEN = /^(:root|\*|html|body|a|img|svg|button|h1|:where\(a|\.(wrap|sr-only|skip-link|btn|site-header|header-|brand|site-nav|theme-toggle|menu-toggle|lang-toggle|hero|flap|pcard|pa-|listen|splash|sp-))(?![a-z0-9])|^\.(header-|pcard-|pa-|hero-|brand-|flap-|listen-|sp-|btn-)/;
+const LATER = /:hover|:active|::selection|::view-transition|\.is-(tilting|turning|on|playing|leaving|speaking)|\.menu-open|vt-theme|aria-current|\.(footer|section|tl|hl|view|np|copy|page)-|\.(tl|hl)\b/;
+function firstScreenCss(css) {
+  css = css.replace(/\/\*[\s\S]*?\*\//g, "");
+  const frames = {};
+  const walk = (s) => {
+    let out = "", i = 0;
+    while (i < s.length) {
+      const open = s.indexOf("{", i); if (open < 0) break;
+      const head = s.slice(i, open).trim(); let depth = 1, j = open + 1;
+      for (; depth; j++) { if (s[j] === "{") depth++; else if (s[j] === "}") depth--; }
+      const body = s.slice(open + 1, j - 1); i = j;
+      if (/^@keyframes/.test(head)) { frames[head.split(/\s+/)[1]] = `${head} {${body}}`; continue; }
+      if (/^@font-face/.test(head)) { out += `${head} {${body.replace(/\.\.\/fonts\//g, "assets/fonts/")}}`; continue; }
+      if (/^@media print|^@supports|^@property/.test(head)) continue;
+      if (/^@media/.test(head)) { const inner = walk(body); if (inner) out += `${head} {${inner}}`; continue; }
+      const sel = head.split(/,(?![^()]*\))/).map((x) => x.trim()).filter((x) => FIRST_SCREEN.test(x) && !LATER.test(x));
+      if (sel.length) out += `${sel.join(", ")} {${body}}`;
+    }
+    return out;
+  };
+  const kept = walk(css);
+  const used = Object.keys(frames).filter((n) => new RegExp(`animation[^;}]*\\b${n}\\b`).test(kept)).map((n) => frames[n]).join("");
+  return slimCss(kept + used);
+}
+/* takes out comments, line breaks and spaces, and nothing else */
+function slimCss(s) {
+  let out = "", i = 0;
+  while (i < s.length) {
+    if (s[i] === "/" && s[i + 1] === "*") { i = s.indexOf("*/", i + 2) + 2; continue; }
+    if (s[i] === '"' || s[i] === "'") { let j = i + 1; while (s[j] !== s[i]) j += s[j] === "\\" ? 2 : 1; out += s.slice(i, j + 1); i = j + 1; continue; }
+    if (/\s/.test(s[i])) { while (/\s/.test(s[i] || "")) i++; const p = out[out.length - 1], q = s[i]; if (p && q && !/[{};,]/.test(p) && !/[{};]/.test(q)) out += " "; continue; }
+    out += s[i++];
+  }
+  return out.replace(/;\}/g, "}");
+}
+
+const NO_JS_NOTE = {
+  en: "Filters, views and the map need JavaScript. Here is every entry, most important first.",
+  fr: "Les filtres, les vues et la carte ont besoin de JavaScript. Voici toutes les entrées, les plus importantes d'abord."
+};
+/* D and P in the page's language (inFrench for the French page), T its interface texts */
+function homeRegions(D, P, T, lang) {
   const I = (n) => " ".repeat(n);
-  const hero = [
-    `<h1 class="hero-name" id="hero-name">${esc(P.name)}</h1>`,
-    `<p class="hero-role" id="hero-role">${esc(P.role)}</p>`,
-    P.location ? `<p class="hero-loc" id="hero-loc"><span>${esc(P.location)}</span></p>` : `<p class="hero-loc" id="hero-loc" hidden></p>`,
-    `<p class="hero-tagline" id="hero-tagline">${esc(P.tagline)}</p>`,
-    `<p class="hero-summary" id="hero-summary">${esc(P.summary)}</p>`,
-    `<div class="hero-cta" id="hero-cta">`,
-    ...contactLinks(P, false).map((l, i) => `  <a class="btn ${i === 0 ? "btn-primary" : "btn-ghost"}" href="${esc(l.href)}"${l.ext ? ' rel="me"' : ""}>${esc(i === 0 ? "Email me" : l.label)}</a>`),
-    `  <a class="btn btn-ghost" href="${BLOG_DIR}/">Blog</a>`,
-    `</div>`
-  ].map((l) => I(10) + l).join("\n");
+  const first = firstScreen(D, P, lang), at = (n, lines) => lines.map((l) => I(n) + l).join("\n");
+  const hero = at(10, first.text), visual = at(10, first.visual), stats = at(10, first.stats), fr = lang === "fr" ? "" : at(4, firstScreenFr(D, P));
 
-  const stats = (P.stats || []).map((s) =>
-    `${I(10)}<li><span class="stat-value">${esc(s.value)}</span><span class="stat-label">${esc(s.label)}</span></li>`).join("\n");
-
-  const tiers = [["key", "Key work", (v) => v >= 5], ["notable", "Also notable", (v) => v >= 3 && v < 5], ["other", "Other activities", (v) => v < 3]];
+  const tiers = [["key", T.tiers.key, (v) => v >= 5], ["notable", T.tiers.notable, (v) => v >= 3 && v < 5], ["other", T.tiers.other, (v) => v < 3]];
   const entry = (t) => {
     const meta = [t.org, t.location].filter(Boolean).map(esc).join(" · ");
-    const range = t.end ? `${fmtShort(t.start)} – ${fmtShort(t.end)}` : fmtShort(t.start);
+    const range = t.end === "present" ? T.since(fmtShort(t.start, T)) : t.end ? `${fmtShort(t.start, T)} – ${fmtShort(t.end, T)}` : fmtShort(t.start, T);
     const lines = [
       `<li class="tl-static-item">`,
       `  <h4>${esc(t.title)}</h4>`,
-      `  <p class="tl-static-meta"><span>${esc(range)}</span>${meta ? ` · ${meta}` : ""}</p>`
+      // not "…-meta" or "…-tags": text extractors throw away blocks with such class names
+      `  <p class="tl-static-when"><span>${esc(range)}</span>${meta ? ` · ${meta}` : ""}</p>`
     ];
     if (t.summary) lines.push(`  <p>${esc(t.summary)}</p>`);
     if ((t.highlights || []).length) lines.push(`  <ul>${t.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>`);
-    if ((t.tags || []).length) lines.push(`  <p class="tl-static-tags">${t.tags.map(esc).join(" · ")}</p>`);
+    if ((t.tags || []).length) lines.push(`  <p class="tl-static-keys">${t.tags.map(esc).join(" · ")}</p>`);
     if ((t.links || []).length) lines.push(`  <p class="tl-static-links">${t.links.map((l) => `<a href="${esc(l.url)}"${l.rel ? ` target="_blank" rel="${esc(l.rel)}"` : ""}>${esc(l.label)}</a>`).join(" · ")}</p>`);
     lines.push(`</li>`);
     return lines;
   };
   const timeline = [
-    `<noscript><p class="tl-static-note">Filters, views and the map need JavaScript. Here is every entry, most important first.</p></noscript>`,
+    `<noscript><p class="tl-static-note">${esc(NO_JS_NOTE[lang])}</p></noscript>`,
     ...tiers.flatMap(([id, label, pred]) => {
-      const items = D.timeline.filter((t) => pred(imp(t))).sort(byDate);
+      const items = D.timeline.filter((t) => pred(imp(t))).sort((a, b) => (imp(b) - imp(a)) || byDate(a, b));
       if (!items.length) return [];
       return [`<div class="tl-group tl-static" data-group="${id}">`, `  <h3 class="tl-tier">${label}</h3>`, `  <ul class="tl-static-list">`,
         ...items.flatMap((t) => entry(t).map((l) => "    " + l)), `  </ul>`, `</div>`];
@@ -648,21 +798,40 @@ function homeRegions(D, P) {
 
   const footer = contactLinks(P).map((l) => `${I(10)}<a class="btn btn-ghost" href="${esc(l.href)}"${l.ext ? ' rel="me"' : ""}>${esc(l.label)}</a>`).join("\n");
 
+  // title, description, addresses, link preview (og:image has to be an absolute address)
   const meta = [
     `<title>${esc(P.pageTitle)}</title>`,
-    `<meta name="description" content="${esc(P.pageDescription)}" />`
+    `<meta name="description" content="${esc(P.pageDescription)}" />`,
+    `<meta name="robots" content="max-image-preview:large" />`,
+    `<link rel="canonical" href="${HOME[lang]}" />`,
+    `<link rel="alternate" hreflang="en" href="${HOME.en}" />`,
+    `<link rel="alternate" hreflang="fr" href="${HOME.fr}" />`,
+    `<link rel="alternate" hreflang="x-default" href="${HOME.en}" />`,
+    `<meta property="og:type" content="profile" />`,
+    `<meta property="og:site_name" content="${esc(P.displayName)}" />`,
+    `<meta property="og:url" content="${HOME[lang]}" />`,
+    `<meta property="og:title" content="${esc(P.pageTitle)}" />`,
+    `<meta property="og:description" content="${esc(P.pageDescription)}" />`,
+    `<meta property="og:image" content="${SITE}/${lang === "fr" ? OG_IMAGE_FR : OG_IMAGE}" />`,
+    `<meta property="og:image:width" content="${OG_IMAGE_SIZE.w}" />`,
+    `<meta property="og:image:height" content="${OG_IMAGE_SIZE.h}" />`,
+    `<meta property="og:image:alt" content="${esc(`${P.displayName}, ${P.role}`)}" />`,
+    `<meta property="og:locale" content="${lang === "fr" ? "fr_FR" : "en_US"}" />`,
+    `<meta property="og:locale:alternate" content="${lang === "fr" ? "en_US" : "fr_FR"}" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`
   ].map((l) => I(2) + l).join("\n");
 
   const graph = {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "WebSite", "@id": WEBSITE_ID, url: `${SITE}/`, name: P.displayName, description: P.pageDescription, inLanguage: "en", publisher: { "@id": PERSON_ID } },
-      { "@type": "ProfilePage", "@id": `${SITE}/#profile`, url: `${SITE}/`, name: P.pageTitle, inLanguage: "en", isPartOf: { "@id": WEBSITE_ID }, mainEntity: { "@id": PERSON_ID }, dateModified: parisDateTime(P.updated) },
+      { "@type": "WebSite", "@id": WEBSITE_ID, url: `${SITE}/`, name: P.displayName, description: lang === "en" ? P.pageDescription : undefined, inLanguage: "en", publisher: { "@id": PERSON_ID } },
+      { "@type": "ProfilePage", "@id": `${HOME[lang]}#profile`, url: HOME[lang], name: P.pageTitle, inLanguage: lang, isPartOf: { "@id": WEBSITE_ID }, mainEntity: { "@id": PERSON_ID }, dateModified: parisDateTime(P.updated) },
       personFull(D, P)
     ]
   };
   const jsonld = `${I(2)}<script type="application/ld+json">\n${I(2)}${jsonLd(JSON.parse(JSON.stringify(graph)), I(2))}\n${I(2)}</script>`;
-  return { meta, jsonld, hero, stats, timeline, skills, footer };
+  const css = `${I(2)}<style>${firstScreenCss(read("assets/css/styles.css"))}</style>`;
+  return { css, meta, jsonld, hero, visual, stats, fr, timeline, skills, footer };
 }
 
 function fillRegions(html, regions, file) {
@@ -672,6 +841,24 @@ function fillRegions(html, regions, file) {
     html = html.replace(re, (_, open, close) => `${open}\n${content}${close}`);
   }
   return html;
+}
+
+/* fr/index.html: the home page in French, for search engines, link previews and
+   visitors without JavaScript, and what a French link opens. It is index.html
+   with the French regions, app.js's French interface texts in the data-i18n
+   elements, and its paths one folder up; app.js runs on it unchanged. */
+function frenchHome(html, D, P, T) {
+  const put = { ph: "placeholder", aria: "aria-label", title: "title" };
+  return fillRegions(html, homeRegions(D, P, T, "fr"), "index.html")
+    .replace(`<html lang="en"`, `<html lang="fr"`)
+    .replace(`<head>`, `<head>\n  <!-- ${GENERATED} from index.html. Edit that and re-run the build, not this file. -->`)
+    .replace(`href="fr/" hreflang="fr"`, `href="../" hreflang="en"`)
+    .replace(`<span id="lang-label">FR<`, `<span id="lang-label">EN<`)
+    .replace(/\b(href|src)="(?=assets\/|blog\/|favicon|apple-touch)/g, `$1="../`)
+    .replace(/url\("(?=assets\/)/g, `url("../`).replace(`"href_matches": "blog/*"`, `"href_matches": "../blog/*"`)
+    .replace(/(<[^<>]*\bdata-i18n="(\w+)"[^<>]*>)[^<]*/g, (all, tag, key) => T[key] ? tag + esc(T[key]) : all)
+    .replace(/<[^<>]*\bdata-i18n-[^<>]*>/g, (tag) => [...tag.matchAll(/data-i18n-(ph|aria|title)="(\w+)"/g)].reduce(
+      (t, [, kind, key]) => T[key] ? t.replace(new RegExp(`(\\s${put[kind]}=")[^"]*`), (_, a) => a + esc(T[key])) : t, tag));
 }
 
 /* =============================== BLOG PAGES ================================ */
@@ -798,7 +985,7 @@ ${pageFooter(rel, P, yearOf(D, posts))}`;
    indexed, no canonical address, not in the sitemap. site.js fills in the
    address that was asked for. */
 function notFoundPage(D, P) {
-  const rel = "/";
+  const rel = new URL(`${SITE}/`).pathname;   // from the root: it is shown at any address
   return `<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
@@ -810,7 +997,7 @@ function notFoundPage(D, P) {
   <meta name="author" content="${esc(P.displayName)}" />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" id="meta-theme-color" content="#f5f6f9" />
-  ${FAVICON}
+  ${icons(rel)}
   <link rel="preload" href="${rel}assets/fonts/roboto-mono-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="${rel}assets/fonts/roboto-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="${rel}assets/css/styles.css" />
@@ -875,7 +1062,7 @@ function sitemap(posts, P) {
      lastmod is profile.updated in assets/js/data.js; each post's is its
      "updated" (or "date") front matter. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[url(`${SITE}/`, P.updated), url(`${SITE}/${BLOG_DIR}/`, latest || P.updated), ...posts.map((p) => url(p.url, p.updated))].join("\n")}
+${[url(HOME.en, P.updated), url(HOME.fr, P.updated), url(`${SITE}/${BLOG_DIR}/`, latest || P.updated), ...posts.map((p) => url(p.url, p.updated))].join("\n")}
 </urlset>
 `;
 }
@@ -928,6 +1115,7 @@ function checkNarration(D) {
 function build() {
   const D = loadData();
   checkNarration(D);
+  for (const g of D.skills || []) if (g.items_fr && g.items_fr.length !== (g.items || []).length) warn(`skills, "${g.group}": items and items_fr must list the same skills in the same order`);
   const P = { ...D.profile };
   // "Elias Charbel SALAMEH" in data.js; titles and bylines use the title-case form
   P.displayName = (P.pageTitle || P.name).split(" · ")[0];
@@ -935,12 +1123,15 @@ function build() {
   const posts = loadPosts();
   const out = new Map();
 
-  out.set("index.html", fillRegions(read("index.html"), homeRegions(D, P), "index.html"));
+  const UI = loadUi(), home = fillRegions(read("index.html"), homeRegions(D, P, UI.en, "en"), "index.html"), dFr = inFrench(D);
+  out.set("index.html", home);
+  out.set("fr/index.html", frenchHome(home, dFr, { ...dFr.profile, displayName: P.displayName }, UI.fr));
   posts.forEach((p, i) => out.set(`${BLOG_DIR}/${p.slug}/index.html`, postPage(p, posts[i + 1], posts[i - 1], D, P)));
   out.set(`${BLOG_DIR}/index.html`, blogIndex(posts, D, P));
   out.set(`${BLOG_DIR}/feed.xml`, feed(posts, P));
   out.set("sitemap.xml", sitemap(posts, P));
   out.set("404.html", notFoundPage(D, P));
+  for (const [rel, text] of out) out.set(rel, shy(text, P));
 
   // pages of deleted or renamed posts (only ones this script generated)
   const stale = [];
@@ -955,7 +1146,7 @@ function build() {
 
 function main() {
   let result;
-  try { result = build(); } catch (e) { console.error("build failed: " + e.message); process.exit(2); }
+  try { result = build(); } catch (e) { console.error("build failed: " + (e.name === "SyntaxError" ? e.stack.split("\n")[0] + ": " : "") + e.message); process.exit(2); }
   const { out, stale, posts } = result;
   const changed = [];
   for (const [rel, content] of out) {

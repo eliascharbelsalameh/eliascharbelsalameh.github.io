@@ -6,9 +6,10 @@
    Everything on the page is generated from the data below.
 
    After editing, run   node tools/build.mjs   from the project folder. It
-   refreshes the copy of this content inside index.html that search engines,
-   link previews and visitors without JavaScript read, plus the sitemap. The
-   page itself works either way; a GitHub check flags it if you forget.
+   copies this content into index.html and fr/index.html (what visitors see
+   first, and what search engines and link previews read) and updates the
+   sitemap. Without it the page still works, but opens on the old text for a
+   moment; a GitHub check flags it if you forget.
 
    ---------------------------------------------------------------------------
    HOW TO ADD A NEW TIMELINE ENTRY
@@ -45,6 +46,11 @@
                             ids listed in the `categories` array further down,
                             e.g. ["research","technical"]. An entry shows up
                             whenever AT LEAST ONE of its categories is enabled.
+     result       (string)  The outcome in one line, always visible under the
+                            organisation (optional; meant for the Key work cards).
+     cv           (array)   Which highlights the printed CV keeps, by number:
+                            cv: [3, 1] (optional; the first two if missing).
+                            Importance 5 only: the others print none.
      summary      (string)  One sentence, shown in the hover preview and when
                             the card is opened.
      highlights   (array)   Bullet points (optional). The first two also appear
@@ -80,7 +86,7 @@
                             title + start date, so editing the title's words
                             changes the link (punctuation changes don't).
 
-   Each card has three levels of detail: compact (dates, title, organisation),
+   Each card has three levels of detail: compact (dates, title, organisation, result),
    a preview (summary, tags, first two bullets) on hover or keyboard focus,
    and everything once opened.
 
@@ -91,7 +97,9 @@
      title  / title_fr        summary / summary_fr
      org    / org_fr          highlights / highlights_fr   (array)
      role   / role_fr         tags / tags_fr               (array)
-     label  / label_fr        items / items_fr             (array)
+     label  / label_fr        items / items_fr             (array, same order)
+     result / result_fr       tagline / tagline_fr
+     caption / caption_fr     alt / alt_fr                 (figures)
      location / location_fr   group / group_fr
      position / position_fr   abbr / abbr_fr
      value  / value_fr        pageTitle / pageDescription (+ _fr)
@@ -102,12 +110,14 @@
    THE HERO: PLAYER CARD AND KEY FIGURES
    ---------------------------------------------------------------------------
    Next to your name, the hero shows a "player card" (in the spirit of FIFA
-   Ultimate Team cards and NBA 2K ratings): your photo (`profile.photo`), name,
-   `profile.position`, and one rated row per `skills` group that has a
-   `rating` (0 to 99) and an `abbr`. Its overall (OVR) is the rounded average
-   of those ratings. Leave `rating` out of a group to keep it off the card.
+   Ultimate Team cards and NBA 2K ratings): your photo (`profile.photoCard`, or
+   `profile.photo` without it), name, `profile.position`, and one rated row per
+   `skills` group that has a `rating` (0 to 99) and an `abbr`. Its overall
+   (OVR) is the rounded average of those ratings. Leave `rating` out of a group
+   to keep it off the card.
    The ratings are a self-assessment, and the card says so.
-   Under it, `profile.stats` are the key figures (6 fit the layout best).
+   Under it (before it on phones), `profile.stats` are the key figures (6 fit
+   the layout best).
 
    ---------------------------------------------------------------------------
    HOW TO ADD AN IMAGE TO AN ENTRY
@@ -138,28 +148,28 @@ window.PORTFOLIO = {
   profile: {
     name: "Elias Charbel SALAMEH",
     initials: "ecs",                       // shown (in capitals) on the player card only if the photo can't load
-    photo: "assets/images/profile.jpg",   // square photo on the player card in the hero
+    photo: "assets/images/profile.jpg",   // square photo, the full size (search engines use this one)
+    photoCard: "assets/images/profile-card.webp",   // the same at 204x204, for the player card in the hero (3 KB instead of 33)
     role: "CIFRE PhD Candidate at Stellantis",
     role_fr: "Doctorant CIFRE chez Stellantis",
-    tagline: "Combining model-based control and data-driven solutions to provide low consumption and certifiable smart automotive algorithms.",
-    tagline_fr: "Alliant commande basée modèle et solutions pilotées par les données pour des algorithmes automobiles intelligents, certifiables et à faible consommation.",
-    // One line under the tagline. The role and tagline already say where you
-    // work and what on, so this only adds the hands-on breadth.
-    summary: "Hands-on experience across control systems, computer vision, SLAM and deep learning.",
-    summary_fr: "Compétences pratiques en commande, vision par ordinateur, SLAM et apprentissage profond.",
+    tagline: "Combining model-based control and AI to build smart automotive algorithms that use little energy and can be certified.",
+    tagline_fr: "Alliant commande à base de modèles et IA pour concevoir des algorithmes automobiles intelligents, économes en énergie et certifiables.",
+    // One sentence under the tagline. The role and tagline already say where you
+    // work and what on, so this shows the hands-on breadth, with real projects.
+    summary: "Hands-on experience with adaptive cruise control (MPC, safe reinforcement learning), SLAM on a quadruped robot and computer vision for car assembly lines.",
+    summary_fr: "Expérience pratique : régulateur de vitesse adaptatif (MPC, apprentissage par renforcement sûr), SLAM sur robot quadrupède, vision par ordinateur pour lignes d'assemblage automobile.",
     // Short "position" line on the player card in the hero, under your name.
     position: "PhD candidate · control & AI",
     position_fr: "Doctorant · automatique & IA",
     location: "Bordeaux, France",
-    // Browser-tab title and search-engine description. `node tools/build.mjs`
-    // copies the English pair into <title> and <meta name="description"> in
-    // index.html (crawlers read those without JavaScript); the French pair is
-    // swapped in when the page is shown in French.
+    // Browser-tab title and search-engine description (change them with your
+    // role). `node tools/build.mjs` copies the English pair into index.html and
+    // the French pair into fr/index.html.
     pageTitle: "Elias Charbel Salameh · CIFRE PhD Candidate at Stellantis",
     pageTitle_fr: "Elias Charbel Salameh · Doctorant CIFRE chez Stellantis",
     pageDescription: "CIFRE PhD candidate at Stellantis, working on robotics, control and AI for certifiable, low-consumption automotive algorithms.",
     pageDescription_fr: "Doctorant CIFRE chez Stellantis : robotique, automatique et IA pour des algorithmes automobiles certifiables et à faible consommation.",
-    updated: "2026-12-23",   // "last updated on" date in the footer and the home page's sitemap <lastmod>; bump it when you edit the site
+    updated: "2026-12-24",   // "last updated on" date in the footer and the home page's sitemap <lastmod>; bump it when you edit the site
     // Contacts: edit freely. Set any to "" to hide it.
     email: "esalameh@proton.me",
     phone: "+33 7 83 75 76 69",
@@ -219,6 +229,9 @@ window.PORTFOLIO = {
       kind: "certification",
       importance: 5,
       categories: ["technical"],
+      result: "Agentic AI, LLM inference, RAG, physical AI",
+      result_fr: "IA agentique, inférence de LLM, RAG, IA physique",
+      cv: [2, 3],
       summary: "NVIDIA certification in building, customizing and deploying AI applications, from agentic AI and LLM inference to infrastructure sizing and physical AI.",
       summary_fr: "Certification NVIDIA en création, personnalisation et déploiement d'applications d'IA, de l'IA agentique et l'inférence de LLM au dimensionnement d'infrastructure et à l'IA physique.",
       highlights: [
@@ -262,7 +275,7 @@ window.PORTFOLIO = {
       summary:
         "The Industrial Activities board is responsible for all industrial related matters and the growth of the industrial community within RAS, both by promoting the participation of industrial partners in current activities and thus creating more links with academics, and by proposing new actions beneficial to this community.",
       summary_fr:
-        "Le comité des Activités Industrielles est responsable de toutes les questions liées à l'industrie et du développement de la communauté industrielle au sein de RAS, à la fois en favorisant la participation des partenaires industriels aux activités en cours, créant ainsi davantage de liens avec les académiques, et en proposant de nouvelles actions bénéfiques pour cette communauté.",
+        "Le comité des Activités Industrielles est responsable de toutes les questions liées à l'industrie et du développement de la communauté industrielle au sein de RAS, à la fois en favorisant la participation des partenaires industriels aux activités en cours, créant ainsi davantage de liens avec le monde académique, et en proposant de nouvelles actions bénéfiques pour cette communauté.",
       tags: ["Leadership", "Entrepreneurship", "Partnerships", "Events"],
       tags_fr: ["Leadership", "Entrepreneuriat", "Partenariats", "Événements"]
     },
@@ -302,7 +315,7 @@ window.PORTFOLIO = {
     }
     ,{
       title: "CIFRE PhD: Mixed AI / Control for Embedded Automotive Algorithms",
-      title_fr: "Doctorat CIFRE : approches hybrides IA / automatique pour l'automobile embarquée",
+      title_fr: "Doctorat CIFRE : approches hybrides IA / automatique pour l'embarqué automobile",
       org: "Stellantis / IMS Bordeaux",
       logo: ["assets/images/logos/stellantis.svg", "assets/images/logos/ims-bordeaux.webp"],
       location: "Talence, France",
@@ -311,6 +324,8 @@ window.PORTFOLIO = {
       importance: 5,
       categories: ["research", "academic", "technical"],
       featured: true,
+      result: "Industry-funded doctorate on low-consumption, certifiable algorithms",
+      result_fr: "Thèse financée par l'industrie, sur des algorithmes certifiables et à faible consommation",
       summary:
         "Industry-funded (CIFRE) doctorate with Stellantis and the IMS laboratory, on mixed " +
         "AI / model-based approaches for low-consumption, certifiable embedded smart " +
@@ -370,6 +385,9 @@ window.PORTFOLIO = {
       kind: "experience",
       importance: 5,
       categories: ["academic", "technical", "leadership"],
+      result: "75 students in 3 groups, 27 hours of labs",
+      result_fr: "75 étudiants en 3 groupes, 27 heures de TP",
+      cv: [3, 1],
       summary:
         "Leading hands-on lab sessions (TP) for the course “Dynamique des Systèmes Linéaires”.",
       summary_fr:
@@ -409,6 +427,9 @@ window.PORTFOLIO = {
       importance: 5,
       categories: ["research", "technical","academic"],
       featured: true,
+      result: "Adaptive cruise control, in simulation: robust MPC and reinforcement learning compared, then a Safe-RL controller",
+      result_fr: "Régulateur de vitesse adaptatif, en simulation\u00a0: MPC robuste et apprentissage par renforcement comparés, puis un contrôleur Safe-RL",
+      cv: [2, 3, 4],
       summary:
         "Improvement of Adaptive Cruise Control (ACC) under uncertainty for connected " +
         "automated vehicles, blending robust control with learning.",
@@ -416,16 +437,16 @@ window.PORTFOLIO = {
         "Amélioration du régulateur de vitesse adaptatif (ACC) sous incertitude pour les " +
         "véhicules connectés et automatisés, en combinant commande robuste et apprentissage.",
       highlights: [
-        "Research of a mixed control approach between AI and modeling methods for ACC under uncertainty within ADAS for connected automated vehicles (CAV).",
+        "Researched a mixed control approach, combining AI and model-based methods, for ACC under uncertainty within ADAS for connected automated vehicles (CAV).",
         "Implemented and benchmarked robust MPC, soft-constrained MPC and reinforcement learning across varied speed profiles (MATLAB/Simulink, Python, SCANeR studio, C).",
         "Developed a mixed Safe-RL ACC with Control Barrier Functions (SFRL-ACC + CBF).",
         "Validated each approach in simulation on common speed profiles with cruise speeds, speed changes in wide ranges, and sudden braking."
       ],
       highlights_fr: [
-        "Recherche d'une approche de commande mixte pour l'ACC sous incertitude dans les ADAS des véhicules connectés et automatisés (CAV).",
+        "Recherche d'une approche de commande mixte, entre IA et méthodes à base de modèles, pour l'ACC sous incertitude dans les ADAS des véhicules connectés et automatisés (CAV).",
         "Implémentation et évaluation comparative de MPC robuste, MPC à contraintes souples et apprentissage par renforcement sur divers profils de vitesse (MATLAB/Simulink, Python, SCANeR studio, C).",
         "Développement d'un ACC mixte Safe-RL avec fonctions barrières de contrôle (SFRL-ACC + CBF).",
-        "Validation de chaque approche en simulation sur des profils de vitesse courants."
+        "Validation de chaque approche en simulation sur les mêmes profils de vitesse (croisière, fortes variations, freinage brusque)."
       ],
       tags: ["MPC", "Reinforcement Learning", "Control Barrier Functions", "ADAS", "SCANeR studio", "MATLAB/Simulink"],
       tags_fr: ["MPC", "Apprentissage par renforcement", "Fonctions barrières de contrôle", "ADAS", "SCANeR studio", "MATLAB/Simulink"]
@@ -465,6 +486,8 @@ window.PORTFOLIO = {
       kind: "project",
       importance: 5,
       categories: ["research", "technical", "academic"],
+      result: "In simulation: joins its 3D path in about 5\u00a0s from 10\u00a0m away on each axis, then three drones fly in formation",
+      result_fr: "En simulation : trajectoire 3D rejointe en 5\u00a0s environ depuis 10\u00a0m sur chaque axe, puis trois drones en formation",
       summary: "Modelled a quadcopter with quaternions and flew it along 3D paths with a backstepping controller, alone and in a three-drone formation.",
       summary_fr: "Modélisation d'un quadricoptère par quaternions et suivi de trajectoires 3D par commande backstepping, seul puis en formation de trois drones.",
       highlights: [
@@ -512,7 +535,7 @@ window.PORTFOLIO = {
       kind: "certification",
       importance: 2,
       categories: ["research"],
-      summary: "Completed for the RISE for Collaboration research program.",
+      summary: "Completed the RISE for Collaboration research program.",
       summary_fr: "Programme de recherche RISE for Collaboration validé."
     },
 
@@ -528,10 +551,12 @@ window.PORTFOLIO = {
       importance: 5,
       categories: ["academic", "research"],
       featured: true,
+      result: "GPA 5.0/5.0, highest honors, double degree with USEK",
+      result_fr: "Moyenne 5,0/5,0, félicitations du jury, double diplôme avec l'USEK",
       summary: "Double-degree M2 with USEK, GPA 5.0/5.0, highest honors. Research-project lead.",
       summary_fr: "Double diplôme M2 avec l'USEK, moyenne 5,0/5,0, félicitations du jury. Responsable de projet de recherche.",
       highlights: [
-        "Leading a research project on Hyperdimensional Computing applied to neuromorphic vision.",
+        "Led a research project on hyperdimensional computing applied to neuromorphic vision.",
         "Coursework: advanced control of dynamic systems, control of cooperative autonomous robots, estimation for robotic navigation, robotic vision, systems-of-systems, modeling & propagation of uncertainty, optimization, biomimicry."
       ],
       highlights_fr: [
@@ -553,10 +578,10 @@ window.PORTFOLIO = {
       importance: 4,
       categories: ["research", "academic"],
       featured: false,
-      summary: "Leading research into hyperdimensional computing applied to event-based / neuromorphic vision.",
+      summary: "Led research into hyperdimensional computing applied to event-based / neuromorphic vision.",
       summary_fr: "Pilotage d'une recherche sur le calcul hyperdimensionnel appliqué à la vision évènementielle / neuromorphique.",
       highlights: [
-        "Investigating HDC representations for spatio-temporal, event-based vision.",
+        "Investigated HDC representations for spatio-temporal, event-based vision.",
         "Project lead: scoping, literature, and experimental direction."
       ],
       highlights_fr: [
@@ -577,8 +602,10 @@ window.PORTFOLIO = {
       importance: 5,
       categories: ["award", "academic"],
       featured: false,
+      result: "Competitive scholarship for graduate study in France",
+      result_fr: "Bourse sélective pour des études supérieures en France",
       summary: "Awarded the competitive FORSA excellence scholarship for graduate study in France.",
-      summary_fr: "Lauréat de la bourse d'excellence compétitive FORSA pour des études supérieures en France."
+      summary_fr: "Lauréat de la bourse d'excellence FORSA, attribuée sur sélection, pour des études supérieures en France."
     },
     {
       title: "Head of Judges, World Robot Olympiad (WRO) Lebanon 2025",
@@ -593,6 +620,8 @@ window.PORTFOLIO = {
       importance: 5,
       categories: ["leadership", "volunteering", "community"],
       featured: true,
+      result: "42 judges led across every category, third year in a row as a judge",
+      result_fr: "42 juges encadrés dans toutes les catégories, troisième année consécutive comme juge",
       summary: "Led and coordinated 42 judges across all categories of the national robotics olympiad.",
       summary_fr: "Encadrement et coordination de 42 juges dans toutes les catégories de l'olympiade nationale de robotique.",
       highlights: [
@@ -604,7 +633,7 @@ window.PORTFOLIO = {
         "Troisième année consécutive comme juge de la compétition nationale WRO."
       ],
       tags: ["Judging", "Event leadership", "Robotics"],
-      tags_fr: ["Jugement", "Direction d'événement", "Robotique"]
+      tags_fr: ["Arbitrage", "Direction d'événement", "Robotique"]
     },
     {
       title: "Final Year Project: SLAM on Unitree AlienGo",
@@ -619,6 +648,8 @@ window.PORTFOLIO = {
       importance: 5,
       categories: ["research", "technical", "academic"],
       featured: true,
+      result: "Preliminary SLAM on a quadruped robot, fusing 3D LiDAR, IMU and a depth camera (ROS1)",
+      result_fr: "SLAM sur robot quadrupède, implémentation préliminaire\u00a0: fusion LiDAR 3D, centrale inertielle et caméra de profondeur (ROS1)",
       summary: "Studied and implemented a SLAM pipeline for autonomous navigation of a quadruped robot.",
       summary_fr: "Étude et implémentation d'une chaîne SLAM pour la navigation autonome d'un robot quadrupède.",
       highlights: [
@@ -644,16 +675,19 @@ window.PORTFOLIO = {
       importance: 5,
       categories: ["technical", "research"],
       featured: true,
-      summary: "Built an end-to-end computer-vision pipeline for BMW factory inference (98.4% mAP).",
-      summary_fr: "Conception d'une chaîne de vision par ordinateur de bout en bout pour l'inspection en usine BMW (98,4 % mAP).",
+      result: "98.4% mAP detecting BMW assembly-line items (YOLOv5)",
+      result_fr: "98,4 % de mAP en détection de pièces sur lignes d'assemblage BMW (YOLOv5)",
+      cv: [1, 3],
+      summary: "Built an end-to-end computer-vision pipeline that detects BMW assembly-line items (98.4% mAP).",
+      summary_fr: "Conception d'une chaîne de vision de bout en bout qui détecte des pièces sur lignes d'assemblage BMW (98,4 % de mAP).",
       highlights: [
         "Designed an end-to-end CV pipeline for BMW assembly-line item detection with YOLOv5 (mAP[0.5–0.95] = 98.4%).",
         "Across the track, worked the modern AI stack: Transformers/BERT, RAG, CNNs, point clouds and Vision Transformers.",
         "Stack: PyTorch, Python, Docker / Docker-Compose, Git, NVIDIA Omniverse; synthetic data, CI/CD, FastAPI, containerization.",
-        "Got offered an interview with the BMW technical team based on the program performance, but decided to proceed with a Robotics/Control Systems Specialization in UTC since they had conflicting timelines."
+        "Was offered an interview with the BMW technical team based on performance in the program, but chose the Robotics/Control Systems specialization at UTC because the timelines conflicted."
       ],
       highlights_fr: [
-        "Conception d'une chaîne CV de bout en bout pour la détection de pièces sur ligne d'assemblage BMW avec YOLOv5 (mAP[0,5–0,95] = 98,4 %).",
+        "Conception d'une chaîne de vision de bout en bout pour la détection de pièces sur ligne d'assemblage BMW avec YOLOv5 (mAP[0,5–0,95] = 98,4 %).",
         "Tout au long du parcours, utilisation de la pile IA moderne : Transformers/BERT, RAG, CNN, nuages de points et Vision Transformers.",
         "Outils : PyTorch, Python, Docker / Docker-Compose, Git, NVIDIA Omniverse ; données synthétiques, CI/CD, FastAPI, conteneurisation.",
         "Entretien proposé avec l'équipe technique BMW grâce aux résultats du programme, mais choix de poursuivre une spécialisation Robotique/Systèmes de commande à l'UTC en raison de calendriers incompatibles."
@@ -958,7 +992,7 @@ window.PORTFOLIO = {
       kind: "project",
       importance: 3,
       categories: ["technical"],
-      summary: "A set of from-scratch ML models: image classification, regression and medical diagnosis. All the below projects are part of my Machine Learning and Deep Learning coursework at USEK, where I implemented each model from scratch (no pre-trained weights or transfer learning) to deepen my understanding of the underlying algorithms and architectures. The datasets are either public or in the github repositories.",
+      summary: "A set of from-scratch ML models: image classification, regression and medical diagnosis. All the projects below are part of my Machine Learning and Deep Learning coursework at USEK, where I implemented each model from scratch (no pre-trained weights or transfer learning) to deepen my understanding of the underlying algorithms and architectures. The datasets are either public or in the GitHub repositories.",
       summary_fr: "Un ensemble de modèles de ML développés de zéro : classification d'images, régression et diagnostic médical. Tous ces projets s'inscrivent dans mes cours d'apprentissage automatique et profond à l'USEK, où j'ai implémenté chaque modèle de zéro (sans poids pré-entraînés ni apprentissage par transfert) afin d'approfondir ma compréhension des algorithmes et architectures sous-jacents. Les jeux de données sont publics ou disponibles dans les dépôts GitHub.",
       highlights: [
         "Fashion-MNIST: MLP/CNN/ANN implemented from scratch (99.61%).",
@@ -970,7 +1004,7 @@ window.PORTFOLIO = {
       highlights_fr: [
         "Fashion-MNIST : MLP/CNN/ANN implémentés de zéro (99,61 %).",
         "Animals-10 : classifieur d'images multi-classes (92 %).",
-        "Chats vs Chiens : classifieur d'images binaire (95 %).",
+        "Chats contre chiens : classifieur d'images binaire (95 %).",
         "Diagnostic du cancer du sein : classifieur jusqu'à 99 % de précision.",
         "Approximation de fonction : régression avec MSE 0,0006."
       ],
@@ -1017,7 +1051,7 @@ window.PORTFOLIO = {
       importance: 4,
       categories: ["leadership", "volunteering", "community"],
       featured: false,
-      summary: "Led the branch to an IEEE Regional Exemplary Student Branch Awards (2025).",
+      summary: "Led the branch to an IEEE Regional Exemplary Student Branch Award (2025).",
       summary_fr: "Antenne menée à un Prix régional IEEE d'antenne étudiante exemplaire (2025).",
       highlights: [
         "Led a multidisciplinary team; built industry–academia links with IEEE Lebanon, Zaka AI, Semicolon, LebThree and EXEO.",
@@ -1095,7 +1129,7 @@ window.PORTFOLIO = {
       ],
       highlights_fr: [
         "Conception EPB : schémas de câblage et implantations à partir des P&ID ; cheminement et nomenclatures des chemins de câbles.",
-        "Préparation des ordres de travail, des listes d'instrumentation et d'E/S d'automate ; exposition à l'électricité de puissance, à l'automatisation (API) et à la conception d'armoires."
+        "Préparation des ordres de travail, des listes d'instrumentation et d'E/S d'automate ; découverte de l'électricité de puissance, de l'automatisation (API) et de la conception d'armoires."
       ],
       tags: ["Electrical Design", "PLC", "Automation", "P&ID"],
       tags_fr: ["Conception électrique", "API", "Automatisation", "P&ID"]
@@ -1128,8 +1162,8 @@ window.PORTFOLIO = {
       summary: "Participated in the organization of the IEEE Student Branch.",
       summary_fr: "Participation à l'organisation de l'antenne étudiante IEEE.",
       highlights: [
-        "Co-Led a multidisciplinary team; built industry–academia links with IEEE Lebanon, Zaka AI, Semicolon, LebThree and EXEO.",
-        "Branch the IEEE Regional Exemplary Student Branch Award of 2024.",
+        "Co-led a multidisciplinary team; built industry–academia links with IEEE Lebanon, Zaka AI, Semicolon, LebThree and EXEO.",
+        "Branch won the IEEE Regional Exemplary Student Branch Award of 2024.",
         "Ambassador for IEEE Day 2024 and IEEEXtreme 17.0: coordinated 50 students and a $745 budget across a two-day event.",
         "Technical Ambassador at Zaka AI, delivering AI sessions."
       ],
@@ -1156,7 +1190,7 @@ window.PORTFOLIO = {
       importance: 3,
       categories: ["leadership", "volunteering", "community"],
       featured: false,
-      summary: "Helped the branch to the IEEE Regional Exemplary Student Branch Awards of 2023.",
+      summary: "Helped the branch win the IEEE Regional Exemplary Student Branch Award of 2023.",
       summary_fr: "Contribution à l'obtention par l'antenne du Prix régional IEEE d'antenne étudiante exemplaire 2023.",
       highlights: [
         "Branch won the IEEE Regional Exemplary Student Branch Award of 2023.",
@@ -1181,6 +1215,7 @@ window.PORTFOLIO = {
       title: "B.E., Electrical & Electronics Engineering",
       title_fr: "Diplôme d'ingénieur, génie électrique & électronique",
       org: "Holy Spirit University of Kaslik (USEK)",
+      org_fr: "Université Saint-Esprit de Kaslik (USEK)",
       logo: "assets/images/logos/usek.webp",
       location: "Jounieh, Lebanon",
       location_fr: "Jounieh, Liban",
@@ -1189,7 +1224,10 @@ window.PORTFOLIO = {
       kind: "education",
       importance: 5,
       categories: ["academic"],
-      summary: "Bachelor of Engineering, double-degree with UTC (GPA 93.34/100, High Distinction).",
+      result: "GPA 93.34/100, High Distinction, merit scholarship for the full program",
+      result_fr: "Moyenne 93,34/100, mention très bien, bourse au mérite sur tout le cursus",
+      cv: [3, 2],
+      summary: "Bachelor of Engineering, double degree with UTC (GPA 93.34/100, High Distinction).",
       summary_fr: "Diplôme d'ingénieur, double diplôme avec l'UTC (moyenne 93,34/100, mention très bien).",
       highlights: [
         "GPA 93.34/100, High Distinction (≈ 18.7/20).",
@@ -1218,7 +1256,7 @@ window.PORTFOLIO = {
       importance: 2,
       categories: ["academic"],
       summary: "AEFE double baccalaureate in general sciences: 16.23/20, highest honors.",
-      summary_fr: "Double baccalauréat AEFE en sciences générales : 16,23/20, félicitations du jury."
+      summary_fr: "Double baccalauréat AEFE en sciences générales : 16,23/20, mention très bien."
     },
 
     /* ---- Personal / Athletics (dates below are PLACEHOLDERS: set the real ones) ---- */
@@ -1321,8 +1359,9 @@ window.PORTFOLIO = {
       tags_fr: ["Lecture", "Développement personnel"]
     },
     {
-      title: "Reading: \"The Prince\" by Nicolo Machiavelli",
-      title_fr: "Lecture : « The Prince » de Nicolo Machiavelli",
+      id: "reading-the-prince-by-nicolo-mac-2026-06",
+      title: "Reading: \"The Prince\" by Niccolò Machiavelli",
+      title_fr: "Lecture : « Le Prince » de Machiavel",
       org: "Reading",
       org_fr: "Lecture",
       start: "2026-06", end: "present",
@@ -1330,7 +1369,7 @@ window.PORTFOLIO = {
       importance: 1,
       categories: ["personal"],
       summary: "The Prince by Machiavelli, a classic on power, strategy and leadership.",
-      summary_fr: "« The Prince » de Nicolo Machiavelli, un classique sur le pouvoir, la stratégie et le leadership.",
+      summary_fr: "« Le Prince » de Machiavel, un classique sur le pouvoir, la stratégie et le leadership.",
       tags: ["Reading", "Self-development"],
       tags_fr: ["Lecture", "Développement personnel"]
     },
@@ -1366,11 +1405,11 @@ window.PORTFOLIO = {
   /*  here and the card and its overall (OVR) update by themselves.      */
   /* ------------------------------------------------------------------ */
   skills: [
-    { group: "Programming", group_fr: "Programmation", abbr: "PRG", rating: 90, items: ["Python", "C / C++", "MATLAB / Simulink", "Java", "Assembly", "Bash", "LaTeX"] },
+    { group: "Programming", group_fr: "Programmation", abbr: "PRG", rating: 90, items: ["Python", "C / C++", "MATLAB / Simulink", "Java", "Assembly", "Bash", "LaTeX"], items_fr: ["Python", "C / C++", "MATLAB / Simulink", "Java", "Assembleur", "Bash", "LaTeX"] },
     { group: "Robotics & Simulation", group_fr: "Robotique & simulation", abbr: "ROB", rating: 91, items: ["ROS / ROS2", "SLAM", "NVIDIA Isaac Sim / Omniverse", "Webots", "SCANeR studio", "Docker", "Git", "Linux / Unix", "NI LabVIEW"] },
-    { group: "AI & Machine Learning", group_fr: "IA & apprentissage automatique", abbr: "AI", abbr_fr: "IA", rating: 97, items: ["PyTorch", "Keras", "TensorFlow", "OpenCV", "Deep Learning", "Reinforcement Learning", "Computer Vision", "NLP", "Transformers / BERT", "RAG", "Vision Transformers", "YOLO", "Feature Engineering"] },
-    { group: "Control & Systems", group_fr: "Commande & systèmes", abbr: "CTL", abbr_fr: "CMD", rating: 94, items: ["MPC", "Kalman Filtering", "Control under Uncertainty", "Control Barrier Functions", "Fuzzy Logic", "Optimization", "Microcontrollers", "PLCs", "Power Electronics"] },
-    { group: "Management & Soft", group_fr: "Management & savoir-être", abbr: "MGT", rating: 96, items: ["Project Management", "Agile", "Innovation & Entrepreneurship", "Market Research", "Business Impact Analysis", "Leadership", "Strategic Planning", "Technical Communication", "Teamwork"], items_fr: ["Gestion de projet", "Agile", "Innovation & entrepreneuriat", "Étude de marché", "Analyse d'impact métier", "Leadership", "Planification stratégique", "Communication technique", "Travail d'équipe"] },
+    { group: "AI & Machine Learning", group_fr: "IA & apprentissage automatique", abbr: "AI", abbr_fr: "IA", rating: 97, items: ["PyTorch", "Keras", "TensorFlow", "OpenCV", "Deep Learning", "Reinforcement Learning", "Computer Vision", "NLP", "Transformers / BERT", "RAG", "Vision Transformers", "YOLO", "Feature Engineering"], items_fr: ["PyTorch", "Keras", "TensorFlow", "OpenCV", "Apprentissage profond", "Apprentissage par renforcement", "Vision par ordinateur", "NLP (TALN)", "Transformers / BERT", "RAG", "Vision Transformers", "YOLO", "Feature Engineering"] },
+    { group: "Control & Systems", group_fr: "Commande & systèmes", abbr: "CTL", abbr_fr: "CMD", rating: 94, items: ["MPC", "Kalman Filtering", "Control under Uncertainty", "Control Barrier Functions", "Fuzzy Logic", "Optimization", "Microcontrollers", "PLC", "Power Electronics"], items_fr: ["MPC", "Filtrage de Kalman", "Commande sous incertitude", "Fonctions barrières de contrôle", "Logique floue", "Optimisation", "Microcontrôleurs", "Automates programmables (PLC)", "Électronique de puissance"] },
+    { group: "Management & Soft Skills", group_fr: "Management & savoir-être", abbr: "MGT", rating: 96, items: ["Project Management", "Agile", "Innovation & Entrepreneurship", "Market Research", "Business Impact Analysis", "Leadership", "Strategic Planning", "Technical Communication", "Teamwork"], items_fr: ["Gestion de projet", "Agile", "Innovation & entrepreneuriat", "Étude de marché", "Analyse d'impact métier", "Leadership", "Planification stratégique", "Communication technique", "Travail d'équipe"] },
     { group: "Languages", group_fr: "Langues", link: false, items: ["English (C1, TOEIC 990/990)", "French (professional, C1)", "Arabic (native)"], items_fr: ["Anglais (C1, TOEIC 990/990)", "Français (professionnel, C1)", "Arabe (langue maternelle)"] }
   ]
 };

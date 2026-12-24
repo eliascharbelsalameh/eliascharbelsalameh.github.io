@@ -25,10 +25,10 @@
       card_note: "Self-assessed ratings, out of 99",
       card_photo_alt: function (name) { return "Portrait of " + name; },
       hl_h: "Highlights",
-      hl_sub: "The work I'd show first. Open one to see it in context in the timeline.",
+      hl_sub: "The work I'd show first.",
       hl_open: "View in timeline", hl_star: "In Highlights",
       map_h: "At a glance",
-      map_hint: "Each bar is an entry below. Select one to open it.",
+      map_hint: "Each bar is an entry. Select one to open it.",
       map_today: "Today",
       mirror_since: function (y) { return "since " + y; },
       mirror_before: function (y) { return "before " + y; },
@@ -43,7 +43,7 @@
       skill_show: function (n, s) { return n === 1 ? "Show the entry that uses " + s : "Show the " + n + " entries that use " + s; },
       skills_word: "skills",
       timeline_h: "Timeline of efforts",
-      timeline_sub: "Every role, project, award and contribution, most important first. Open any card for its details, or filter and sort to focus on what you care about.",
+      timeline_sub: "Every role, project and award, most important first. Open a card for its details.",
       controls_label: "Filter the timeline",
       search_label: "Search the timeline (roles, tech, organisations)", search_ph: "Search",
       filters: "Filters", filters_active: "active",
@@ -55,10 +55,10 @@
       featured_only: "Highlights", present_only: "Ongoing",
       filters_hint: "Select a category to show or hide it",
       skills_h: "Skills & toolbox",
-      skills_sub: "Technologies and methods used across the work above. Select a highlighted one to see where it was used.",
+      skills_sub: "Select a highlighted skill to see the work that used it.",
       contact_h: "Contact",
-      empty: "No entries match your filters.", empty_reset: "Reset filters",
-      present: "Present", now: "Ongoing",
+      empty: "No entries match your filters.", empty_reset: "Reset filters", empty_skills: function (x) { return "Listed under Skills: " + x; },
+      since: function (d) { return d + " – Present"; }, now: "Ongoing",
       upcoming: "Upcoming",
       to_top: "Back to top",
       theme_toggle: "Toggle dark / light",
@@ -71,7 +71,7 @@
       listen_entry: function (t) { return "Listen to this entry: " + t; },
       listen_section: function (t) { return "Listen to this section: " + t; },
       listen_intro: "Listen to the introduction",
-      listen_card: "About this card", listen_rover: "About the robot",
+      listen_card: "About this card", listen_rover: "About the robot", listen_card_s: "This card", listen_rover_s: "The robot",
       np_label: "Narration", np_play: "Play", np_pause: "Pause", np_stop: "Stop the narration",
       np_voice: "AI voice", np_by: "ElevenLabs", np_intro: "Introduction",
       figs_label: "Figures", fig_enlarge: "Enlarge the figure:", fig_play: "Play the animation:", fig_close: "Close",
@@ -92,10 +92,10 @@
       card_note: "Notes auto-évaluées, sur 99",
       card_photo_alt: function (name) { return "Portrait " + (/^[aeiouyàâéèêîôh]/i.test(name) ? "d'" : "de ") + name; },
       hl_h: "Points forts",
-      hl_sub: "Les travaux à voir en premier. Ouvrez-en un pour le retrouver dans le parcours.",
+      hl_sub: "Les travaux à voir en premier.",
       hl_open: "Voir dans le parcours", hl_star: "Dans les points forts",
       map_h: "En un coup d'œil",
-      map_hint: "Chaque barre est une entrée ci-dessous. Sélectionnez-en une pour l'ouvrir.",
+      map_hint: "Chaque barre est une entrée. Sélectionnez-en une pour l'ouvrir.",
       map_today: "Aujourd'hui",
       mirror_since: function (y) { return "depuis " + y; },
       mirror_before: function (y) { return "avant " + y; },
@@ -107,10 +107,10 @@
       fold_hide: "Afficher moins",
       skill_chip: function (s) { return "Compétence : " + s; },
       skill_clear: "retirer le filtre", skill_clear_title: "Retirer le filtre de compétence",
-      skill_show: function (n, s) { return n === 1 ? "Voir l'entrée qui utilise " + s : "Voir les " + n + " entrées qui utilisent " + s; },
+      skill_show: function (n, s) { return n === 1 ? "Voir l'entrée qui utilise «\u00a0" + s + "\u00a0»" : "Voir les " + n + " entrées qui utilisent «\u00a0" + s + "\u00a0»"; },
       skills_word: "compétences",
       timeline_h: "Parcours et réalisations",
-      timeline_sub: "Chaque poste, projet, distinction et contribution, les plus importants d'abord. Ouvrez une carte pour son détail, ou filtrez et triez selon vos intérêts.",
+      timeline_sub: "Tous les postes, projets et distinctions, les plus importants d'abord. Ouvrez une carte pour le détail.",
       controls_label: "Filtrer le parcours",
       search_label: "Rechercher dans le parcours (postes, technologies, organisations)", search_ph: "Rechercher",
       filters: "Filtres", filters_active: "actifs",
@@ -122,10 +122,10 @@
       featured_only: "Points forts", present_only: "En cours",
       filters_hint: "Sélectionnez une catégorie pour l'afficher ou la masquer",
       skills_h: "Compétences & outils",
-      skills_sub: "Technologies et méthodes utilisées dans les travaux ci-dessus. Sélectionnez une compétence mise en évidence pour voir où elle a servi.",
+      skills_sub: "Sélectionnez une compétence mise en évidence pour voir les travaux où elle a servi.",
       contact_h: "Contact",
-      empty: "Aucune entrée ne correspond à vos filtres.", empty_reset: "Réinitialiser les filtres",
-      present: "Présent", now: "En cours",
+      empty: "Aucune entrée ne correspond à vos filtres.", empty_reset: "Réinitialiser les filtres", empty_skills: function (x) { return "Dans les compétences : " + x; },
+      since: function (d) { return "depuis " + d; }, now: "En cours",
       upcoming: "À venir",
       to_top: "Haut de page",
       theme_toggle: "Basculer clair / sombre",
@@ -138,7 +138,7 @@
       listen_entry: function (t) { return "Écouter cette entrée : " + t; },
       listen_section: function (t) { return "Écouter cette section : " + t; },
       listen_intro: "Écouter l'introduction",
-      listen_card: "À propos de cette carte", listen_rover: "À propos du robot",
+      listen_card: "À propos de cette carte", listen_rover: "À propos du robot", listen_card_s: "Cette carte", listen_rover_s: "Robot",
       np_label: "Narration", np_play: "Lecture", np_pause: "Pause", np_stop: "Arrêter la narration",
       np_voice: "Voix IA", np_by: "ElevenLabs", np_intro: "Introduction",
       figs_label: "Figures", fig_enlarge: "Agrandir la figure :", fig_play: "Lire l'animation :", fig_close: "Fermer",
@@ -162,10 +162,21 @@
     return out;
   })();
 
+  /* The site's root ("/" on the live site), from this script's own address. The
+     page has two addresses, / and /fr/ (its French copy, tools/build.mjs), and
+     the language button moves between them without a reload, so no path here may
+     count on the page's own folder: at("assets/x.png"). */
+  var ROOT = new URL("../../", document.currentScript.src).pathname;
+  function at(p) { return /^([a-z]+:|\/|#)/i.test(p) ? p : ROOT + p; }
+
   var LANG = (function () {
-    if (URLQ.lang === "fr" || URLQ.lang === "en") return URLQ.lang;
+    if (URLQ.lang === "fr" || URLQ.lang === "en") return URLQ.lang;   // links from before /fr/ existed
+    if (document.documentElement.lang === "fr") return "fr";          // the page at /fr/
     try { return localStorage.getItem("lang") === "fr" ? "fr" : "en"; } catch (e) { return "en"; }
   })();
+  /* the blog is in English only; its links home lead back to the language this tab was reading (site.js) */
+  function noteLang() { try { sessionStorage.setItem("lang", LANG); } catch (e) {} }
+  noteLang();
   var T = I18N[LANG];
 
   /* Return a content field, preferring its French variant when LANG === "fr". */
@@ -184,13 +195,21 @@
       v = attrs[k];
       if (v == null || v === false) continue;
       if (k === "class") e.className = v;
-      else if (k === "html") e.innerHTML = v;
+      else if (k === "html") e.appendChild(markup(v));
       else if (k === "dataset") { for (var dk in v) e.dataset[dk] = v[dk]; }
       else if (k.slice(0, 2) === "on" && typeof v === "function") e.addEventListener(k.slice(2), v);
       else e.setAttribute(k, v);
     }
     for (i = 2; i < arguments.length; i++) append(e, arguments[i]);
     return e;
+  }
+  /* `html` is only ever one of this file's icons: each is parsed once, then
+     copied, which costs a fraction of parsing it again for every card */
+  var PARSED = {};
+  function markup(html) {
+    var t = PARSED[html];
+    if (!t) { t = PARSED[html] = document.createElement("template"); t.innerHTML = html; }
+    return document.importNode(t.content, true);
   }
   function append(e, kid) {
     if (kid == null || kid === false) return;
@@ -200,22 +219,33 @@
   function $(sel) { return document.querySelector(sel); }
   function $$(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
   function empty(el) { while (el && el.firstChild) el.removeChild(el.firstChild); }
+  /* Fill `box` with `kids`, unless it already shows exactly that: index.html
+     holds the first screen as this file draws it (tools/build.mjs), so nothing
+     a visitor is already reading is redrawn. If data.js was edited without a
+     build, it differs, and the new content goes in. */
+  function plain(el) { return el.innerHTML.replace(/<!--[\s\S]*?-->/g, "").replace(/ (src|href)="[^"]*(?=assets\/)/g, ' $1="').replace(/>\s+</g, "><").trim(); }
+  function fill(box, kids) {
+    var made = box.cloneNode(false);
+    append(made, kids);
+    if (plain(made) === plain(box)) return;
+    empty(box);
+    while (made.firstChild) box.appendChild(made.firstChild);
+  }
   /* read at the moment of each animation, so a change of the setting applies at once */
   function reduceMotion() { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
-  /* crawlers and link previews get the finished page at once (no count-ups),
-     as they get no intro (same test as the intro's, in index.html) */
+  /* crawlers and link previews get the finished page at once (every card filled
+     in, the plain name), as they get no intro (same test as the intro's, in index.html) */
   var BOT = /bot|crawl|spider|slurp|preview|lighthouse|pagespeed|headless/i.test(navigator.userAgent || "");
 
   /* lowercase + strip accents, so "compiegne" finds "Compiègne" */
   function norm(s) {
-    s = String(s == null ? "" : s).toLowerCase();
+    s = String(s == null ? "" : s).toLowerCase().replace(/\u00a0/g, " ");
     return s.normalize ? s.normalize("NFD").replace(/[̀-ͯ]/g, "") : s;
   }
 
   function fmt(d) {
     if (!d) return "";
     if (d === "upcoming") return T.upcoming;
-    if (d === "present") return T.present;
     var p = String(d).split("-");
     return p[1] ? T.months[+p[1] - 1] + " " + p[0] : p[0];
   }
@@ -231,9 +261,17 @@
     if (it.start === "upcoming") return "upcoming";
     return parseInt(String(it.start || "0").split("-")[0], 10);
   }
-  function dateRange(it) { return it.end ? fmt(it.start) + " – " + fmt(it.end) : fmt(it.start); }
+  function dateRange(it) {
+    return it.end === "present" ? T.since(fmt(it.start)) : it.end ? fmt(it.start) + " – " + fmt(it.end) : fmt(it.start);
+  }
   /* months since year 0; a bare year sits mid-year, as in key() */
   function monthIdx(d) { var p = String(d).split("-"); return (+p[0]) * 12 + (p[1] ? +p[1] - 1 : 5); }
+  /* a featured card's title: the star goes with the last word, so it never sits alone on a line */
+  function starred(title) {
+    var i = title.lastIndexOf(" ") + 1;
+    return [title.slice(0, i), h("span", { class: "tl-last" }, title.slice(i),
+      h("span", { class: "tl-star", role: "img", "aria-label": T.hl_star, title: T.hl_star, html: STAR }))];
+  }
   /* newest first; for the same start, the one that ends later first */
   function byDateIt(a, b) {
     return (key(b.start) - key(a.start)) || (key(b.end || b.start) - key(a.end || a.start));
@@ -354,12 +392,21 @@
     clearTimeout(btn.turnTimer);
     btn.turnTimer = setTimeout(function () { btn.classList.remove("is-turning"); }, 700);
     if (!document.startViewTransition) { setTheme(next); return; }
+    // measure everything first: reading innerWidth after writing the variables
+    // would restyle the whole page once more, since every element inherits them
     var b = btn.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
+    var r = Math.ceil(Math.sqrt(Math.pow(Math.max(x, innerWidth - x), 2) + Math.pow(Math.max(y, innerHeight - y), 2)));
     d.style.setProperty("--vt-x", x.toFixed(0) + "px");
     d.style.setProperty("--vt-y", y.toFixed(0) + "px");
-    d.style.setProperty("--vt-r", Math.ceil(Math.sqrt(Math.pow(Math.max(x, innerWidth - x), 2) + Math.pow(Math.max(y, innerHeight - y), 2))) + "px");
+    d.style.setProperty("--vt-r", r + "px");
     d.classList.add("vt-theme");
-    var vt = document.startViewTransition(function () { setTheme(next); });
+    var vt = document.startViewTransition(function () {
+      setTheme(next);
+      // cards, buttons and chips would now fade their colours (their hover
+      // transitions), restyling hundreds of elements on every frame of the
+      // reveal; the circle already shows the change, so end those fades here
+      if (document.getAnimations) document.getAnimations().forEach(function (a) { if (a.transitionProperty) a.finish(); });
+    });
     function done() { d.classList.remove("vt-theme"); }
     vt.finished.then(done, done);
   }
@@ -381,14 +428,12 @@
     // the button shows the language you'd switch TO; its name starts with that text
     var label = $("#lang-label"), btn = $("#lang-toggle");
     if (label) label.textContent = LANG === "fr" ? "EN" : "FR";
-    if (btn) { btn.setAttribute("aria-label", T.lang_switch); btn.title = T.lang_switch; }
+    if (btn) { btn.href = at(LANG === "fr" ? "?lang=en" : "fr/"); btn.hreflang = LANG === "fr" ? "en" : "fr"; }
     applyMeta();
   }
 
-  /* Tab title and meta description follow the language. The canonical URL
-     does not: the French view is this same page translated in place, so it
-     stays the one URL in index.html (search engines get one consistent
-     canonical, with or without running this script). */
+  /* Tab title, meta description and the canonical address (the one phones share)
+     follow the language; syncUrl does the same for the address bar. */
   var META = (function () {
     var d = $('meta[name="description"]');
     return { title: document.title, desc: d ? d.getAttribute("content") : "" };
@@ -398,15 +443,19 @@
     document.title = tf(p, "pageTitle") || META.title;
     var d = $('meta[name="description"]');
     if (d) d.setAttribute("content", tf(p, "pageDescription") || META.desc);
+    var canon = $('link[rel="canonical"]'), here = $('link[hreflang="' + LANG + '"]');
+    if (canon && here) canon.href = here.href;
   }
 
   /* Swap language in place (no reload), so scroll position, the current
      filter selection, the view, the sort and the opened cards survive. */
   function setLang(next) {
     if (next === LANG) return;
+    if (window.ecsIntroEnd) window.ecsIntroEnd(true);   // the player card is drawn again: no letters over it
     LANG = next;
     T = I18N[LANG];
     try { localStorage.setItem("lang", LANG); } catch (e) {}
+    noteLang();
 
     var saved = readState();
     var levels = {};
@@ -428,13 +477,18 @@
     Object.keys(levels).forEach(function (id) { setLevel(recordById[id], levels[id]); });
     applyFilters();
     labelListens();
+    settleMap();
     placeInk(true);   // the section links changed width with their labels
   }
   function initLang() {
+    // the address moves between / and /fr/ without a reload: pin the links written relative to it
+    $$('a[href], link[rel*="icon"]').forEach(function (a) { if (a.getAttribute("href").charAt(0) !== "#") a.href = a.href; });
     applyStaticStrings();
     var btn = $("#lang-toggle");
     // the page cross-fades into the other language (a view transition) rather than flashing
-    if (btn) btn.addEventListener("click", function () {
+    if (btn) btn.addEventListener("click", function (ev) {
+      if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;   // a new tab: the other page itself
+      ev.preventDefault();
       var next = LANG === "fr" ? "en" : "fr";
       if (document.startViewTransition && !reduceMotion()) document.startViewTransition(function () { setLang(next); });
       else setLang(next);
@@ -467,7 +521,7 @@
   /* ------------------------------- HERO ----------------------------------- */
   /* icon + label link, built as nodes so label text is never parsed as HTML */
   function iconLink(cls, href, ico, label, external) {
-    var a = h("a", { class: cls, href: href, html: ico }, h("span", {}, label));
+    var a = h("a", { class: cls, href: at(href), html: ico }, h("span", {}, label));
     if (external) { a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener"); }
     return a;
   }
@@ -487,25 +541,23 @@
     if (loc) { locEl.innerHTML = SOCIAL.pin; locEl.appendChild(h("span", {}, loc)); }
 
     // calls to action: get in touch first, the timeline second
-    var cta = $("#hero-cta");
-    empty(cta);   // drops the <noscript> fallback
-    if (p.email)    cta.appendChild(iconLink("btn btn-primary", "mailto:" + p.email, SOCIAL.mail, T.email_me));
-    if (p.linkedin) cta.appendChild(iconLink("btn btn-ghost", p.linkedin, SOCIAL.linkedin, "LinkedIn", true));
-    if (p.github)   cta.appendChild(iconLink("btn btn-ghost", p.github, SOCIAL.github, "GitHub", true));
-    if (p.cv)       cta.appendChild(iconLink("btn btn-ghost", p.cv, SOCIAL.cv, T.cv, true));
+    var cta = [];
+    if (p.email)    cta.push(iconLink("btn btn-primary", "mailto:" + p.email, SOCIAL.mail, T.email_me));
+    if (p.linkedin) cta.push(iconLink("btn btn-ghost", p.linkedin, SOCIAL.linkedin, "LinkedIn", true));
+    if (p.github)   cta.push(iconLink("btn btn-ghost", p.github, SOCIAL.github, "GitHub", true));
+    if (p.cv)       cta.push(iconLink("btn btn-ghost", p.cv, SOCIAL.cv, T.cv, true));
     // the introduction, read aloud (the narration, initNarration)
     var intro = listenButton("section-intro", T.np_intro, T.listen_intro, "btn btn-ghost listen-text", T.listen);
-    if (intro) cta.appendChild(intro);
-    cta.appendChild(h("a", { class: "hero-explore", href: "#timeline" },
+    if (intro) cta.push(intro);
+    cta.push(h("a", { class: "hero-explore", href: "#timeline" },
       T.explore, h("span", { class: "hero-explore-ico", html: SOCIAL.arrow })));
+    fill($("#hero-cta"), cta);
 
-    // key figures (on the first render they're set up to count up, see prepStats)
-    var box = $("#hero-stats");
-    empty(box);   // drops the static copy from index.html
-    (p.stats || []).forEach(function (s) {
-      box.appendChild(h("li", {}, h("span", { class: "stat-value" }, tf(s, "value")), h("span", { class: "stat-label" }, tf(s, "label"))));
-    });
-    if (firstHero) { firstHero = false; prepStats(); initFlap(); }
+    // key figures
+    fill($("#hero-stats"), (p.stats || []).map(function (s) {
+      return h("li", {}, h("span", { class: "stat-value" }, tf(s, "value")), " ", h("span", { class: "stat-label" }, tf(s, "label")));
+    }));
+    if (firstHero) { firstHero = false; initFlap(); }
 
     // footer
     var fl = $("#footer-links");
@@ -519,22 +571,23 @@
 
     var now = new Date();
     function pad2(n) { return (n < 10 ? "0" : "") + n; }
-    var updated = p.updated
-      ? String(p.updated).replace(/-/g, "/")
-      : now.getFullYear() + "/" + pad2(now.getMonth() + 1) + "/" + pad2(now.getDate());
+    var updated = String(p.updated || now.getFullYear() + "-" + pad2(now.getMonth() + 1) + "-" + pad2(now.getDate())).split("-");
+    if (LANG === "fr") updated.reverse();   // 24/12/2026
     $("#footer-copy").textContent = "© " + now.getFullYear() + " " + (p.name || "");
     $("#footer-built").textContent = T.footer_built;
-    $("#footer-date").textContent = updated;
+    $("#footer-date").textContent = updated.join("/");
   }
 
-  /* The name settles like a split-flap departure board: each letter flips
-     through a few glyphs before landing, left to right. Once per page load
+  /* The name turns over like a split-flap departure board, letter by letter,
+     left to right; it is always the right letter that turns, so the name can be
+     read all along. Once per page load
      (as the intro hands over, if it plays), and again, quicker, when a mouse
      comes onto it. Assistive tech reads the real name from an sr-only copy
      (the letters are aria-hidden), and Roboto Mono gives every glyph the
      same width, so nothing on the line moves while they flip. Not under
      reduced motion, nor for crawlers. styles.css .flap-ch. */
   function setName(el, name) {
+    if (BOT) { el.textContent = name; return; }   // one copy: a crawler reads both
     empty(el);
     el.appendChild(h("span", { class: "sr-only" }, name));
     var vis = h("span", { class: "flap", "aria-hidden": "true" });
@@ -546,35 +599,17 @@
     });
     el.appendChild(vis);
   }
-  var GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+=<>/";
   var flapping = false, flappedAt = 0;
   function flapName(quick) {
     var el = $("#hero-name");
     if (!el || flapping || reduceMotion() || BOT || !el.animate) return;
-    var cells = Array.prototype.slice.call(el.querySelectorAll(".flap-ch")), left = cells.length;
-    if (!left) return;
-    flapping = true;
-    cells.forEach(function (c, i) {
-      var goal = c.getAttribute("data-ch"), lower = goal !== goal.toUpperCase();
-      var n = (quick ? 3 : 5) + Math.floor(Math.random() * (quick ? 3 : 5)), k = 0;
-      function flip(ch) {
-        c.textContent = ch;
-        c.animate([{ transform: "perspective(300px) rotateX(-75deg)", opacity: .35 }, { transform: "none", opacity: 1 }],
-          { duration: quick ? 70 : 95, easing: "cubic-bezier(.2, .7, .3, 1)" });
-      }
-      function tick() {
-        if (!c.isConnected) { if (--left === 0) flapping = false; return; }   // re-rendered (language switch)
-        if (k++ < n) {
-          var g = GLYPHS.charAt(Math.floor(Math.random() * GLYPHS.length));
-          flip(lower ? g.toLowerCase() : g);
-          setTimeout(tick, quick ? 40 : 55);
-        } else {
-          flip(goal);
-          if (--left === 0) { flapping = false; flappedAt = Date.now(); }
-        }
-      }
-      setTimeout(tick, i * (quick ? 20 : 34));
+    var turns = Array.prototype.map.call(el.querySelectorAll(".flap-ch"), function (c, i) {
+      return c.animate([{ transform: "perspective(300px) rotateX(-85deg)", opacity: .35 }, { transform: "none", opacity: 1 }],
+        { duration: quick ? 170 : 230, delay: i * (quick ? 18 : 32), easing: "cubic-bezier(.2, .7, .3, 1)" }).finished;
     });
+    function over() { flapping = false; flappedAt = Date.now(); }
+    flapping = true;
+    Promise.all(turns).then(over, over);
   }
   function initFlap() {
     var cl = document.documentElement.classList;
@@ -628,7 +663,7 @@
      Assistive tech reads each row as "Programming: 84 out of 99"; the
      abbreviations, numbers and segmented bars are the visual layer. */
   var cardPhoto = null;      // kept across language switches, so it never reloads or flashes
-  var cardFilled = false;    // the bars fill once, on first render only
+  var cardDealt = false;     // the card makes its entrance once, on the page load
   var CARD_SEGS = 10;        // bar segments; each one is 10 points
   function ratingOf(g) {
     if (!g || g.rating == null || g.rating === "") return null;
@@ -647,11 +682,10 @@
   function renderCard() {
     var card = $("#player-card");
     if (!card) return;
-    empty(card);
-    var p = DATA.profile || {};
+    var made = [], p = DATA.profile || {};
     var rated = (DATA.skills || []).filter(function (g) { return ratingOf(g) !== null; });
     card.hidden = !rated.length && !p.photo;
-    if (card.hidden) { revealStats(0); return; }
+    if (card.hidden) return;
 
     // photo: a real <img>; the capital initials only appear if it fails to load
     var initials = h("span", { class: "pcard-initials", "aria-hidden": "true" }, String(p.initials || "").toUpperCase());
@@ -662,12 +696,7 @@
       cardPhoto.width = 160;
       cardPhoto.height = 160;
       cardPhoto.decoding = "async";
-      cardPhoto.addEventListener("error", function () {
-        cardPhoto.hidden = true;
-        var ini = $("#player-card .pcard-initials");
-        if (ini) ini.hidden = false;
-      });
-      cardPhoto.src = p.photo;
+      cardPhoto.src = at(p.photoCard || p.photo);
     }
     if (cardPhoto) { cardPhoto.alt = T.card_photo_alt(p.name || ""); photo.appendChild(cardPhoto); }
     initials.hidden = !!(cardPhoto && !cardPhoto.hidden);
@@ -685,10 +714,10 @@
       h("p", { class: "pcard-name" }, p.name || ""),
       tf(p, "position") ? h("p", { class: "pcard-pos" }, tf(p, "position")) : null));
     top.appendChild(photo);
-    card.appendChild(top);
+    made.push(top);
 
     if (rated.length) {
-      card.appendChild(h("ul", { class: "pcard-attrs", "aria-label": T.card_attrs_label }, rated.map(function (g, i) {
+      made.push(h("ul", { class: "pcard-attrs", "aria-label": T.card_attrs_label }, rated.map(function (g, i) {
         var v = ratingOf(g), name = tf(g, "group");
         return h("li", { class: "pcard-attr", style: "--i:" + i },
           h("span", { class: "pa-abbr", "aria-hidden": "true" }, tf(g, "abbr") || ""),
@@ -697,126 +726,29 @@
           h("span", { class: "sr-only" }, T.card_attr(name, v)),
           cardBar(v));
       })));
-      card.appendChild(h("figcaption", { class: "pcard-note" }, T.card_note));
+      made.push(h("figcaption", { class: "pcard-note" }, T.card_note));
     }
     // the light on the card (shade and glare for the tilt, the reveal's sweep):
     // decorative layers above the content, in the card's clipped shape
-    card.appendChild(h("span", { class: "pcard-shade", "aria-hidden": "true" }));
-    card.appendChild(h("span", { class: "pcard-glare", "aria-hidden": "true" }));
-    card.appendChild(h("span", { class: "pcard-sweep", "aria-hidden": "true" }));
-
-    // the reveal runs on the first render only (not on a language switch);
-    // while the intro covers the page it waits, then lands just after the mark
-    if (cardFilled) { card.classList.remove("is-revealing", "is-filling", "is-gleaming"); return; }
-    cardFilled = true;
-    var cl = document.documentElement.classList;
-    if (cl.contains("splash-on") && !cl.contains("splash-out")) {
-      document.addEventListener("ecs:intro-end", function (ev) {
-        revealCard(card, ev.detail && ev.detail.flying ? 600 : 180);
-      }, { once: true });
-    } else {
-      revealCard(card, 0);
-    }
-  }
-
-  /* The card's entrance (styles.css, "the reveal"): turned face-up into place,
-     the ratings fill as their numbers count up, then a band of light runs
-     across the finished card. Under reduced motion it is simply there, filled. */
-  function revealCard(card, delay) {
-    if (reduceMotion() || BOT) return;
-    var fill = delay + 640, gleam = fill + 1000;   // the last bar is full about .93s after the fill starts
-    card.style.setProperty("--reveal-delay", delay + "ms");
-    card.style.setProperty("--fill-delay", fill + "ms");
-    card.style.setProperty("--gleam-delay", gleam + "ms");
-    card.classList.add("is-revealing", "is-filling", "is-gleaming");
-    countUp(card, fill);
-    revealStats(fill + 120);   // the key figures tick up with the ratings
-    setTimeout(function () { card.classList.remove("is-revealing"); }, delay + 950);   // the turn is over: the tilt may start
-    setTimeout(function () { card.classList.remove("is-gleaming"); }, gleam + 1000);
-  }
-
-  /* The key figures under the hero count up once per page load, alongside the
-     card's ratings, or when they first scroll into view (phones). Only the
-     first number in each value moves ("0/990" to "990/990", "0 kg" to
-     "166 kg"), in the value's own format (5,0 in French). They are set to
-     zero on the first render, before the page is painted, so a figure is
-     never seen jumping back; assistive tech reads the real value from a
-     hidden copy meanwhile, and at the end each figure is plain text again.
-     Not under reduced motion, nor for crawlers. A language switch before the
-     count simply shows the figures. */
-  var stats = null;
-  function prepStats() {
-    if (stats || reduceMotion() || BOT || !window.requestAnimationFrame) return;
-    stats = $$("#hero-stats .stat-value").map(function (el, i) {
-      var full = el.textContent, m = full.match(/\d+(?:[.,]\d+)?/);
-      if (!m) return null;
-      var it = {
-        el: el, full: full, vis: h("span", { "aria-hidden": "true" }), lag: i * 70,
-        goal: parseFloat(m[0].replace(",", ".")), dec: (m[0].split(/[.,]/)[1] || "").length,
-        sep: m[0].indexOf(",") !== -1 ? "," : ".", pre: full.slice(0, m.index), post: full.slice(m.index + m[0].length)
+    ["shade", "glare", "sweep"].forEach(function (n) { made.push(h("span", { class: "pcard-" + n, "aria-hidden": "true" })); });
+    fill(card, made);
+    cardPhoto = card.querySelector(".pcard-img");   // the one in the page, whoever drew it
+    if (cardPhoto && !cardPhoto.onerror) {
+      cardPhoto.onerror = function () {
+        cardPhoto.hidden = true;
+        var ini = $("#player-card .pcard-initials");
+        if (ini) ini.hidden = false;
       };
-      empty(el);
-      el.appendChild(it.vis);
-      el.appendChild(h("span", { class: "sr-only" }, full));
-      showStat(it, 0);
-      return it;
-    }).filter(Boolean);
-  }
-  function showStat(it, p) {
-    it.vis.textContent = it.pre + (it.goal * (1 - Math.pow(1 - p, 3))).toFixed(it.dec).replace(".", it.sep) + it.post;
-  }
-  function revealStats(delay) {
-    var box = $("#hero-stats");
-    if (!stats || stats.started || !box) return;
-    stats.started = true;
-    var b = box.getBoundingClientRect();
-    if (b.top < window.innerHeight && b.bottom > 0) { setTimeout(runStats, delay); return; }
-    if (!("IntersectionObserver" in window)) { runStats(); return; }
-    var io = new IntersectionObserver(function (en) {
-      if (!en.some(function (e) { return e.isIntersecting; })) return;
-      io.disconnect();
-      runStats();
-    }, { threshold: 0.5 });
-    io.observe(box);
-  }
-  function runStats() {
-    var t0 = 0, D = 900;
-    function step(now) {
-      if (!t0) t0 = now;
-      var more = false;
-      stats.forEach(function (it) {
-        if (!it.vis.isConnected) return;            // finished, or re-rendered by a language switch
-        var p = Math.max(0, Math.min(1, (now - t0 - it.lag) / D));
-        if (p < 1) { more = true; showStat(it, p); }
-        else it.el.textContent = it.full;
-      });
-      if (more) requestAnimationFrame(step);
+      if (cardPhoto.complete && !cardPhoto.naturalWidth && cardPhoto.src) cardPhoto.onerror();   // it failed before this file came
     }
-    requestAnimationFrame(step);
-  }
-  /* the visible numbers tick up with their bars; assistive tech reads the
-     real values from the sr-only text all along */
-  function countUp(card, delay) {
-    var els = Array.prototype.slice.call(card.querySelectorAll(".pcard-ovr-num, .pa-val"));
-    if (!els.length || !window.requestAnimationFrame) return;
-    var goal = els.map(function (el) { return +el.textContent || 0; });
-    var lag = els.map(function (el) {
-      var li = el.closest(".pcard-attr");
-      return li ? (parseInt(li.style.getPropertyValue("--i"), 10) || 0) * 90 : 0;
-    });
-    els.forEach(function (el) { el.textContent = "0"; });
-    var t0 = 0, D = 720;
-    function step(now) {
-      if (!t0) t0 = now;
-      var more = false;
-      els.forEach(function (el, i) {
-        var p = Math.max(0, Math.min(1, (now - t0 - lag[i]) / D));
-        if (p < 1) more = true;
-        el.textContent = String(Math.round(goal[i] * (1 - Math.pow(1 - p, 3))));
-      });
-      if (more && els[0].isConnected) requestAnimationFrame(step);   // a language switch re-renders: stop
-    }
-    setTimeout(function () { requestAnimationFrame(step); }, delay);
+
+    // the entrance (styles.css, html.deal) belongs to the page load, not to a language switch
+    var d = document.documentElement;
+    if (cardDealt) { d.classList.remove("deal", "deal-late"); return; }
+    cardDealt = true;
+    function dealt() { d.classList.remove("deal", "deal-late"); }   // over: the tilt may start
+    if (card.getAnimations) Promise.all(card.getAnimations({ subtree: true }).map(function (an) { return an.finished; })).then(dealt, dealt);
+    else dealt();
   }
 
   /* The card in the hand: with a mouse over it, it tilts toward the pointer and
@@ -828,7 +760,7 @@
     var card = $("#player-card");
     if (!card || !window.matchMedia || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     var box = null, x = 0.5, y = 0.5, raf = 0;
-    function canTilt(ev) { return ev.pointerType === "mouse" && !reduceMotion() && !card.classList.contains("is-revealing"); }
+    function canTilt(ev) { return ev.pointerType === "mouse" && !reduceMotion() && !document.documentElement.classList.contains("deal"); }
     function start() { box = card.getBoundingClientRect(); card.classList.add("is-tilting"); }
     function paint() {
       raf = 0;
@@ -928,18 +860,27 @@
   var PEEK_DELAY = 320;      // ms of hovering before the preview appears
 
   function searchText(it) {
-    var parts = [tf(it, "title"), tf(it, "org"), tf(it, "location"), tf(it, "summary")]
-      .concat(tf(it, "highlights") || []).concat(tf(it, "tags") || [])
+    var parts = [tf(it, "title"), tf(it, "org"), tf(it, "location"), tf(it, "result"), tf(it, "summary")]
+      .concat(tf(it, "highlights") || []).concat(tf(it, "tags") || []).concat(it.tags || [])
       .concat((it.categories || []).map(catLabel));
     return norm(parts.join(" "));
   }
 
-  /* Three levels per card: 0 compact (dates, title, organisation), 1 preview
+  /* Three levels per card: 0 compact (dates, title, organisation, result), 1 preview
      (summary, tags, the first bullets), 2 full (everything). The preview also
      shows, laid over the cards below, while a mouse rests on a compact card
-     or the keyboard focuses its "More" button (see initPeek). */
+     or the keyboard focuses its "Details" button (see initPeek). */
   function buildCard(it, rec) {
-    var color = catColor((it.categories || [])[0]);
+    // its place in the list; tabindex lets a jump from a highlight tile or the
+    // map move keyboard focus here. What's in it is built when it first shows
+    // (dressCard), so the folded entries cost next to nothing until then
+    rec.el = h("li", { class: "tl-item lvl-0", id: rec.id, tabindex: "-1", style: "--cat:" + catColor((it.categories || [])[0]) });
+    if (BOT) { dressCard(rec); fillDetails(rec); }   // crawlers get every entry's full text at once
+    return rec.el;
+  }
+  function dressCard(rec) {
+    if (rec.toggle) return;
+    var it = rec.it;
     var ongoing = it.end === "present";
 
     var loc = tf(it, "location");
@@ -955,16 +896,30 @@
       h("span", { class: "tl-date" }, h("span", { class: "tl-kind", html: icon(it.kind) }),
         dateRange(it), ongoing ? h("span", { class: "tl-now" }, T.now) : null),
       h("div", { class: "tl-main" },
-        h("h4", { class: "tl-title" },
-          tf(it, "title"),
-          it.featured ? h("span", { class: "tl-star", role: "img", "aria-label": T.hl_star, title: T.hl_star, html: STAR }) : null),
+        h("h4", { class: "tl-title" }, it.featured ? starred(tf(it, "title")) : tf(it, "title")),
         h("div", { class: "tl-org" },
           tf(it, "org") || "",
-          loc ? [h("span", { class: "sep" }, " · "), h("span", { class: "tl-loc" }, loc)] : null)));
+          loc ? [h("span", { class: "sep" }, " · "), h("span", { class: "tl-loc" }, loc)] : null),
+        tf(it, "result") ? h("p", { class: "tl-key" }, tf(it, "result")) : null));
 
     rec.toggle = h("button", { class: "tl-more", type: "button", "aria-expanded": "false", "aria-controls": detailsId },
       h("span", { class: "tl-more-label" }, T.more), h("span", { class: "tl-more-ico", html: CHEVRON }));
+    rec.listen = listenButton(rec.id, tf(it, "title"), T.listen_entry(tf(it, "title")), "tl-listen");
+    rec.details = h("div", { class: "tl-details", id: detailsId });   // empty until needed: fillDetails
 
+    rec.compactText = norm([tf(it, "title"), tf(it, "org"), loc, tf(it, "result")].join(" "));
+    rec.detailText = norm([summary].concat(highlights, tags, (it.categories || []).map(catLabel),
+      (it.links || []).map(function (l) { return tf(l, "label"); })).join(" "));
+
+    var card = h("div", { class: "tl-card" + (rec.listen ? " has-listen" : "") }, head, rec.listen, rec.toggle, rec.details);
+    append(rec.el, [h("div", { class: "tl-marker", html: icon(it.kind) }), card]);
+  }
+  /* What a card holds beyond its head, built the first time it's opened,
+     previewed or printed: a visitor opens a few of the 48 cards, and each has
+     dozens of elements in here */
+  function fillDetails(rec) {
+    if (rec.details.firstChild) return;
+    var it = rec.it, summary = tf(it, "summary"), highlights = tf(it, "highlights") || [], tags = tf(it, "tags") || [];
     var bullets = highlights.length
       ? h("ul", { class: "tl-highlights" }, highlights.map(function (x, i) {
           return h("li", { class: i >= PREVIEW_BULLETS ? "tl-x" : null }, x);
@@ -972,7 +927,7 @@
       : null;
     var im = null;
     if (it.image) {
-      im = h("img", { class: "tl-img tl-x", src: it.image, alt: tf(it, "title") || "", loading: "lazy" });
+      im = h("img", { class: "tl-img tl-x", src: at(it.image), alt: tf(it, "title") || "", loading: "lazy" });
       im.addEventListener("error", function () { im.remove(); }); // missing image → just hide it
     }
     /* the organisation's logo(s), on white tiles at the top of the opened card
@@ -981,7 +936,7 @@
     var logoBand = logos.length
       ? h("div", { class: "tl-logos tl-x", "aria-hidden": "true" }, logos.map(function (src) {
           var tile = h("span", { class: "tl-logo" });
-          var img = h("img", { src: src, alt: "", loading: "lazy", decoding: "async" });
+          var img = h("img", { src: at(src), alt: "", loading: "lazy", decoding: "async" });
           img.addEventListener("error", function () { tile.remove(); });
           tile.appendChild(img);
           return tile;
@@ -993,7 +948,7 @@
     var figList = figs.length
       ? h("ul", { class: "tl-figs tl-x", "aria-label": T.figs_label }, figs.map(function (f, i) {
           var cap = tf(f, "caption") || "";
-          var img = h("img", { src: f.src, alt: tf(f, "alt") || cap, loading: "lazy", decoding: "async" });
+          var img = h("img", { src: at(f.src), alt: tf(f, "alt") || cap, loading: "lazy", decoding: "async" });
           var li = h("li", { class: "tl-fig" },
             h("button", { class: "tl-fig-btn" + (f.video ? " is-video" : ""), type: "button", "data-fig": String(i) },
               h("span", { class: "sr-only" }, (f.video ? T.fig_play : T.fig_enlarge) + " "), img,
@@ -1003,7 +958,6 @@
           return li;
         }))
       : null;
-    rec.listen = listenButton(rec.id, tf(it, "title"), T.listen_entry(tf(it, "title")), "tl-listen");
     var cats = (it.categories || []).length
       ? h("div", { class: "tl-cats tl-x" }, it.categories.map(function (cid) {
           return h("span", { class: "tl-cat", style: "--c:" + catColor(cid) }, h("span", { class: "d" }), catLabel(cid));
@@ -1018,30 +972,22 @@
         }))
       : null;
     rec.full = h("button", { class: "tl-full", type: "button" }, T.full);
-    rec.details = h("div", { class: "tl-details", id: detailsId },
+    append(rec.details, [
       logoBand,
       summary ? h("p", { class: "tl-summary" }, summary) : null,
       bullets,
       figList,
       tags.length ? h("div", { class: "tl-tags" }, tags.map(function (t) { return h("span", { class: "tl-tag" }, t); })) : null,
-      im, cats, links, rec.full);
-
-    rec.compactText = norm([tf(it, "title"), tf(it, "org"), loc].join(" "));
-    rec.detailText = norm([summary].concat(highlights, tags, (it.categories || []).map(catLabel),
-      (it.links || []).map(function (l) { return tf(l, "label"); })).join(" "));
-
-    var card = h("div", { class: "tl-card" + (rec.listen ? " has-listen" : "") }, head, rec.listen, rec.toggle, rec.details);
-    var marker = h("div", { class: "tl-marker", html: icon(it.kind) });
-    // tabindex lets a jump from a highlight tile or the map move keyboard focus here
-    rec.el = h("li", { class: "tl-item lvl-0", id: rec.id, tabindex: "-1", style: "--cat:" + color }, marker, card);
-    return rec.el;
+      im, cats, links, rec.full]);
   }
 
   function setLevel(r, level) {
     if (!r || !r.el) return;
+    dressCard(r);
     if (r.anim) { r.anim.cancel(); r.anim = null; r.details.style.overflow = ""; }   // e.g. Expand all during a card's close
     r.closing = false;
     level = Math.max(0, Math.min(2, level | 0));
+    if (level > 0) fillDetails(r);
     r.level = level;
     r.el.classList.remove("lvl-0", "lvl-1", "lvl-2");
     r.el.classList.add("lvl-" + level);
@@ -1337,9 +1283,9 @@
     var vh = window.innerHeight, n = 0;
     recs.forEach(function (r) {
       if (n >= 10 || r.el.hidden) return;
-      var card = r.el.querySelector(".tl-card"), b = card.getBoundingClientRect();
+      var b = r.el.getBoundingClientRect();
       if (b.bottom < 0 || b.top > vh - 240) return;
-      card.animate([
+      r.el.querySelector(".tl-card").animate([
         { opacity: 0, transform: "perspective(1000px) translateY(28px) rotateX(16deg) scale(.97)" },
         { opacity: 1, transform: "none" }
       ], { duration: 480, delay: n++ * 45, easing: "cubic-bezier(.16, 1, .3, 1)", fill: "backwards" });
@@ -1409,6 +1355,7 @@
     if (!r || r.level > 0 || r.el.hidden) return;
     if (peekRec && peekRec !== r) hidePeek();
     peekRec = r;
+    fillDetails(r);
     peekBy = by || "pointer";
     r.el.classList.add("is-peek");
     r.details.setAttribute("aria-hidden", "true");
@@ -1551,6 +1498,15 @@
     return s;
   }
   function pressed(sel) { var b = $(sel); return b && b.getAttribute("aria-pressed") === "true"; }
+  /* Does q start a word of text? "ros" must find ROS, not "across" (the skill links
+     follow the same rule, see SKILL_INDEX). Both are already through norm(). */
+  function hits(text, q) {
+    for (var i = text.indexOf(q); i !== -1; i = text.indexOf(q, i + 1)) {
+      if (!i || !/[a-z0-9]/.test(text.charAt(i - 1))) return true;
+    }
+    return false;
+  }
+
   /* nothing narrows the list: no search, skill or quick filter, every category on */
   function filtersAtDefault() {
     if (($("#search").value || "").trim() || activeSkill || pressed("#only-featured") || pressed("#only-present")) return false;
@@ -1569,18 +1525,19 @@
     for (i = 0; i < records.length; i++) {
       r = records[i];
       var okCat = r.cats.some(function (c) { return active[c]; });
-      var okQ = !q || r.text.indexOf(q) !== -1;
+      var okQ = !q || hits(r.text, q);
       var okFeatured = !onlyFeatured || r.featured;
       var okPresent = !onlyPresent || r.present;
       var okSkill = !skill || skill.re.test(r.textAll);
       var vis = okCat && okQ && okFeatured && okPresent && okSkill;
       var folded = vis && folding && folds(r);
       r.el.hidden = !vis || folded;
+      if (!r.el.hidden) dressCard(r);
       if (r.mark) r.mark.classList.toggle("is-dim", !vis);   // folded isn't filtered out: its bar stays lit
       if (r.mini) r.mini.classList.toggle("is-dim", !vis);   // and so does its mark in the mirror
       if (r.el.hidden && peekRec === r) hidePeek();
       // a search hit in text a compact card doesn't show shouldn't need a click to find
-      if (vis && q && r.level < 2 && r.compactText.indexOf(q) === -1 && r.detailText.indexOf(q) !== -1) setLevel(r, 2);
+      if (vis && q && r.level < 2 && !hits(r.compactText, q) && hits(r.detailText, q)) setLevel(r, 2);
       if (!r.el.hidden) shown++;
     }
     for (i = 0; i < groupEls.length; i++) {
@@ -1596,6 +1553,11 @@
     }
     $("#result-count").textContent = T.shown(shown, records.length);
     $("#empty-state").hidden = shown !== 0;
+    // no entry, but the skills list has it ("Kalman", "English"): say so and lead there
+    var inSkills = shown || !q ? [] : (DATA.skills || []).reduce(function (a, g) { return a.concat(tf(g, "items") || []); }, [])
+      .filter(function (x) { return hits(norm(x), q); });
+    var es = $("#empty-skills");   // (right after an update a browser can still hold the page from before, which has no such line)
+    if (es) { es.hidden = !inSkills.length; es.textContent = inSkills.length ? T.empty_skills(inSkills[0]) : ""; }
     updateFilterCount();
     updateExpandAll();
     syncUrl();
@@ -1637,7 +1599,6 @@
     var s = readState();
     var all = (DATA.categories || []).length;
     var parts = [];
-    if (LANG !== "en") parts.push("lang=" + LANG);
     if (s.q) parts.push("q=" + encodeURIComponent(s.q));
     // only serialise categories when it isn't the default "everything on"
     if (s.cats.length !== all) parts.push("cat=" + (s.cats.length ? s.cats.join(",") : "none"));
@@ -1646,7 +1607,8 @@
     if (s.skill) parts.push("skill=" + encodeURIComponent(s.skill));
     if (s.view !== "grid") parts.push("view=" + s.view);
     if (s.sort !== "importance") parts.push("sort=" + s.sort);
-    var url = location.pathname + (parts.length ? "?" + parts.join("&") : "") + location.hash;
+    var url = at(LANG === "fr" ? "fr/" : "") + (parts.length ? "?" + parts.join("&") : "") + location.hash;
+    if (url === location.pathname + location.search + location.hash) return;   // (replaceState would lay the whole page out for nothing)
     try { history.replaceState(null, "", url); } catch (e) {}   // throws on file://
   }
   /* Seed the controls from ?q=…&cat=…&view=…&sort=… on first load. */
@@ -1816,15 +1778,36 @@
   /* how far below the viewport top a card must land to clear the sticky header
      and, where it sticks, the filter bar */
   function jumpOffset() { var s = stickyHeights(); return s.header + s.controls + 12; }
-  /* mirrored into CSS: --header-h feeds html's scroll-padding-top and the filter
-     bar's sticky top, --ctl-h the cards' scroll-margin-top, so the browser's own
-     anchor jumps and keyboard-focus scrolling land in the same place */
+  /* mirrored into CSS: html's scroll-padding-top, the filter bar's sticky top,
+     and --ctl-h for the cards' scroll-margin-top, so the browser's own anchor
+     jumps and keyboard-focus scrolling land in the same place. Set where they
+     are used, and only when they change: as variables on <html> they would be
+     inherited, so each write would restyle every element of the page */
+  var synced = { header: 0, controls: 0 };
   function syncJumpOffset() {
-    var s = stickyHeights(), st = document.documentElement.style;
-    st.setProperty("--header-h", s.header + "px");
-    st.setProperty("--ctl-h", s.controls + "px");
+    var s = stickyHeights(), ctl = $(".controls"), list = $("#timeline-list");
+    if (s.header !== synced.header) {
+      document.documentElement.style.scrollPaddingTop = (s.header + 6) + "px";
+      if (ctl) ctl.style.top = s.header + "px";
+    }
+    if (s.controls !== synced.controls && list) list.style.setProperty("--ctl-h", s.controls + "px");
+    synced = s;
+  }
+  /* Parts that have never been near the screen stand in at an estimated height
+     (styles.css "Off the screen"), and a jump past them would land off its
+     mark. So everything takes its real height as a jump starts; two frames
+     later the browser has noted those heights and can skip the parts again. */
+  var holdUntil = 0;   // (while a link to one card settles, they keep it)
+  function realHeights() {
+    var d = document.documentElement;
+    d.classList.add("is-jumping");
+    clearTimeout(realHeights.timer);
+    realHeights.timer = setTimeout(function () {
+      requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.remove("is-jumping"); }); });
+    }, Math.max(0, holdUntil - Date.now()));
   }
   function scrollToEl(el, instant) {
+    realHeights();
     var top = Math.max(0, pageTop(el) - jumpOffset());
     if (instant) {
       // behavior "auto" would defer to the page's CSS smooth scrolling
@@ -1875,7 +1858,7 @@
     var feat = records.filter(function (r) { return r.featured; });   // records are in date order
     $("#highlights").hidden = !feat.length;
     feat.forEach(function (r) {
-      var it = r.it, summary = tf(it, "summary"), org = tf(it, "org");
+      var it = r.it, result = tf(it, "result"), line = result || tf(it, "summary"), org = tf(it, "org");
       grid.appendChild(h("a", {
         class: "hl-tile", href: "#" + r.id, style: "--cat:" + catColor((it.categories || [])[0]),
         onclick: jumpHandler(r.id)
@@ -1886,14 +1869,11 @@
           it.end === "present" ? h("span", { class: "tl-now" }, T.now) : null),
         h("h3", { class: "hl-title" }, tf(it, "title")),
         org ? h("p", { class: "hl-org" }, org) : null,
-        summary ? h("p", { class: "hl-sum" }, summary) : null,
+        line ? h("p", { class: "hl-sum" + (result ? " tl-key" : "") }, line) : null,
         h("span", { class: "hl-go" }, T.hl_open, h("span", { class: "hl-go-ico", html: SOCIAL.arrow }))));
     });
   }
 
-  /* With a mouse, a soft light follows the pointer across a Highlights tile
-     (styles.css .hl-tile::before): one listener on the grid, one update of
-     two CSS variables per frame. The grid survives re-renders. */
   /* With a mouse, a soft light follows the pointer across a Highlights tile
      (styles.css .hl-tile::before), a brighter one runs round its border
      (::after), and the tile tips toward the pointer a few degrees, like the
@@ -2065,11 +2045,16 @@
       h("span", { class: "map-scrub-line" }), h("span", { class: "map-scrub-tag" })));
     mapM = M;
     initScrub();
+    dropMirror();   // built again, from this model, by the next projection (mirrorShow)
+  }
+  /* What needs the map's size: run once the page is built and showing, so the
+     browser lays it out once (not with all the folded cards still in it) */
+  function settleMap() {
+    var sc = $(".map-scroll");
     // where the map has to scroll (phones), start at the recent end, not in 2021
-    inner.parentNode.scrollLeft = inner.parentNode.scrollWidth;
+    if (sc) sc.scrollLeft = sc.scrollWidth;
     updateMapEdges();
     drawMapOnce();
-    renderMirror(M);
   }
   /* The first time the map comes into view, its bars draw along the time axis
      (styles.css, .map.is-drawing). They wait drawn-in-reverse (.is-pending)
@@ -2167,7 +2152,7 @@
      axis and packing, drawn from the same model (mapModel), with the year
      labels, the Today line and, across all lanes, a band over the entry's
      dates to show what ran in parallel.
-     It is built once per render, one mark per entry. There is a single
+     It is built on the first projection, one mark per entry. There is a single
      element. It lives in #timeline-list, beside the cards and not in one of
      them: a card that has let go of its lift drops under the veil and under
      the next card, and the mirror must stay put and sharp while the
@@ -2227,7 +2212,8 @@
         var clipped = sp.s < M.FROM;
         var style = "--c:" + color + ";--row:" + sp.row + ";left:" + box.l + "%";
         if (sp.kind !== "point") style += ";width:" + box.w + "%";
-        r.mini = h("span", { class: "mirror-mark is-" + sp.kind + (clipped ? " is-clipped" : ""), style: style });
+        var dim = r.mark && r.mark.classList.contains("is-dim");   // filtered out, like its bar on the big map
+        r.mini = h("span", { class: "mirror-mark is-" + sp.kind + (clipped ? " is-clipped" : "") + (dim ? " is-dim" : ""), style: style });
         track.appendChild(r.mini);
         // the band across all lanes: the entry's own dates (a one-off point: its month)
         var half = sp.kind === "point" ? 0.5 : 0, bl = pct(sp.s - half);
@@ -2258,6 +2244,7 @@
      it stays at full strength and glides across (mirrorPlace), so switching
      between cards never blinks. */
   function mirrorShow(r) {
+    if (!mirror && mapM) renderMirror(mapM);
     var m = mirror, el = m && m.el, list = $("#timeline-list");
     if (!m || !list || !r.band) return;
     clearTimeout(m.timer);
@@ -2559,6 +2546,7 @@
       return a;
     }
     function pad(s, n) { s = String(s); while (s.length < n) s += " "; return s; }
+    function widest(list, field) { return Math.max.apply(null, list.map(function (x) { return String(tf(x, field)).length; })) + 2; }
     function list(recs, title) {
       lastList = recs;
       line(title, "term-dim");
@@ -2597,21 +2585,22 @@
       grep: function (a) {
         var q = a.join(" ").trim();
         if (!q) { line(S().grepUsage, "term-err"); return; }
-        var nq = norm(q), hits = sortRecords().filter(function (r) { return r.text.indexOf(nq) !== -1; });
-        if (!hits.length) { line(S().grepNone(q), "term-warn"); return; }
-        list(hits, S().found(hits.length, q));
+        var nq = norm(q), found = sortRecords().filter(function (r) { return hits(r.text, nq); });
+        if (!found.length) { line(S().grepNone(q), "term-warn"); return; }
+        list(found, S().found(found.length, q));
       },
       skills: function () {
-        (DATA.skills || []).forEach(function (g) {
+        var rated = (DATA.skills || []).filter(function (g) { return ratingOf(g) !== null; }), w = widest(rated, "group");
+        rated.forEach(function (g) {
           var v = ratingOf(g);
-          if (v === null) return;
-          line([span("term-acc", pad(tf(g, "abbr") || "", 4)), pad(tf(g, "group"), 26),
+          line([span("term-acc", pad(tf(g, "abbr") || "", 4)), pad(tf(g, "group"), w),
                 h("span", { class: "term-meter", "aria-hidden": "true", style: "--v:" + v }), " " + v]);
         });
         line(S().self, "term-dim");
       },
       stats: function () {
-        ((DATA.profile || {}).stats || []).forEach(function (st) { line([span("term-acc", pad(tf(st, "value"), 10)), tf(st, "label")]); });
+        var st = (DATA.profile || {}).stats || [], w = widest(st, "value");
+        st.forEach(function (s) { line([span("term-acc", pad(tf(s, "value"), w)), tf(s, "label")]); });
       },
       contact: function () {
         var p = DATA.profile || {};
@@ -2630,7 +2619,7 @@
         if (next !== LANG) setLang(next);
         line(S().lang, "term-ok");
       },
-      blog: function () { location.href = "blog/"; },
+      blog: function () { location.href = at("blog/"); },
       clear: function () { empty(out); },
       exit: function () { line(S().bye, "term-dim"); setTimeout(function () { dlg.close(); }, 200); },
       date: function () { line(new Date().toLocaleString(LANG === "fr" ? "fr-FR" : "en-GB")); },
@@ -2703,11 +2692,11 @@
 
   /* -------------------------------- INIT ---------------------------------- */
   /* Motion, in one place: the intro hands over to the header mark (index.html);
-     the player card is revealed, its ratings and the key figures count up,
-     then it tilts under the mouse (renderCard, revealStats, initCardTilt);
+     the player card is dealt into place, its ratings slide in as their bars
+     fill, then it tilts under the mouse (renderCard, initCardTilt);
      cards rise in 3D as they scroll in (pure CSS, styles.css "Card motion");
      resting on a card projects it, blurring the rest (showPeek, project); a
-     card's details unfold when opened (morphLevel); filtering, searching,
+     card's details unfold when opened (morphLevel); filtering,
      sorting and the fold glide the cards to their new places (animateLayout);
      a new view deals them in (dealIn); the map draws itself once
      (drawMapOnce); the theme spreads from its button and the language
@@ -2722,9 +2711,6 @@
      waits behind the ` key (initTerm); and the hero's rover (rover.js, a
      separate file) plans, drives and maps where you point. Every piece has a
      reduced-motion path. */
-  /* Everything that reads content out of data.js, re-run on a language swap.
-     Anything rendered into a container here must also be in setLang()'s
-     list of containers to empty. */
   /* ------------------------------ NARRATION ------------------------------- */
   /* Every card, the introduction, the player card, the rover and each section
      can be read aloud. A listen button plays its clip (assets/audio, voiced
@@ -2736,20 +2722,20 @@
      One clip plays at a time. The buttons, the speaking card and the player
      follow the audio element's own events (syncListen), and a frame loop
      moves the progress and the captions only while something plays. */
-  var NARR = (window.NARRATION && window.NARRATION.clips) || {};
+  var NARR = null;   // narration.js, fetched once the page works (initLater), or by a first press on a listen button
   var RING = '<svg class="listen-ring" viewBox="0 0 36 36" focusable="false"><circle class="listen-track" cx="18" cy="18" r="16"/><circle class="listen-prog" cx="18" cy="18" r="16" pathLength="100"/></svg>';
   var np = { audio: null, key: "", lang: "", title: "", clip: null, el: null, btns: [], cue: -1, said: -1, words: [], raf: 0, origin: null, speaking: null };
   var sectionListens = [];   // the buttons made once (sections, player card, rover), relabelled on a language change
 
-  function clipFor(key) { var c = NARR[key]; return c && c[LANG] ? c[LANG] : null; }
+  function clipFor(key) { var c = NARR && NARR[key]; return c && c[LANG] ? c[LANG] : null; }
   // v: a fingerprint of the file, so a clip recorded again has a new address
   // and no browser plays the old one from its cache
   function clipSrc(key, lang) {
-    var c = NARR[key] && NARR[key][lang];
-    return "assets/audio/" + key.replace(/^entry-/, "") + "." + lang + ".mp3" + (c && c.v ? "?v=" + c.v : "");
+    var c = NARR && NARR[key] && NARR[key][lang];
+    return at("assets/audio/") + key.replace(/^entry-/, "") + "." + lang + ".mp3" + (c && c.v ? "?v=" + c.v : "");
   }
   function listenButton(key, title, label, cls, text) {
-    if (!clipFor(key)) return null;
+    if (NARR && !clipFor(key)) return null;   // until the list is here, every button is drawn (needNarration takes back any without a clip)
     return h("button", {
       class: "listen" + (cls ? " " + cls : ""), type: "button", "data-clip": key, "data-title": title || "",
       "aria-pressed": "false", "aria-label": label, title: text ? null : T.listen
@@ -2781,7 +2767,27 @@
     }
     if ("mediaSession" in navigator) { try { navigator.mediaSession.playbackState = on ? "playing" : (np.key ? "paused" : "none"); } catch (e) {} }
   }
+  var narrThen;   // what to do once it is here: the last press only
+  function needNarration(then) {
+    if (NARR) { if (then) then(); return; }
+    var asked = narrThen !== undefined;
+    narrThen = then || narrThen || null;
+    if (asked) return;
+    loadScript("assets/js/narration.js", function () {
+      if (!NARR) {
+        NARR = (window.NARRATION && window.NARRATION.clips) || {};
+        $$(".listen[data-clip]").forEach(function (b) {
+          if (clipFor(b.getAttribute("data-clip"))) return;
+          var c = b.closest(".tl-card");
+          if (c) c.classList.remove("has-listen");
+          b.remove();
+        });
+      }
+      if (narrThen) narrThen();
+    });
+  }
   function toggleListen(btn) {
+    if (!NARR) { needNarration(function () { if (btn.isConnected) toggleListen(btn); }); return; }
     var key = btn.getAttribute("data-clip");
     if (np.key === key && np.lang === LANG && np.audio) {
       if (np.audio.paused || np.audio.ended) resumeListen(); else np.audio.pause();
@@ -2921,8 +2927,11 @@
     }
     el.classList.add("is-in");
     document.documentElement.classList.add("np-open");
-    // its height, for what has to stay clear of it on a phone (styles.css .to-top)
-    document.documentElement.style.setProperty("--np-h", el.offsetHeight + "px");
+    // its height, for the one thing that has to stay clear of it on a phone
+    // (styles.css .to-top). Not on <html>: a variable there is inherited by
+    // every element, so the whole page would be restyled
+    var top = $("#to-top");
+    if (top) top.style.setProperty("--np-h", el.offsetHeight + "px");
   }
   function hidePlayer() {
     var el = np.el;
@@ -2964,13 +2973,14 @@
     });
     var vis = $(".hero-visual");
     if (vis) {
-      var card = listenButton("section-card", T.listen_card, T.listen_card, "btn btn-ghost btn-sm listen-text", T.listen_card);
-      var rover = listenButton("section-rover", T.listen_rover, T.listen_rover, "btn btn-ghost btn-sm listen-text", T.listen_rover);
-      if (card || rover) {
-        vis.appendChild(h("div", { class: "hero-listens" }, card, rover));
-        if (card) sectionListens.push({ btn: card, text: "listen_card" });
-        if (rover) sectionListens.push({ btn: rover, text: "listen_rover" });
-      }
+      var card = listenButton("section-card", T.listen_card, T.listen_card, "btn btn-ghost btn-sm listen-text", T.listen_card_s);
+      var rover = $("#hero-fx") && listenButton("section-rover", T.listen_rover, T.listen_rover, "btn btn-ghost btn-sm listen-text", T.listen_rover_s);
+      var row2 = vis.querySelector(".hero-listens") || vis.appendChild(h("div", { class: "hero-listens" }));
+      fill(row2, [card, rover]);
+      [["section-card", "listen_card"], ["section-rover", "listen_rover"]].forEach(function (s) {
+        var b = row2.querySelector('[data-clip="' + s[0] + '"]');
+        if (b) sectionListens.push({ btn: b, text: s[1] });
+      });
     }
     labelListens();
     // a background tab keeps playing, as any audio player would; leaving the page stops it
@@ -2980,7 +2990,7 @@
     sectionListens.forEach(function (s) {
       var b = s.btn, title, label;
       if (s.heading) { title = s.heading.textContent; label = T.listen_section(title); b.title = T.listen; }
-      else { title = label = T[s.text]; var tx = b.querySelector(".listen-txt"); if (tx) tx.textContent = title; }
+      else { title = label = T[s.text]; var tx = b.querySelector(".listen-txt"); if (tx) tx.textContent = T[s.text + "_s"]; }
       b.setAttribute("data-title", title);
       b.setAttribute("aria-label", label);
     });
@@ -3045,12 +3055,12 @@
     img.hidden = !!f.video;
     vid.hidden = !f.video;
     if (f.video) {
-      vid.poster = f.src;
-      vid.src = f.video;
+      vid.poster = at(f.src);
+      vid.src = at(f.video);
       vid.setAttribute("aria-label", alt);
       if (!reduceMotion()) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
     } else {
-      img.src = f.src;
+      img.src = at(f.src);
       img.alt = alt;
     }
     el.querySelector(".figv-entry").textContent = fv.title;
@@ -3072,6 +3082,69 @@
     vid.load();
   }
 
+  /* ------------------------------ AFTERWARDS ------------------------------ */
+  /* What the page can do without at first is fetched once it works and the
+     browser has nothing better to do: the rover, then the narration's captions. */
+  function loadScript(src, then) {
+    var s = document.createElement("script");
+    s.src = at(src);
+    if (then) ["load", "error"].forEach(function (ev) { s.addEventListener(ev, then, { once: true }); });
+    document.body.appendChild(s);
+  }
+  function initLater() {
+    function go() { loadScript("assets/js/rover.js"); needNarration(); }
+    function idle() { if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 2500 }); else setTimeout(go, 300); }
+    if (document.readyState === "complete") idle(); else window.addEventListener("load", idle, { once: true });
+  }
+
+  /* ------------------------------- PRINT ---------------------------------- */
+  /* Printing the home page, or saving it as a PDF, gives a two-page CV rather
+     than a picture of the page: the contact details, the entries lane by lane
+     (the map's lanes) with the newest first, then the skills, in the language
+     on screen. It is built from data.js when the browser is about to print, so
+     it costs nothing until then and can't go out of date; styles.css "Print"
+     shows it in place of the page. An entry gets room by its `importance`:
+     5 its summary, links and two bullets (the first two, or those its `cv` names),
+     4 its summary, 3 one line.
+     Importance 1 and 2 and the "personal" lane stay on the page only. */
+  function renderCv() {
+    var p = DATA.profile || {}, old = $("#cv"), home = $('link[rel="canonical"]'), lanes = {};
+    if (old) old.remove();
+    function link(u, text) { return h("a", { href: u }, text || u.replace(/^(mailto:|https?:\/\/(www\.)?)/, "").replace(/\/$/, "")); }
+    function dots(parts) {   // "a · b · c", without the missing ones
+      return parts.filter(Boolean).reduce(function (out, x) { return out.concat(out.length ? [" · ", x] : [x]); }, []);
+    }
+    (DATA.timeline || []).slice().sort(byDateIt).forEach(function (it) {
+      var v = imp(it), lane = laneOf(it);
+      if (v < 3 || lane === "personal") return;
+      var urls = v < 5 ? [] : (it.links || []).map(function (l) { return l.url; }).filter(function (u) { return /^https?:/.test(u); });
+      var all = tf(it, "highlights") || [], bullets = v < 5 ? [] : (it.cv || [1, 2]).map(function (n) { return all[n - 1]; }).filter(Boolean);
+      (lanes[lane] = lanes[lane] || []).push(h("div", { class: "cv-item cv-item-" + v },
+        h("div", { class: "cv-top" },
+          h("div", {}, h("h3", {}, tf(it, "title")), " ",
+            h("p", {}, dots([tf(it, "org"), tf(it, "location")].concat(urls.map(function (u) { return link(u); }))))),
+          h("p", {}, dateRange(it))),
+        v > 3 && tf(it, "summary") ? h("p", {}, tf(it, "summary")) : null,
+        bullets.length ? h("ul", {}, bullets.map(function (x) { return h("li", {}, x); })) : null));
+    });
+    document.body.appendChild(h("div", { class: "cv", id: "cv" },
+      h("div", { class: "cv-head" },
+        h("div", {}, h("h1", {}, p.name || ""), h("p", { class: "cv-role" }, tf(p, "role") || "")),
+        h("div", {},
+          h("p", {}, dots([tf(p, "location"), p.phone && link("tel:" + p.phone.replace(/\s+/g, ""), p.phone)])),
+          h("p", {}, dots([p.email && link("mailto:" + p.email), home && link(home.href)])),
+          h("p", {}, dots([p.linkedin && link(p.linkedin), p.github && link(p.github)])))),
+      h("p", {}, [tf(p, "tagline"), tf(p, "summary")].filter(Boolean).join(" ")),
+      LANES.map(function (n) { return lanes[n] ? [h("h2", {}, T.lanes[n]), lanes[n]] : null; }),
+      h("h2", {}, T.skills_h),
+      (DATA.skills || []).map(function (g) { return h("p", { class: "cv-skill" }, h("b", {}, tf(g, "group")), " " + (tf(g, "items") || []).join(", ")); })));
+    document.documentElement.classList.add("has-cv");
+  }
+  window.addEventListener("beforeprint", renderCv);
+
+  /* Everything that reads content out of data.js, re-run on a language swap.
+     Anything rendered into a container here must also be in setLang()'s
+     list of containers to empty. */
   function renderAll() {
     renderHero();
     renderCard();
@@ -3099,10 +3172,14 @@
   initGridGlow();
   initTerm();
   initNarration();
-  initChrome();
-  // the page body was kept unpainted until now (html.app-pending in styles.css):
-  // it appears already rendered, with no static-to-interactive swap or layout shift
+  // what is below the first screen was left out until now (html.app-pending in
+  // styles.css): it appears already rendered, with no static-to-interactive swap or layout shift.
+  // Whatever measures the page comes after this line, so it is laid out only once
+  window.ecsApp = true;   // (index.html shows the static copy if this file never gets here)
   document.documentElement.classList.remove("app-pending");
+  settleMap();
+  initChrome();
+  if (window.ecsEarly && window.ecsEarly.isConnected) window.ecsEarly.click();   // tapped before this file was here (index.html)
 
   // #entry-… deep links: the cards don't exist when the browser first looks for
   // the anchor, so jump by hand, and again once web fonts have reflowed the page
@@ -3114,7 +3191,17 @@
   }
   openFromHash(true);
   settleOnEntry(location.hash.slice(1));
+  initLater();
   window.addEventListener("hashchange", function () { openFromHash(false); });
+  // the section links jump on their own (the browser scrolls): same need
+  document.addEventListener("click", function (ev) {
+    if (ev.target.closest && ev.target.closest('a[href^="#"]')) realHeights();
+  }, true);
+  // and so is a link to a section from another page: it's followed once this one has loaded
+  if (location.hash) {
+    document.documentElement.classList.add("is-jumping");
+    window.addEventListener("load", realHeights, { once: true });
+  }
 
   /* Web fonts and late layout keep shifting the page for a moment after load,
      so keep a deep-linked card pinned under the filter bar while the page
@@ -3123,6 +3210,8 @@
     var r = recordById[id];
     if (!r) return;
     var done = false, tries = 0;
+    holdUntil = Date.now() + 2500;
+    realHeights();
     function stop() { done = true; }
     ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (t) {
       window.addEventListener(t, stop, { once: true, passive: true });

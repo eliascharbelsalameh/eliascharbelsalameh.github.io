@@ -653,7 +653,7 @@
     var inner = box(hero.querySelector(".hero-inner")), right = inner ? inner.x + inner.w : W - 20;
     ctx.globalAlpha = 1; ctx.fillStyle = C.muted; ctx.textAlign = "right"; ctx.textBaseline = "alphabetic";
     ctx.font = "600 11px 'Roboto Mono', ui-monospace, monospace";
-    ctx.fillText(hud(), right, H - Math.max(9, Math.min(18, H * 0.02)));
+    ctx.fillText(hud(), right, H - Math.max(9, Math.min(18, H * 0.02)), right - 12);   // squeezed rather than cut on the narrowest phones
   }
   function rounded(x, y, w, h, r) {
     ctx.beginPath();

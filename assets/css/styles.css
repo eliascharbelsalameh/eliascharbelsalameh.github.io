@@ -11,20 +11,31 @@
 @font-face {
   font-family: "Roboto Mono";
   src: url("../fonts/roboto-mono-latin-wght.woff2") format("woff2");
-  font-weight: 100 700; font-style: normal; font-display: swap;
+  font-weight: 400 700; font-style: normal; font-display: swap;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
   font-family: "Roboto";
   src: url("../fonts/roboto-latin-wght.woff2") format("woff2");
-  font-weight: 100 900; font-style: normal; font-display: swap;
+  font-weight: 400 700; font-style: normal; font-display: swap;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Stand-ins while those two load: system fonts resized to the same
+   measurements, so few lines break differently and almost nothing moves when the
+   real ones arrive (Android has Roboto itself, and a mono of the same width). */
+@font-face { font-family: "Roboto Stand-in"; src: local("Arial"); size-adjust: 99.7%; ascent-override: 93.1%; descent-override: 24.5%; line-gap-override: 0%; }
+@font-face { font-family: "Roboto Stand-in"; src: local("Arial"); font-weight: 500; size-adjust: 102.5%; ascent-override: 90.5%; descent-override: 23.8%; line-gap-override: 0%; }
+@font-face { font-family: "Roboto Stand-in"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 600 700; size-adjust: 93.8%; ascent-override: 98.9%; descent-override: 26%; line-gap-override: 0%; }
+@font-face { font-family: "Mono Stand-in"; src: local("Consolas"); size-adjust: 109.15%; ascent-override: 96%; descent-override: 24.8%; line-gap-override: 0%; }
+@font-face { font-family: "Mono Stand-in"; src: local("Consolas Bold"), local("Consolas-Bold"); font-weight: 600 700; size-adjust: 109.15%; ascent-override: 96%; descent-override: 24.8%; line-gap-override: 0%; }
+@font-face { font-family: "Mono Stand-in Mac"; src: local("Menlo-Regular"), local("Menlo"); size-adjust: 99.68%; ascent-override: 105.1%; descent-override: 27.2%; line-gap-override: 0%; }
+@font-face { font-family: "Mono Stand-in Mac"; src: local("Menlo-Bold"), local("Menlo Bold"); font-weight: 600 700; size-adjust: 99.68%; ascent-override: 105.1%; descent-override: 27.2%; line-gap-override: 0%; }
+
 /* ----------------------------- Tokens / themes ---------------------------- */
 :root {
-  --font-body: "Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-  --font-mono: "Roboto Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-body: "Roboto", "Roboto Stand-in", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-mono: "Roboto Mono", "Mono Stand-in", "Mono Stand-in Mac", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
   /* type scale: every font-size on the page is one of these eight */
   --fs-micro: .75rem;                           /* 12px: counts, badges, axis labels */
@@ -108,7 +119,7 @@ html[data-theme="dark"] {
 /* ------------------------------- Base ------------------------------------- */
 *, *::before, *::after { box-sizing: border-box; }
 /* anchor jumps and keyboard focus land below the sticky header
-   (--header-h and --ctl-h are kept in sync by app.js) */
+   (app.js keeps this, the filter bar's top and --ctl-h in sync) */
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h, 61px) + 6px); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
@@ -218,7 +229,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.9; }
   background: var(--accent); transform-origin: 0 50%; opacity: 0; pointer-events: none;
   transition: transform .45s var(--ease-out), opacity .2s var(--ease);
 }
-@media (min-width: 981px) {
+@media (min-width: 61.3125em) {
   .site-nav.has-ink { position: relative; }
   .site-nav.has-ink a[aria-current="true"]::after { content: none; }
 }
@@ -246,7 +257,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.9; }
 .lang-toggle {
   display: grid; place-items: center; height: 38px; min-width: 38px; padding: 0 .7rem; border-radius: 999px; flex: none;
   background: var(--surface); border: 1.5px solid var(--border-strong); color: var(--text); cursor: pointer;
-  font-family: var(--font-mono); font-weight: 600; font-size: var(--fs-micro); letter-spacing: .03em;
+  font-family: var(--font-mono); font-weight: 600; font-size: var(--fs-micro); letter-spacing: .03em; text-decoration: none;
 }
 .lang-toggle:hover { background: var(--surface-2); }
 html[data-theme="dark"] .theme-toggle .icon-sun { display: none; }
@@ -370,13 +381,24 @@ html[data-theme="dark"] .pcard-sweep {
   mix-blend-mode: screen;
 }
 
-/* the reveal (app.js adds .is-revealing once per page load, after the intro if
-   it plays): the card turns face-up into place like one dealt from a pack,
-   the ratings fill, then a band of light runs across the finished card
-   (.is-gleaming), catching the navy bars and the photo. The turn ends exactly
-   on the resting transform, so the tilt takes over seamlessly. */
-.pcard.is-revealing { animation: pcard-reveal .9s var(--ease-out) var(--reveal-delay, 0ms) backwards; }
-.pcard.is-gleaming .pcard-sweep { animation: pcard-sweep .9s cubic-bezier(.4, 0, .2, 1) var(--gleam-delay, 0ms) both; }
+/* the reveal (html.deal, set in <head> before the first paint, so it waits for
+   no script; app.js takes the class off once it is over): the card turns
+   face-up into place like one dealt from a pack, the ratings fill, then a band
+   of light runs across the finished card, catching the navy bars and the
+   photo. The turn ends exactly on the resting transform, so the tilt takes
+   over seamlessly. */
+html.deal .pcard { animation: pcard-reveal .9s var(--ease-out) var(--deal, 0ms) backwards; }
+html.deal .pcard-sweep { animation: pcard-sweep .9s cubic-bezier(.4, 0, .2, 1) calc(var(--deal, 0ms) + 1.3s) backwards; }
+/* its numbers are the real ones from the first frame: they slide into place as the bars fill */
+html.deal .pcard-ovr-num, html.deal .pa-val { animation: num-in .5s var(--ease-out) calc(var(--deal, 0ms) + 320ms + var(--i, 0) * 70ms) backwards; }
+@keyframes num-in { from { opacity: 0; transform: translateY(.55em); } }
+html.deal-late { --deal: 420ms; }   /* after the intro: as the letters leave */
+/* on a phone the intro plays where the key figures go, on a small one where the buttons go: they come in once the letters have left */
+html.splash-out .hero-stats.sp-here, html.splash-out .hero-cta.sp-here { transition: opacity .35s var(--ease) .25s; }
+html.splash-on:not(.splash-out) .hero-stats.sp-here, html.splash-on:not(.splash-out) .hero-cta.sp-here { opacity: 0; }
+html.splash-on:not(.splash-out) .hero-cta.sp-here { visibility: hidden; }   /* no tap on a button nobody can see */
+/* while the intro plays the card waits, face down */
+html.splash-on:not(.splash-out) .pcard, html.splash-on:not(.splash-out) .pcard * { animation-play-state: paused !important; }
 @keyframes pcard-reveal {
   from { opacity: 0; transform: perspective(900px) translateY(22px) rotateX(12deg) rotateY(-86deg) scale(.9); }
   50%  { opacity: 1; }
@@ -453,14 +475,39 @@ html[data-theme="dark"] .pcard-sweep {
   position: absolute; inset: 0; background: var(--bar-on);
   transform-origin: left center; transform: scaleX(var(--f, 0));
 }
-.pcard.is-filling .pa-seg i {
+html.deal .pa-seg i {
   animation: pa-fill .3s var(--ease) both;
-  animation-delay: calc(var(--fill-delay, 200ms) + var(--i, 0) * 90ms + var(--k, 0) * 30ms);
+  animation-delay: calc(var(--deal, 0ms) + 320ms + var(--i, 0) * 70ms + var(--k, 0) * 24ms);
 }
 @keyframes pa-fill { from { transform: scaleX(0); } }
 .pcard-note {
   margin-top: .9rem; padding-top: .6rem; border-top: 1px dashed var(--border-strong);
   font-family: var(--font-mono); font-size: var(--fs-micro); line-height: 1.4; letter-spacing: .02em; color: var(--text-muted);
+}
+
+/* ---------------------------- Off the screen ------------------------------ */
+/* What is far from the screen costs nothing: the browser doesn't style, lay
+   out or paint it until it comes near (search in the page, keyboard focus and
+   printing still reach it). Until then each piece stands in at about its real
+   height, then at the height it last had. The clip margin leaves room for what
+   reaches past a piece's edge: shadows, focus rings, a card rising. Only the
+   projected card, which unfolds over its neighbours, is left out. */
+@supports (content-visibility: auto) and (overflow-clip-margin: 1px) {
+  .highlights-section, .map-frame, .tl-item:not(.is-peek), .skills-section, .site-footer {
+    content-visibility: auto; overflow-clip-margin: 90px;
+  }
+  html.is-jumping :is(.highlights-section, .map-frame, .tl-item, .skills-section, .site-footer) { content-visibility: visible; }   /* app.js realHeights */
+  .highlights-section { contain-intrinsic-block-size: auto 760px; }
+  .map-frame { contain-intrinsic-block-size: auto 347px; }
+  .tl-item { contain-intrinsic-block-size: auto 166px; }
+  .skills-section { contain-intrinsic-block-size: auto 960px; }
+  .site-footer { contain-intrinsic-block-size: auto 410px; }
+  @media (max-width: 560px) {
+    .highlights-section { contain-intrinsic-block-size: auto 530px; }
+    .tl-item { contain-intrinsic-block-size: auto 186px; }
+    .skills-section { contain-intrinsic-block-size: auto 1660px; }
+    .site-footer { contain-intrinsic-block-size: auto 595px; }
+  }
 }
 
 /* ------------------------------ Sections ---------------------------------- */
@@ -655,7 +702,7 @@ html[data-theme="dark"] .pcard-sweep {
 .by-date.view-list .tl-items { gap: 0; }
 
 .tl-item { position: relative; scroll-margin-top: calc(var(--ctl-h, 0px) + 6px); }
-.tl-item[hidden] { display: none; }
+.tl-item[hidden], .by-date.view-list .tl-item[hidden] { display: none; }   /* (the second outranks the date list's own display) */
 #timeline-list :is(a, button) { scroll-margin-top: calc(var(--ctl-h, 0px) + 10px); }
 .tl-marker { display: none; }
 
@@ -719,15 +766,18 @@ html[data-theme="dark"] .pcard-sweep {
 }
 @keyframes live-ping { from { opacity: .6; transform: scale(1); } 75%, to { opacity: 0; transform: scale(2.8); } }
 .tl-title { font-size: var(--fs-body); font-weight: 600; letter-spacing: -.02em; line-height: 1.35; margin: .3rem 0 .2rem; }
-/* inline, so it follows the last word when a title wraps */
+/* the last word and the star, together: they move to the next line as one, and only split if they are wider than the card */
+.tl-last { display: inline-block; max-width: 100%; }
 .tl-star { display: inline-block; margin-left: .4rem; vertical-align: -.1em; color: color-mix(in srgb, var(--star) var(--star-mix), var(--text)); white-space: nowrap; }
-.tl-org { color: var(--text); font-weight: 500; font-size: var(--fs-ui); }
+.tl-org { color: var(--text-muted); font-weight: 500; font-size: var(--fs-ui); }   /* grey, as on the Highlights tiles, so the result line under it stands out */
 /* long words ("Hyperdimensional", "pluridisciplinaire") break instead of spilling on phones */
 .tl-title, .tl-org, .tl-summary, .tl-highlights { overflow-wrap: break-word; }
-.tl-org .sep { color: var(--text-muted); font-weight: 400; }
-.tl-loc { color: var(--text-muted); font-weight: 400; }
+.tl-org .sep, .tl-loc { font-weight: 400; }
+/* the outcome in one line (data.js `result`), on the closed card too */
+.hl-sum.tl-key { color: var(--text); font-weight: 500; }
+.tl-key { margin: .3rem 0 0; font-size: var(--fs-ui); line-height: 1.45; color: var(--text); font-weight: 500; overflow-wrap: break-word; }
 
-/* level controls: "More" on every card, "Full details" inside the touch preview */
+/* level controls: "Details" on every card, "Full details" inside the touch preview */
 .tl-more, .tl-full {
   display: inline-flex; align-items: center; gap: .3rem; margin-top: .6rem; min-height: 28px;
   padding: .2rem .6rem .2rem .75rem; border-radius: 999px; cursor: pointer;
@@ -747,7 +797,7 @@ html[data-theme="dark"] .pcard-sweep {
 }
 .tl-full { display: none; margin-top: .8rem; }
 
-/* list view: one compact row per entry (dates | title + organisation | More) */
+/* list view: one compact row per entry (dates | title + organisation | Details) */
 .view-list .tl-card {
   display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; align-items: center;
   padding: .7rem 1rem .7rem 1.1rem;
@@ -983,6 +1033,7 @@ html[data-theme="dark"] .pcard-sweep {
   100%    { box-shadow: none; }
 }
 .empty-state { text-align: center; color: var(--text-muted); padding: 2.5rem 0; }
+#empty-skills:not([hidden]) { display: inline-block; }   /* not broken over two lines */
 .empty-state:not([hidden]) { animation: fade-in .3s var(--ease); }
 
 /* ------------------------------- Skills ----------------------------------- */
@@ -1001,6 +1052,7 @@ html[data-theme="dark"] .pcard-sweep {
 }
 .skill-group ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem; }
 .skill-group li {
+  display: flex; align-items: center;   /* beside a taller link (touch screens), the name stays in the middle of its box */
   font-size: var(--fs-ui); font-weight: 500; color: var(--text);
   background: var(--surface); border: 1px solid var(--border);
   padding: .3rem .6rem; border-radius: 6px;
@@ -1057,7 +1109,7 @@ html[data-theme="dark"] .pcard-sweep {
     }
   }
 }
-@media (max-width: 860px) {
+@media (max-width: 53.75em) {
   .page-home .footer-inner { grid-template-columns: minmax(0, 1fr); }
   .settle { max-width: 34rem; }
 }
@@ -1155,9 +1207,10 @@ html[data-theme="dark"] .pcard-sweep {
   .term[open]::backdrop { animation: fade-in .3s var(--ease); }
 }
 @keyframes term-open { from { opacity: 0; transform: translateY(14px) scale(.97); } }
-@media (max-width: 560px) {
+@media (max-width: 35em) {
   .term-out, .term-line { font-size: var(--fs-meta); }
-  .term-ps1 { display: none; }
+  .term-ps1 { position: absolute; }                   /* its hidden "Command" still names the input */
+  .term-ps1 [aria-hidden] { display: none; }
   .term-line::before { content: "$"; color: var(--t-ok); }
 }
 
@@ -1165,7 +1218,8 @@ html[data-theme="dark"] .pcard-sweep {
 /* moving between the home page and the blog cross-fades instead of flashing
    white (a cross-document view transition; browsers without them just load) */
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
+  /* (not in Safari, the one engine that knows -webkit-nbsp-mode: its WebKit sometimes crashed on the way back from the blog) */
+  @supports not (-webkit-nbsp-mode: space) { @view-transition { navigation: auto; } }
 }
 
 /* ----------------------------- Highlights --------------------------------- */
@@ -1207,7 +1261,7 @@ html[data-theme="dark"] .pcard-sweep {
 .hl-org { margin: 0; font-size: var(--fs-ui); font-weight: 500; color: var(--text-muted); }
 .hl-sum {
   margin: .25rem 0 0; font-size: var(--fs-ui); line-height: 1.5; color: var(--text-muted);
-  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden;
 }
 .hl-go {
   margin-top: auto; padding-top: .75rem;
@@ -1346,15 +1400,15 @@ html[data-theme="dark"] .pcard-sweep {
 @keyframes to-top-in { from { opacity: 0; transform: translateY(8px); } }
 
 /* --------------------- Before app.js / without JS ------------------------- */
-/* With JavaScript, the page body stays unpainted (but laid out) until app.js
-   has rendered it and removed html.app-pending, so the static copy in
-   index.html never visibly turns into the interactive page: no flash and no
-   layout shift. If app.js never gets there, the backstop shows the page
-   (with its static copy) after 3s anyway. */
-html.app-pending main, html.app-pending .site-footer { visibility: hidden; animation: app-backstop 0s linear 3s forwards; }
-@keyframes app-backstop { to { visibility: visible; } }
+/* With JavaScript, everything below the first screen is left out until app.js
+   has rendered it and removed html.app-pending, so its static copy in
+   index.html never visibly turns into the interactive page (no flash, no
+   layout shift) and costs a slow phone no layout. The first screen shows at
+   once: its copy is what app.js would draw. If app.js never gets there, a few
+   lines in index.html's <head> show the rest (with its static copy) anyway. */
+@media screen { html.app-pending main > :not(.hero), html.app-pending .site-footer { display: none; } }
 /* Without JavaScript: drop the controls that can't work, keep the content */
-html:not(.js) .controls, html:not(.js) .map, html:not(.js) .footer-js { display: none; }
+html:not(.js) .controls, html:not(.js) .map, html:not(.js) .footer-js, html:not(.js) .listen { display: none; }
 
 /* The static timeline (written by tools/build.mjs; replaced by app.js) */
 .tl-static-note { margin: 0 0 1rem; color: var(--text-muted); font-size: var(--fs-ui); }
@@ -1366,12 +1420,13 @@ html:not(.js) .controls, html:not(.js) .map, html:not(.js) .footer-js { display:
 .tl-static-item h4 { font-size: var(--fs-body); font-weight: 600; line-height: 1.35; }
 .tl-static-item p, .tl-static-item ul { margin: .35rem 0 0; font-size: var(--fs-ui); line-height: 1.55; }
 .tl-static-item ul { padding-left: 1.15rem; }
-.tl-static-meta { color: var(--text-muted); }
-.tl-static-meta span { font-family: var(--font-mono); font-size: var(--fs-meta); font-variant-numeric: tabular-nums; }
-.tl-static-tags { color: var(--text-muted); font-size: var(--fs-meta) !important; }
+.tl-static-when { color: var(--text-muted); }
+.tl-static-when span { font-family: var(--font-mono); font-size: var(--fs-meta); font-variant-numeric: tabular-nums; }
+.tl-static-keys { color: var(--text-muted); font-size: var(--fs-meta) !important; }
 
 /* small feed link (footer of every page) */
 .feed-link { white-space: nowrap; }
+.footer-note a { display: inline-block; padding: .3rem .15rem; }   /* room for a finger */
 .feed-link svg { display: inline-block; vertical-align: -2px; margin-right: .25rem; }
 
 /* ------------------------------- Grid paper ------------------------------- */
@@ -1404,7 +1459,8 @@ body::before {
    tied to the scroll position, so nothing plays on its own; where that
    isn't supported, or under reduced motion, the headings are simply there. */
 .page-home { counter-reset: sec; }
-.page-home .section-head h2, .page-home .footer-cta h2 { counter-increment: sec; position: relative; width: fit-content; max-width: 100%; }
+.page-home :is(.highlights-section, .timeline-section, .skills-section, .site-footer) { counter-increment: sec; }   /* (the sections, not their headings: content-visibility keeps a counter inside its section) */
+.page-home .section-head h2, .page-home .footer-cta h2 { position: relative; width: fit-content; max-width: 100%; }
 .page-home .section-head h2::before, .page-home .footer-cta h2::before {
   content: counter(sec, decimal-leading-zero);
   content: counter(sec, decimal-leading-zero) / "";
@@ -1465,11 +1521,11 @@ body::before {
       animation: card-rise linear backwards; animation-timeline: view(); animation-range: entry 0% entry 160px;
     }
     /* the grid's right-hand column lags a little: a row arrives as a pair, not a slab */
-    @media (min-width: 641px) {
+    @media (min-width: 40.0625em) {
       .view-grid .tl-item:nth-child(2n) .tl-card { animation-range: entry 36px entry 196px; }
     }
     /* (on phones the tiles are a sideways strip, which keeps them still) */
-    @media (min-width: 561px) {
+    @media (min-width: 35.0625em) {
       .hl-tile {
         transform-origin: 50% 100%;
         animation: card-rise linear backwards; animation-timeline: view(); animation-range: entry 0% entry 170px;
@@ -1516,8 +1572,8 @@ body::before {
 .listen-text .listen-dot { width: 22px; height: 22px; }
 .listen-text .listen-ico svg { width: 14px; height: 14px; }
 .hero-listens { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
-/* a section heading and its button, on one line */
-.section-title { display: flex; align-items: center; gap: .3rem .8rem; flex-wrap: wrap; }
+/* a section heading and its button, side by side even when the heading takes two lines */
+.section-title { display: flex; align-items: center; gap: .8rem; }
 .section-listen { width: 34px; height: 34px; }
 
 /* on a card: top right, in the category's colour; in the list view, its own column */
@@ -1527,7 +1583,7 @@ body::before {
 .view-list .tl-card.has-listen .tl-head { padding-right: 0; }
 .view-list .tl-listen { position: static; }
 /* narrow phones stack the list row (Responsive): the button goes back to the corner */
-@media (max-width: 400px) {
+@media (max-width: 25em) {
   .view-list .tl-card.has-listen { grid-template-columns: minmax(0, 1fr); }
   .view-list .tl-card.has-listen .tl-head { padding-right: 2.4rem; }
   .view-list .tl-listen { position: absolute; }
@@ -1566,10 +1622,10 @@ body::before {
 .np-top { display: flex; align-items: center; gap: .45rem; min-width: 0; font-family: var(--font-mono); font-size: var(--fs-micro); color: var(--text-muted); }
 .np-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; color: var(--text); }
 .np-voice { flex: none; }
-@media (max-width: 560px) { .np-by { display: none; } }
+@media (max-width: 35em) { .np-by { display: none; } }
 /* phones: the player takes the width of the screen, and the back-to-top
    button steps up above it while it's there */
-@media (max-width: 480px) {
+@media (max-width: 30em) {
   .np { --np-gap: .75rem; left: var(--np-gap); right: var(--np-gap); width: auto; }
   html.np-open .to-top { bottom: calc(.75rem + var(--np-h, 5.5rem) + .6rem); }
   .to-top { transition: bottom .25s var(--ease-out); }
@@ -1694,8 +1750,8 @@ body::before {
   .nav-ink { transition: opacity .2s; }
   .theme-toggle.is-turning svg { animation: none; }
   .tl-item.is-flash .tl-card { animation: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--cat) 60%, transparent); }
-  .pcard.is-filling .pa-seg i { animation: none; }
-  .pcard, .pcard.is-revealing, .pcard.is-gleaming .pcard-sweep { animation: none; transition: none; transform: none; }
+  html.deal .pa-seg i, html.deal .pa-val, html.deal .pcard-ovr-num, html.deal .pcard-sweep { animation: none; }
+  .pcard, html.deal .pcard { animation: none; transition: none; transform: none; }
   .map.is-pending .map-mark, .map.is-pending .map-mark.is-point { transform: none; }
   .map.is-drawing .map-mark { animation: none; }
   .brand-mark.is-landing { animation: none; }
@@ -1730,7 +1786,7 @@ body::before {
 
 /* ----------------------------- Responsive --------------------------------- */
 /* widest first */
-@media (max-width: 980px) {
+@media (max-width: 61.25em) {
   /* section links move into a drop-down behind the menu button (the French
      labels plus the Contact button don't fit on one line below ~980px) */
   .menu-toggle { display: grid; }
@@ -1746,11 +1802,12 @@ body::before {
   .site-nav a[aria-current="true"]::after { display: none; }
   .header-actions { margin-left: auto; gap: .4rem; }
 }
-@media (max-width: 860px) {
-  .hero-inner { grid-template-columns: minmax(0, 1fr); grid-template-areas: "text" "visual" "stats"; }
+@media (max-width: 53.75em) {
+  .hero-inner { grid-template-columns: minmax(0, 1fr); grid-template-areas: "text" "stats" "visual"; }   /* the figures first: proof before the self-rated card */
+  .hero:not(:has(~ *)) .hero-visual { display: none; }   /* they come after the card in the code: it waits until something follows the hero, so until all of them are here, or it would show in their place for a moment (:last-child can't tell: it never matches while its parent is still arriving) */
   .view-list .tl-head { grid-template-columns: 10.5rem minmax(0, 1fr); }
 }
-@media (max-width: 720px) {
+@media (max-width: 45em) {
   /* the name stays in the link's accessible name, just not on screen */
   .brand-name {
     position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden;
@@ -1760,15 +1817,18 @@ body::before {
   .controls { position: static; }
   .controls-meta { margin-left: 0; flex: 1 1 100%; justify-content: space-between; }
 }
-@media (max-width: 640px) {
+@media (max-width: 40em) {
   .view-grid .tl-items { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 560px) {
+@media (max-width: 35em) {
   /* keep the hero to about a screen and a half: tighter rhythm, smaller card */
-  .hero { padding: 1.5rem 0 1.75rem; }
+  .hero { padding: 1.5rem 0 2.4rem; }
   .hero-inner { row-gap: 1.5rem; }
   .hero-summary { margin-bottom: 1.1rem; }
+  .hero-cta { gap: .55rem .45rem; }                     /* e-mail and both profiles on one row, listen and the timeline on the next */
+  .hero-cta .btn { padding-inline: .7rem; gap: .35rem; }
   .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem 1rem; }
+  .hero-stats .stat-value { font-size: min(var(--fs-lead), 4.4vw); letter-spacing: -.03em; }   /* "NVIDIA Certified" on one line */
   .pcard { --cut: 14px; max-width: none; padding: 1rem 1rem .9rem; }
   .pcard::after { --cut: 13.4px; }
   .pcard-top { gap: .75rem; padding-bottom: .75rem; }
@@ -1776,15 +1836,21 @@ body::before {
   .pcard-ovr { padding-right: .75rem; }
   .pcard-photo { width: 4.25rem; }
   .pcard-attrs { margin-top: .75rem; gap: .55rem; }
-  .tl-title, .tl-org { hyphens: auto; }
+  @supports (hyphenate-limit-chars: 18) { .tl-title, .tl-org { hyphens: auto; hyphenate-limit-chars: 18; } }   /* only a word too long for a phone ("Telecommunications"): no "va-cataire" */
   .by-date.view-list .tl-item { grid-template-columns: 40px minmax(0, 1fr); }
   .by-date.view-list .tl-item::before { left: 19px; }
   .by-date.view-list .tl-marker { width: 38px; height: 38px; }
   .tl-marker svg { width: 17px; height: 17px; }
   .tl-card { padding: .9rem 1rem; }
+  /* the whole head opens a card: "Details" keeps its name for assistive tech but shows as its
+     chevron, under the listen button, so the result line takes the row it had */
+  .view-grid .tl-card { min-height: 6.6rem; }
+  .view-grid .tl-card .tl-head { padding-right: 2.4rem; }
+  .view-grid .tl-more { position: absolute; top: 3.3rem; right: .5rem; width: 40px; min-height: 40px; margin: 0; padding: 0; justify-content: center; background: var(--surface); }
+  .view-grid .tl-more-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .view-list .tl-card { padding: .7rem .8rem .7rem .9rem; column-gap: .6rem; }
   .view-list .tl-head { grid-template-columns: minmax(0, 1fr); }
-  .controls .search { flex-basis: 100%; }
+  .controls .search { flex-basis: 8rem; }
   .map { --map-label: 6.75rem; }
   /* six stacked tiles would push the timeline ~1600px down: make them a
      swipeable strip instead, bleeding to the screen edges, next tile peeking in */
@@ -1795,31 +1861,40 @@ body::before {
   }
   .hl-tile { scroll-snap-align: start; }
 }
-@media (max-width: 400px) {
-  /* list rows: More goes under the title so the title gets the full width */
+@media (max-width: 25em) {
+  /* list rows: Details goes under the title so the title gets the full width */
   .view-list .tl-card { grid-template-columns: minmax(0, 1fr); }
   .view-list .tl-more { justify-self: start; margin-top: .45rem; }
 }
-@media (max-width: 380px) {
+@media (max-width: 23.75em) {
+  .header-inner { gap: .7rem; }
   .header-actions { gap: .3rem; }
   .header-contact { padding-inline: .7rem; }
   .seg-btn { padding: 0 .6rem; }
+}
+@media (max-width: 22em) { .controls .search { flex-basis: 100%; } }   /* the search box needs the row */
+/* a phone held sideways: the header and the filter bar would keep half of the screen, so the bar scrolls with the page */
+@media (max-height: 30em) { .controls { position: static; } }
+/* text set much larger on a phone: the header's Contact is its icon (the name stays for assistive tech) */
+@media (max-width: 17em) {
+  .header-contact span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 
 /* ---------------------------- Intro splash -------------------------------- */
 /* The "ecs" intro (#splash in index.html), first visit of a browser session
    only. The inline script in <head> decides before first paint and adds
    html.splash-on; without that class (no JS, reduced motion, repeat visit,
-   crawlers) the splash keeps its [hidden] attribute and never shows.
-   Timeline, about 2.5s: outlines draw (0 to .8s), colour floods each letter
-   from below (.3 to 1s), the letters extrude into 3D (.95 to 1.45s), a light
-   sweeps across them (1.3 to 1.75s), then (script) the mark tilts away and
-   flies into the header's brand mark while the backdrop fades and the page
-   settles in behind it (1.75 to 2.5s). Ended early, it just fades. */
-/* the scrollbar's space stays reserved (html.js: home page only), so locking
-   the scroll and unlocking it never changes the page width */
+   crawlers) the splash keeps its [hidden] attribute and never shows. It has no
+   curtain: it plays where the player card will be, and the page can be read
+   and used from the first paint.
+   Timeline, about 1.6s: outlines draw, colour floods each letter from below, the
+   letters extrude into 3D, a light sweeps across them, then (script, at
+   1.05s) the mark tilts away and flies into the header's brand mark while
+   the player card is dealt into the place it leaves. */
+/* the scrollbar's space stays reserved (html.js: home page only): until app.js
+   has drawn what is below the first screen the page can be shorter than the
+   window, and a scrollbar coming in then would push everything sideways */
 html.js { scrollbar-gutter: stable; }
-html.splash-on { overflow: hidden; }
 html.splash-on .splash {
   /* letter face: lit from the top left; sides: the same blue, deep in shadow */
   --sp-face-hi: color-mix(in srgb, var(--accent) 52%, #ffffff);
@@ -1828,18 +1903,14 @@ html.splash-on .splash {
   --sp-side-lo: color-mix(in srgb, var(--accent) 18%, #050a18);
   --sp-floor: rgba(16, 28, 46, .30);
   --sp-glow: color-mix(in srgb, var(--accent) 9%, var(--bg));
-  position: fixed; inset: 0; z-index: 1000;
-  display: grid; place-items: center; align-content: center; gap: 1.4rem;
-  cursor: default; touch-action: none; user-select: none; -webkit-user-select: none;
+  position: absolute; z-index: 1000; pointer-events: none;   /* over the card's place (index.html sets it); the page stays usable */
+  display: grid; grid-template-rows: 100%; place-items: center;
   transition: opacity .42s var(--ease), visibility 0s linear .42s;
   /* backstop: even if every script stalls, the splash takes itself away */
   animation: sp-failsafe .3s linear 4.5s forwards;
 }
-/* the backdrop is its own layer, so it can fade while the mark flies over the page */
-.sp-bg {
-  position: absolute; inset: 0; z-index: -1;
-  background: radial-gradient(circle at 50% 46%, var(--sp-glow), var(--bg) min(46vmax, 560px)), var(--bg);
-}
+/* not before the script after the hero has put it in its place: the page can arrive in pieces */
+html.splash-on .splash:not(.sp-set) { display: none !important; }
 /* the header's mark waits, hidden, until the flying letters reach it */
 html.splash-on .brand-mark:not(.is-landing) { opacity: 0; }
 .brand-mark.is-landing { animation: mark-land .5s var(--ease-out) both; }
@@ -1855,25 +1926,25 @@ html[data-theme="dark"].splash-on .splash {
 @keyframes sp-failsafe { 99%, to { opacity: 0; visibility: hidden; pointer-events: none; } }
 .splash.is-leaving { opacity: 0; visibility: hidden; pointer-events: none; }
 
-.sp-art { width: min(64vw, 380px); height: auto; overflow: visible; stroke: none; }
+.sp-art { width: min(78%, 300px); height: auto; max-height: 100%; overflow: visible; stroke: none; }
 .splash.is-leaving .sp-art { transform: scale(1.05); transition: transform .42s var(--ease); }
 
 /* 1. outlines draw on, letter by letter (paths have pathLength="1") */
 .sp-line use {
   fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linejoin: round;
   stroke-dasharray: 1 1; stroke-dashoffset: 1;
-  animation: sp-draw .75s cubic-bezier(.5, 0, .3, 1) both, sp-rim .4s ease 1s both;
+  animation: sp-draw .45s cubic-bezier(.5, 0, .3, 1) both, sp-rim .24s ease .6s both;
 }
-.sp-line use:nth-child(2) { animation-delay: .09s, 1s; }
-.sp-line use:nth-child(3) { animation-delay: .18s, 1s; }
+.sp-line use:nth-child(2) { animation-delay: .05s, .6s; }
+.sp-line use:nth-child(3) { animation-delay: .11s, .6s; }
 @keyframes sp-draw { to { stroke-dashoffset: 0; } }
 @keyframes sp-rim { to { stroke-opacity: .35; } }
 
 /* 2. colour floods up through the letters, a liquid with a moving surface */
 .sp-stop-hi { stop-color: var(--sp-face-hi); }
 .sp-stop-lo { stop-color: var(--sp-face-lo); }
-.sp-rise { animation: sp-rise .7s cubic-bezier(.45, 0, .2, 1) .3s both; }
-.sp-wave { animation: sp-wave .9s linear .3s both; }
+.sp-rise { animation: sp-rise .42s cubic-bezier(.45, 0, .2, 1) .18s both; }
+.sp-wave { animation: sp-wave .54s linear .18s both; }
 @keyframes sp-rise { from { transform: translateY(128px); } to { transform: translateY(-16px); } }
 @keyframes sp-wave { from { transform: translateX(0); } to { transform: translateX(-120px); } }
 
@@ -1883,30 +1954,19 @@ html[data-theme="dark"].splash-on .splash {
   stroke: color-mix(in srgb, var(--sp-side-lo) calc(var(--i) * 9%), var(--sp-side-hi));
   stroke-width: 1.4; stroke-linejoin: round;
   transform: translate(calc(var(--i) * 1.05px), calc(var(--i) * 1.15px));
-  animation: sp-extrude .5s cubic-bezier(.2, .9, .3, 1.15) .95s both;
+  animation: sp-extrude .3s cubic-bezier(.2, .9, .3, 1.15) .57s both;
 }
 @keyframes sp-extrude { from { transform: translate(0, 0); opacity: 0; } 20% { opacity: 1; } }
-.sp-floor { fill: url(#sp-floor-grad); transform-origin: 172px 134px; animation: sp-floor .5s ease-out .95s both; }
+.sp-floor { fill: url(#sp-floor-grad); transform-origin: 172px 134px; animation: sp-floor .3s ease-out .57s both; }
 .sp-floor-in { stop-color: var(--sp-floor); }
 .sp-floor-out { stop-color: var(--sp-floor); stop-opacity: 0; }
 @keyframes sp-floor { from { opacity: 0; transform: scale(.6, .4); } }
 
 /* 4. a band of light sweeps across the finished faces */
-.sp-sheen { fill: url(#sp-sheen-grad); animation: sp-sheen .55s cubic-bezier(.4, 0, .2, 1) 1.3s both; }
+.sp-sheen { fill: url(#sp-sheen-grad); animation: sp-sheen .33s cubic-bezier(.4, 0, .2, 1) .78s both; }
 .sp-sheen-mid { stop-color: #ffffff; stop-opacity: .55; }
 .sp-sheen-edge { stop-color: #ffffff; stop-opacity: 0; }
 @keyframes sp-sheen { from { transform: translateX(-80px) skewX(-18deg); } to { transform: translateX(440px) skewX(-18deg); } }
-
-/* the name underneath; drawn as text, so it only appears once Roboto Mono is
-   ready (.has-font, set by the script) and never shows in a fallback font */
-.sp-name { opacity: 0; transform: translateY(6px); }
-.sp-name::before {
-  content: attr(data-text);
-  font-family: var(--font-mono); font-weight: 600; font-size: var(--fs-meta);
-  letter-spacing: .22em; text-transform: uppercase; color: var(--text-muted);
-}
-.splash.has-font .sp-name { animation: sp-name .5s var(--ease) 1.05s both; }
-@keyframes sp-name { to { opacity: 1; transform: none; } }
 
 /* reduced motion never gets the splash (the <head> script checks); if the
    setting changes while it plays, just show the finished mark */
@@ -1914,11 +1974,20 @@ html[data-theme="dark"].splash-on .splash {
   .splash *, .splash *::before { animation-duration: 1ms !important; animation-delay: 0s !important; }
 }
 
+/* ---------------------------- Forced colours ------------------------------ */
+/* Windows' contrast themes drop every background: say "selected" with the
+   system's own highlight, and draw the player card's frame and bars as lines */
+@media (forced-colors: active) {
+  [aria-pressed="true"], .tl-more[aria-expanded="true"] { forced-color-adjust: none; background: Highlight !important; color: HighlightText !important; }
+  [aria-pressed="true"] .count { color: inherit !important; background: none !important; }
+  .pcard, .pa-seg { outline: 1px solid; }
+  .pa-seg i { forced-color-adjust: none; background: Highlight; }
+}
+
 /* ------------------------------- Print ------------------------------------ */
+.cv { display: none; }
 @media print {
   .splash { display: none !important; }
-  html.splash-on { overflow: visible; }
-  html.app-pending main, html.app-pending .site-footer { visibility: visible; animation: none; }
   /* print in the light palette whatever theme is on screen */
   :root, html[data-theme] {
     --bg: #ffffff; --surface: #ffffff; --surface-2: #eef1f6;
@@ -1954,10 +2023,37 @@ html[data-theme="dark"].splash-on .splash {
   .tl-year, .tl-tier { break-after: avoid; }
   /* the player card keeps its frame and bars (backgrounds are usually off in print) */
   .pcard { filter: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .pcard.is-filling .pa-seg i { animation: none !important; }
+  html.deal .pa-seg i, html.deal .pa-val, html.deal .pcard-ovr-num { animation: none !important; }
   /* a filtered-down screen view shouldn't produce a filtered-down printout */
   .tl-item[hidden] { display: block !important; }
   .by-date.view-list .tl-item[hidden] { display: grid !important; }
   .tl-group[hidden] { display: block !important; }
   a { color: #000; }
+
+  /* The home page prints as a CV of two pages (app.js "PRINT" builds it when
+     the browser is about to print). The rules above are for what is left: the
+     blog, and browsers without JavaScript. */
+  .has-cv body > :not(.cv) { display: none !important; }
+  .skill-group li { animation: none !important; }          /* else blank unless scrolled into view */
+  html:not(.js) .page-home .footer-links { display: flex !important; }   /* the contact details */
+  @page cv { margin: 10mm 13mm; @bottom-right { content: counter(page) " / " counter(pages); font: 7.5pt "Roboto", sans-serif; color: #4b5563; } }
+  .cv { display: block; page: cv; color: #111827; font: 400 8.8pt/1.3 "Roboto", system-ui, sans-serif; }
+  .cv h1, .cv h2, .cv h3, .cv p, .cv ul { margin: 0; }
+  .cv a { color: inherit; text-decoration: none; }
+  .cv h1 { font: 700 18pt/1.1 "Roboto Mono", monospace; letter-spacing: -.03em; }
+  .cv-head { display: flex; justify-content: space-between; align-items: end; margin-bottom: 1.4mm; }
+  .cv-head div + div { text-align: right; }
+  .cv-role { font-size: 10.5pt; font-weight: 600; color: #1d4ed8; }
+  .cv h2 {
+    margin: 2.2mm 0 .9mm; border-bottom: .3mm solid #1b2a4a; break-after: avoid;
+    font: 700 9pt/1.36 "Roboto Mono", monospace; letter-spacing: .04em; text-transform: uppercase; color: #1b2a4a;
+  }
+  .cv-item { margin-bottom: 1mm; break-inside: avoid; }
+  .cv-item-3 { margin-bottom: .3mm; }
+  .cv-top { display: flex; justify-content: space-between; gap: 5mm; }   /* not a float: a PDF's text must keep each date with its entry */
+  .cv-top p { color: #374151; white-space: nowrap; }
+  .cv-top div p { white-space: normal; }
+  .cv h3 { font: 600 9.1pt/1.3 "Roboto", system-ui, sans-serif; letter-spacing: 0; }
+  .cv-item-3 h3, .cv-item-3 div p, .cv-item-4 h3, .cv-item-4 div p { display: inline; }
+  .cv ul { padding-left: 3.6mm; list-style: disc; }
 }
