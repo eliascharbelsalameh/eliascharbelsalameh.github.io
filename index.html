@@ -88,6 +88,8 @@
     document.addEventListener("click", function (ev) {
       var b = document.documentElement.classList.contains("app-pending") && ev.target.closest && ev.target.closest("#theme-toggle, #lang-toggle, #menu-toggle, .listen, a[href^='#'], a[href^='mailto:'], a[href^='tel:']");
       if (b) { ev.preventDefault(); ev.stopImmediatePropagation(); window.ecsEarly = b; }
+      // Safari lets a sound start only on a player that a tap has loaded: app.js uses this one
+      if (b && b.matches(".listen") && window.Audio && !window.ecsSound) { window.ecsSound = new Audio(); window.ecsSound.load(); }
     }, true);
   </script>
 

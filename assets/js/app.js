@@ -2787,7 +2787,12 @@
     });
   }
   function toggleListen(btn) {
-    if (!NARR) { needNarration(function () { if (btn.isConnected) toggleListen(btn); }); return; }
+    if (!NARR) {
+      // Safari lets a sound start only from the tap itself, or on a player a tap has loaded: so that happens now, with nothing in it yet
+      if (!np.audio) { np.audio = makeAudio(); np.audio.load(); }
+      needNarration(function () { if (btn.isConnected) toggleListen(btn); });
+      return;
+    }
     var key = btn.getAttribute("data-clip");
     if (np.key === key && np.lang === LANG && np.audio) {
       if (np.audio.paused || np.audio.ended) resumeListen(); else np.audio.pause();
@@ -2799,7 +2804,10 @@
     if (!np.audio || !np.key) return;
     if (np.audio.ended) np.audio.currentTime = 0;
     var p = np.audio.play();
-    if (p && p.catch) p.catch(function () { stopListen(); });
+    if (p && p.catch) p.catch(function (e) {
+      if (e.name === "AbortError") return;                           // paused, or another clip chosen, before this one had loaded
+      if (e.name === "NotAllowedError") syncListen(); else stopListen();   // not allowed without a tap: the player stays open, paused
+    });
   }
   function startListen(key, title, origin) {
     var clip = clipFor(key);
@@ -2826,7 +2834,7 @@
     if (had && back && document.contains(back) && back.offsetParent) back.focus();
   }
   function makeAudio() {
-    var a = new Audio();
+    var a = window.ecsSound || new Audio();   // (made in index.html when Listen was tapped before this file was here)
     a.preload = "auto";
     a.addEventListener("play", function () { syncListen(); loop(); });
     a.addEventListener("pause", syncListen);
