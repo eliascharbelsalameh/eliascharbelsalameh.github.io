@@ -41,6 +41,9 @@ node_modules/
 dist/
 build/
 
+# Python's compiled copies (they hold this computer's folder path)
+__pycache__/
+
 # Environment / secrets
 .env
 .env.*
