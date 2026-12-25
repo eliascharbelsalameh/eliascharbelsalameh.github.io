@@ -68,6 +68,10 @@
                             "assets/images/logos/usek.webp" or a list of two or
                             three for a joint lab (optional). Logos belong to
                             their organisations (see LICENSE).
+     cover        (string)  A picture for the band on top of a Key work card
+                            (importance 5), beside its logo(s), e.g.
+                            "assets/images/covers/slam.svg" or a photo
+                            (optional). No cover and no logo: no band.
      figures      (array)   Figures shown in the opened card, as thumbnails
                             that open full size (optional), each
                             { src:"assets/images/figures/…", caption:"…", alt:"…" }
@@ -221,6 +225,7 @@ window.PORTFOLIO = {
 
     /* ---- Current / 2026 ------------------------------------------- */
     {
+      cover: "assets/images/covers/nvidia-badge.webp",
       title: "NVIDIA-Certified Associate: AI Model & Application Development",
       title_fr: "NVIDIA-Certified Associate: AI Model & Application Development",   // official name, kept in English
       org: "NVIDIA",
@@ -314,6 +319,7 @@ window.PORTFOLIO = {
       tags_fr: ["Leadership", "Communauté", "Partenariats", "Événements"]
     }
     ,{
+      cover: "assets/images/covers/phd.svg",
       title: "CIFRE PhD: Mixed AI / Control for Embedded Automotive Algorithms",
       title_fr: "Doctorat CIFRE : approches hybrides IA / automatique pour l'embarqué automobile",
       org: "Stellantis / IMS Bordeaux",
@@ -376,6 +382,7 @@ window.PORTFOLIO = {
       tags_fr: ["IA embarquée", "Certifiabilité", "Automobile", "Efficacité énergétique", "Automatique"]
     }
     ,{
+      cover: "assets/images/covers/linear.svg",
       title: "Teaching Assistant (vacataire), Linear Systems Dynamics (TP)",
       title_fr: "Chargé de TP (vacataire), dynamique des systèmes linéaires",
       org: "Université de Bordeaux",
@@ -417,6 +424,7 @@ window.PORTFOLIO = {
       tags_fr: ["Judo", "Arts martiaux", "Discipline"]
     }
     ,{
+      cover: "assets/images/covers/acc.svg",
       title: "R&D Intern, Robotics & Intelligent Systems",
       title_fr: "Stagiaire R&D, robotique & systèmes intelligents",
       org: "OpenLab Stellantis–IMS–SANPSY",
@@ -476,6 +484,7 @@ window.PORTFOLIO = {
       tags_fr: ["Commande multi-agents", "Consensus", "Robotique coopérative"]
     },
     {
+      cover: "assets/images/covers/quad.svg",
       title: "Quadcopter Trajectory Tracking with Backstepping Control",
       title_fr: "Suivi de trajectoire d'un quadricoptère par commande backstepping",
       org: "UTC, Control of Autonomous Cooperative Robots",
@@ -541,6 +550,7 @@ window.PORTFOLIO = {
 
     /* ---- 2025 ------------------------------------------------------ */
     {
+      cover: "assets/images/covers/arm.svg",
       title: "M.Sc. · Complex Systems Eng.: Automation & Robotics of Intelligent Systems",
       title_fr: "M2 · Ingénierie des systèmes complexes : Automatique & Robotique des Systèmes Intelligents",
       org: "Université de Technologie de Compiègne (UTC)",
@@ -592,6 +602,8 @@ window.PORTFOLIO = {
       tags_fr: ["Calcul hyperdimensionnel", "Vision neuromorphique", "Vision évènementielle"]
     },
     {
+      cover: "assets/images/covers/scholarship.svg",
+      logo: "assets/images/logos/french-flag.svg",
       title: "FORSA: French Government Excellence Scholarship",
       title_fr: "FORSA : bourse d'excellence du gouvernement français",
       org: "French Government",
@@ -608,6 +620,7 @@ window.PORTFOLIO = {
       summary_fr: "Lauréat de la bourse d'excellence FORSA, attribuée sur sélection, pour des études supérieures en France."
     },
     {
+      cover: "assets/images/covers/wro.svg",
       title: "Head of Judges, World Robot Olympiad (WRO) Lebanon 2025",
       title_fr: "Responsable des juges, World Robot Olympiad (WRO) Liban 2025",
       org: "World Robot Olympiad Lebanon",
@@ -636,6 +649,7 @@ window.PORTFOLIO = {
       tags_fr: ["Arbitrage", "Direction d'événement", "Robotique"]
     },
     {
+      cover: "assets/images/covers/slam.svg",
       title: "Final Year Project: SLAM on Unitree AlienGo",
       title_fr: "Projet de fin d'études : SLAM sur Unitree AlienGo",
       org: "USEK, Robotics Department",
@@ -664,6 +678,7 @@ window.PORTFOLIO = {
       tags_fr: ["SLAM", "ROS1", "LiDAR 3D", "RealSense D435i", "Quadrupède"]
     },
     {
+      cover: "assets/images/covers/detect.svg",
       title: "Machine Learning & Computer Vision Intern",
       title_fr: "Stagiaire en apprentissage automatique & vision par ordinateur",
       org: "inmind.ai academy",
@@ -1212,6 +1227,7 @@ window.PORTFOLIO = {
 
     /* ---- 2021 ------------------------------------------------------ */
     {
+      cover: "assets/images/covers/circuit.svg",
       title: "B.E., Electrical & Electronics Engineering",
       title_fr: "Diplôme d'ingénieur, génie électrique & électronique",
       org: "Holy Spirit University of Kaslik (USEK)",
@@ -1259,13 +1275,13 @@ window.PORTFOLIO = {
       summary_fr: "Double baccalauréat AEFE en sciences générales : 16,23/20, mention très bien."
     },
 
-    /* ---- Personal / Athletics (dates below are PLACEHOLDERS: set the real ones) ---- */
+    /* ---- Personal / Athletics ---- */
     {
       title: "Back Squat: 166 kg (1-rep-max PR)",
       title_fr: "Squat arrière : 166 kg (record max sur 1 rép.)",
       org: "Strength training",
       org_fr: "Musculation",
-      start: "2023-11",            // PLACEHOLDER: set the real date
+      start: "2023-11",
       kind: "fitness",
       importance: 2,
       categories: ["personal"],
@@ -1279,7 +1295,7 @@ window.PORTFOLIO = {
       title_fr: "Squat arrière : 140 kg × 5",
       org: "Strength training",
       org_fr: "Musculation",
-      start: "2024-02",            // PLACEHOLDER: set the real date
+      start: "2024-02",
       kind: "fitness",
       importance: 1,
       categories: ["personal"],
@@ -1293,7 +1309,7 @@ window.PORTFOLIO = {
       title_fr: "Soulevé de terre : 180 kg (record max sur 1 rép.)",
       org: "Strength training",
       org_fr: "Musculation",
-      start: "2025-06",            // PLACEHOLDER: set the real date
+      start: "2025-06",
       kind: "fitness",
       importance: 1,
       categories: ["personal"],
@@ -1307,7 +1323,7 @@ window.PORTFOLIO = {
       title_fr: "Développé couché : 120 kg × 2",
       org: "Strength training",
       org_fr: "Musculation",
-      start: "2023-09",            // PLACEHOLDER: set the real date
+      start: "2023-09",
       kind: "fitness",
       importance: 1,
       categories: ["personal"],
@@ -1321,7 +1337,7 @@ window.PORTFOLIO = {
       title_fr: "Course de 8 km terminée",
       org: "Running",
       org_fr: "Course à pied",
-      start: "2021-11",            // PLACEHOLDER: set the real date
+      start: "2021-11",
       kind: "fitness",
       importance: 1,
       categories: ["personal"],

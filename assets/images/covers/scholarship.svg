@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 104" preserveAspectRatio="xMaxYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- A scholarship: a graduation cap, a diploma, a seal with a star -->
+  <g stroke="#56657d" stroke-width="1.6" fill="#fff">
+    <path d="M419 41V62C419 73 477 73 477 62V41"/><path d="M448 12L506 33L448 54L390 33Z"/>
+    <path d="M494 58H560C566 58 566 68 560 68H556V88H498C491 88 491 78 498 78H500V68C500 60 497 58 494 58Z" transform="translate(-6 3)"/><path d="M506 71H532M506 78H524" stroke-width="1.3" opacity=".7"/>
+  </g>
+  <path d="M448 33L399 41V62" stroke="#a16207" stroke-width="1.8"/><path d="M399 61L395 75H403Z" fill="#a16207" fill-opacity=".25" stroke="#a16207" stroke-width="1.6"/><circle cx="448" cy="33" r="2.4" fill="#a16207"/>
+  <path d="M541 73L537 93L548 87L559 93L555 73" fill="#fff" stroke="#a16207" stroke-width="1.7"/><circle cx="548" cy="63" r="14" fill="#fff" stroke="#a16207" stroke-width="2"/><polygon points="548.0 56.0 549.8 60.6 554.7 60.8 550.9 63.9 552.1 68.7 548.0 66.0 543.9 68.7 545.1 63.9 541.3 60.8 546.2 60.6" fill="#a16207"/>
+</svg>

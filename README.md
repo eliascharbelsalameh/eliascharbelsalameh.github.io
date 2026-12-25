@@ -625,6 +625,16 @@ hundred KB at most) and keep `src` as its still. The thumbnail then shows a play
 badge, and the viewer plays it muted and looping, with controls (under "reduce
 motion" it waits on the still until you press play).
 
+**Covers.** In the grid, sorted by importance, a Key work card opens on a band
+with its logo(s) and a small picture of the work: `cover` in `data.js`, a file in
+`assets/images/covers/`. A photo or badge (WebP, about 220 px tall) sits at the
+right; a drawing (SVG, 640×104, its subject right of the middle and clear of the
+last 90 units, where the listen button is) fills the band, and the dark theme
+turns its dark lines light. Draw it with thin lines: slate `#56657d`, white fills
+and the card's category colour. Each logo's size on the band is in `styles.css`
+(`.logo-plate`), so that a wide name and a square badge look equally big; a new
+one gets a default size. The Highlights tiles show the logos only.
+
 **Narration.** Every card, the introduction, the player card, the rover and
 each section has a listen button that reads it aloud in English or French, with
 captions whose words light up as they're said; one clip plays at a time, in a
@@ -685,7 +695,7 @@ portfolio/
 │   │   └── site.js         # theme toggle and grid light on the blog and 404 pages
 │   ├── audio/              # the narration clips, <key>.<lang>.mp3
 │   ├── fonts/              # Roboto + Roboto Mono (self-hosted) + LICENSE.txt
-│   └── images/             # entry images, profile.jpg, og-cover*.jpg, logos/, figures/
+│   └── images/             # entry images, profile.jpg, og-cover*.jpg, logos/, covers/, figures/
 ├── posts/                  # ← YOUR BLOG POSTS (Markdown)
 ├── blog/                   # generated: post pages, listing, feed.xml
 ├── fr/                     # generated: the French home page

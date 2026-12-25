@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 104" preserveAspectRatio="xMaxYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- At the board: the step response of a second-order system -->
+  <path d="M0 94H640" stroke="#56657d" stroke-width="1.2" opacity=".55"/>
+  <path d="M440 76L434 94M534 76L540 94" stroke="#56657d" stroke-width="1.6"/><rect x="428" y="9" width="118" height="67" rx="4" fill="#fff" stroke="#56657d" stroke-width="1.7"/>
+  <path d="M441 18V66H535" stroke="#56657d" stroke-width="1.3"/><path d="M441 38H533" stroke="#56657d" stroke-width="1.1" stroke-dasharray="4 5" opacity=".7"/><path d="M441.0 66.0L442.5 64.7L443.9 61.2L445.4 56.1L446.9 50.0L448.3 43.6L449.8 37.6L451.3 32.5L452.7 28.5L454.2 25.9L455.7 24.8L457.1 24.9L458.6 26.3L460.1 28.5L461.5 31.3L463.0 34.3L464.5 37.2L465.9 39.8L467.4 41.9L468.9 43.4L470.3 44.2L471.8 44.3L473.3 43.9L474.7 42.9L476.2 41.7L477.7 40.3L479.1 38.8L480.6 37.5L482.1 36.4L483.5 35.6L485.0 35.1L486.5 35.0L487.9 35.1L489.4 35.5L490.9 36.0L492.3 36.7L493.8 37.4L495.3 38.0L496.7 38.6L498.2 39.0L499.7 39.3L501.1 39.4L502.6 39.4L504.1 39.3L505.5 39.0L507.0 38.7L508.5 38.4L509.9 38.1L511.4 37.8L512.9 37.6L514.3 37.4L515.8 37.3L517.3 37.3L518.7 37.4L520.2 37.5L521.7 37.6L523.1 37.7L524.6 37.9L526.1 38.0L527.5 38.2L529.0 38.3" stroke="#0f766e" stroke-width="2.4"/>
+  <g transform="translate(392)" stroke="#56657d" stroke-width="1.6" fill="#fff">
+    <path d="M-10.5 60H10.500L11.5 93H3.500L0 70L-3.5 93H-11.500Z"/><path d="M-11 34C-11 31.5 -9 30.5 -7 30.500H7C9 30.5 11 31.5 11 34L11.5 61H-11.500Z"/><circle cy="19" r="8"/>
+    <path d="M-7 31V60M7 31V60" stroke="none"/><path d="M-8 17C-9 7 9 7 8 16C3 16 -2 14 -3 12C-4 15 -6 17 -8 17Z" fill="#56657d" fill-opacity=".25"/>
+    <path d="M10 35L19 43L27 33" fill="none"/><path d="M26 34L50 27" stroke="#0f766e" stroke-width="2"/><path d="M-10 35L-16 48L-10 56" fill="none"/>
+  </g>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 104" preserveAspectRatio="xMaxYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- A self-driving car: a lidar on its roof, radar front and back, a neural network and a control loop inside -->
+  <path d="M0 94H640" stroke="#56657d" stroke-width="1.2" opacity=".55"/>
+  <g transform="translate(-46)">
+  <path d="M399.4 78.3C396.2 73 396.2 64.6 398.7 57.5C403.6 54.9 413 54.1 423.5 53.3C435.1 42.8 448.7 35.2 466.6 34.6C483.4 34.1 498.1 36 508.6 42.3L529.5 54.9C547.4 56.6 565.3 60 575.8 65.9C581.8 69.4 583.5 73.4 581.8 78.3H564.2A18.1 18.1 0 0 0 528.1 78.3H453.3A18.1 18.1 0 0 0 417.2 78.3Z" fill="#fff" stroke="#56657d" stroke-width="1.7"/>
+  <circle cx="435.3" cy="80.6" r="13.4" fill="#fff" stroke="#56657d" stroke-width="1.5"/><circle cx="435.3" cy="80.6" r="4.6" stroke="#56657d" stroke-width="1.1"/><circle cx="546.1" cy="80.6" r="13.4" fill="#fff" stroke="#56657d" stroke-width="1.5"/><circle cx="546.1" cy="80.6" r="4.6" stroke="#56657d" stroke-width="1.1"/>
+  <path d="M455 47L479 42M455 47L479 52M455 47L479 62M455 47L479 72M455 57L479 42M455 57L479 52M455 57L479 62M455 57L479 72M455 67L479 42M455 67L479 52M455 67L479 62M455 67L479 72M479 42L503 52M479 42L503 62M479 52L503 52M479 52L503 62M479 62L503 52M479 62L503 62M479 72L503 52M479 72L503 62" stroke="#9333ea" stroke-width=".9" opacity=".55"/>
+  <g fill="#fff" stroke="#9333ea" stroke-width="1.6"><circle cx="455" cy="47" r="2.7"/><circle cx="455" cy="57" r="2.7"/><circle cx="455" cy="67" r="2.7"/><circle cx="479" cy="42" r="2.7"/><circle cx="479" cy="52" r="2.7"/><circle cx="479" cy="62" r="2.7"/><circle cx="479" cy="72" r="2.7"/><circle cx="503" cy="52" r="2.7"/><circle cx="503" cy="62" r="2.7"/></g>
+  <path d="M505.5 52L516 57M505.5 62L516 57" stroke="#9333ea" stroke-width=".9"/>
+  <rect x="517" y="48" width="18" height="18" rx="2.5" fill="#9333ea" fill-opacity=".14" stroke="#9333ea" stroke-width="1.8"/>
+  <rect x="476" y="27.5" width="16" height="7.5" rx="2" fill="#fff" stroke="#9333ea" stroke-width="1.8"/>
+  <g stroke="#9333ea" stroke-width="1.6"><path d="M590.1 64.2A10 10 0 0 1 590.1 75.8M389.9 64.2A10 10 0 0 0 389.9 75.8" opacity="1"/><path d="M597.5 59.0A19 19 0 0 1 597.5 81.0M382.5 59.0A19 19 0 0 0 382.5 81.0" opacity="0.7"/><path d="M604.8 53.7A28 28 0 0 1 604.8 86.3M375.2 53.7A28 28 0 0 0 375.2 86.3" opacity="0.4"/><path d="M472 26A16 16 0 0 1 496 26" opacity="0.9"/><path d="M463 21A27 27 0 0 1 505 21" opacity="0.5"/></g>
+  </g>
+</svg>

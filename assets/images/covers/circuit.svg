@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 104" preserveAspectRatio="xMaxYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- An op-amp circuit: a small sine goes in, a larger one comes out -->
+  <g transform="translate(-30)">
+  <path d="M388 50L396 50L398.5 45.4L403.5 54.6L408.5 45.4L413.5 54.6L418.5 45.4L423.5 54.6L426 50L444 50M432 50V20L446 20L448.5 15.4L453.5 24.6L458.5 15.4L463.5 24.6L468.5 15.4L473.5 24.6L476 20L506 20V60" stroke="#56657d" stroke-width="1.6"/>
+  <path d="M444 70H432V88M424 88H440M427 91.5H437M430 95H434" stroke="#56657d" stroke-width="1.6"/>
+  <path d="M490 60H524" stroke="#56657d" stroke-width="1.6"/>
+  <path d="M444 36L490 60L444 84Z" fill="#fff" stroke="#0f766e" stroke-width="2"/>
+  <path d="M449 50H456M449 70H456M452.5 66.5V73.5" stroke="#0f766e" stroke-width="1.5"/>
+  <g fill="#56657d"><circle cx="432" cy="50" r="2.4"/><circle cx="506" cy="60" r="2.4"/></g>
+  <g fill="#fff" stroke="#56657d" stroke-width="1.5"><circle cx="385" cy="50" r="2.8"/><circle cx="527" cy="60" r="2.8"/></g>
+  <path d="M326 50H374" stroke="#56657d" stroke-width="1" opacity=".5"/><path d="M328 50C329.8 45.8 331.7 42 333.5 42 335.3 42 337.2 45.8 339 50 340.8 54.2 342.7 58 344.5 58 346.3 58 348.2 54.2 350 50 351.8 45.8 353.7 42 355.5 42 357.3 42 359.2 45.8 361 50 362.8 54.2 364.7 58 366.5 58 368.3 58 370.2 54.2 372 50" stroke="#56657d" stroke-width="1.6"/>
+  <path d="M536 60H584" stroke="#56657d" stroke-width="1" opacity=".5"/><path d="M538 60C539.8 72.6 541.7 84 543.5 84 545.3 84 547.2 72.6 549 60 550.8 47.4 552.7 36 554.5 36 556.3 36 558.2 47.4 560 60 561.8 72.6 563.7 84 565.5 84 567.3 84 569.2 72.6 571 60 572.8 47.4 574.7 36 576.5 36 578.3 36 580.2 47.4 582 60" stroke="#0f766e" stroke-width="2.2"/>
+</g>
+</svg>

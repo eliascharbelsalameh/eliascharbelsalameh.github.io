@@ -500,11 +500,13 @@ html.deal .pa-seg i {
   .highlights-section { contain-intrinsic-block-size: auto 760px; }
   .map-frame { contain-intrinsic-block-size: auto 347px; }
   .tl-item { contain-intrinsic-block-size: auto 166px; }
+  .by-importance.view-grid .has-cover { contain-intrinsic-block-size: auto 250px; }
   .skills-section { contain-intrinsic-block-size: auto 960px; }
   .site-footer { contain-intrinsic-block-size: auto 410px; }
   @media (max-width: 560px) {
     .highlights-section { contain-intrinsic-block-size: auto 530px; }
     .tl-item { contain-intrinsic-block-size: auto 186px; }
+    .by-importance.view-grid .has-cover { contain-intrinsic-block-size: auto 285px; }
     .skills-section { contain-intrinsic-block-size: auto 1660px; }
     .site-footer { contain-intrinsic-block-size: auto 595px; }
   }
@@ -1703,6 +1705,68 @@ body::before {
   .tl-fig:nth-child(2) { --i: 1; } .tl-fig:nth-child(3) { --i: 2; } .tl-fig:nth-child(4) { --i: 3; }
 }
 @keyframes media-in { from { opacity: 0; transform: translateY(8px) scale(.97); } }
+
+/* --------------------------------- Covers --------------------------------- */
+/* A Key work card opens on a band with its logo(s) and a picture of the work
+   (app.js buildCover): in the grid, in importance order, on screen. The band
+   carries the listen button and "Details" moves up beside the dates, so the
+   text has the card's whole width. */
+.tl-cover { display: none; }
+@media screen {
+  .by-importance.view-grid .has-cover { --cover: 6rem; --in: 1.15rem; }
+  .by-importance.view-grid .has-cover .tl-cover {
+    position: absolute; inset: 0 0 auto; height: var(--cover); overflow: hidden; display: block;
+    border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0; border-bottom: 1px solid var(--border);
+    background:
+      radial-gradient(circle at 10px 10px, var(--grid-dot) 1px, transparent 1.6px) 0 0 / 16px 16px,
+      color-mix(in srgb, var(--cat) 7%, var(--surface));
+  }
+  .tl-cover > img { position: absolute; right: 4.2rem; bottom: 8px; height: calc(100% - 16px); width: auto; }   /* a badge, a photo */
+  .tl-cover.is-drawing > img { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 100%; }
+  [data-theme="dark"] .tl-cover.is-drawing > img { filter: invert(.88) hue-rotate(180deg) brightness(1.2); }   /* the same lines, light on dark */
+  .tl-cover .logo-plate { position: absolute; top: .75rem; left: var(--in); }
+  .by-importance.view-grid .has-cover .tl-card { padding-top: calc(var(--cover) + .8rem); }
+  .by-importance.view-grid .has-cover .tl-card .tl-head { padding-right: 0; }
+  .by-importance.view-grid .has-cover .tl-date { padding-right: 5.9rem; }
+  .by-importance.view-grid .has-cover .tl-logos { display: none; }   /* they are on the band */
+  .by-importance.view-grid .has-cover .tl-more { position: absolute; top: calc(var(--cover) + .55rem); right: .75rem; min-height: 30px; margin: 0; }
+  @media (pointer: coarse) { .by-importance.view-grid .has-cover .tl-more::before { content: ""; position: absolute; inset: -7px; } }   /* 44px to the finger */
+  .by-importance.view-grid .has-cover.is-peek:not(.peek-up) .tl-cover { box-shadow: inset 0 2px var(--cat); }   /* the colour bar goes on over it */
+  /* narrower cards: a smaller drawing, clear of the logos */
+  @media (max-width: 61em) {
+    .tl-cover .logo-plate { --k: .86; height: 33px; gap: 9px; padding: 0 8px; }
+    .tl-cover.is-drawing > img { top: auto; height: 76%; }
+  }
+  @media (max-width: 35em) {
+    .by-importance.view-grid .has-cover { --cover: 5.5rem; --in: .75rem; }
+    .tl-cover .logo-plate { top: .6rem; }
+    .by-importance.view-grid .has-cover .tl-date { padding-right: 2.4rem; }
+    /* "Details" is a chevron here */
+    .by-importance.view-grid .has-cover .tl-more { top: calc(var(--cover) + .4rem); right: .75rem; width: 32px; min-height: 32px; }
+  }
+}
+/* logos on white, which they are drawn for, each at the size that weighs the same to the eye */
+.logo-plate {
+  display: inline-flex; align-items: center; gap: 11px; height: 38px; padding: 0 10px;
+  background: #fff; border: 1px solid var(--border); border-radius: 8px;
+}
+.logo-plate img { width: calc(var(--w, 42) * var(--k, 1) * 1px); height: calc(var(--h, 28) * var(--k, 1) * 1px); object-fit: contain; }
+.logo-plate [src*="/stellantis"] { --w: 104; --h: 22; }
+.logo-plate [src*="/ims-"] { --w: 35; --h: 29; }
+.logo-plate [src*="/sanpsy"] { --w: 39; --h: 29; }
+.logo-plate [src*="/nvidia"] { --w: 99; --h: 19; }
+.logo-plate [src*="/universite-de-bordeaux"] { --w: 91; --h: 27; }
+.logo-plate [src*="/utc"] { --w: 79; --h: 28; }
+.logo-plate [src*="/wro"] { --w: 98; --h: 26; }
+.logo-plate [src*="/usek"] { --w: 44; --h: 29; }
+.logo-plate [src*="/inmind"] { --w: 26; --h: 26; }
+/* on a Highlights tile: small, in the free end of its last row */
+.hl-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: .5rem; margin-top: auto; padding-top: .6rem; }
+.hl-foot .hl-go { padding-top: 0; white-space: nowrap; }
+/* (as many as fit: the others wrap to a second row, which is cut off) */
+.hl-foot .logo-plate { --k: .74; flex-wrap: wrap; justify-content: flex-end; align-content: flex-start; gap: 9px 7px; min-width: 0; height: 22px; padding: 0; overflow: hidden; background: none; border: 0; border-radius: 0; mix-blend-mode: multiply; }
+.hl-foot .logo-plate img { height: 22px; }
+[data-theme="dark"] .hl-foot .logo-plate { --k: .7; gap: 9px 6px; justify-content: center; height: 28px; margin-bottom: -4px; padding: 3px 7px; background: #fff; border-radius: 6px; mix-blend-mode: normal; }
 
 /* the figure viewer (app.js openFigure): a modal dialog, the figure on white */
 .figv {

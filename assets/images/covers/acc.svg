@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 104" preserveAspectRatio="xMaxYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- A car keeping its distance: its radar, the positions its controller predicts, the gap -->
+  <path d="M0 92H640" stroke="#56657d" stroke-width="1.2" opacity=".55"/>
+  <path d="M12 97H640" stroke="#56657d" stroke-width="1.2" opacity=".35" stroke-dasharray="14 12"/>
+  <path d="M493 84C492.2 80 492 75 493 71.5L496.2 63C497 61 498.6 60.2 501 60C510 59.1 524 59 532 60.2C538 61.2 544 66.4 548.5 71C557 71.6 565.5 73 569.6 76C572 78 572.6 81 572 84H564.8A9 9 0 0 0 546.8 84H517.8A9 9 0 0 0 499.8 84Z" fill="#fff" stroke="#56657d" stroke-width="1.6"/>
+  <path d="M498.6 70.5L501 63.6C501.4 62.8 502 62.6 503 62.6H512V70.5ZM515 62.5H528.5V70.5H515ZM531.5 62.6C536 63.2 540 66.6 543.6 70.5H531.5Z" stroke="#56657d" stroke-width="1.1" opacity=".7"/>
+  <circle cx="508.8" cy="85" r="7" fill="#fff" stroke="#56657d" stroke-width="1.5"/><circle cx="508.8" cy="85" r="2.4" stroke="#56657d" stroke-width="1.1"/><circle cx="555.8" cy="85" r="7" fill="#fff" stroke="#56657d" stroke-width="1.5"/><circle cx="555.8" cy="85" r="2.4" stroke="#56657d" stroke-width="1.1"/>
+  <path d="M265.5 84.5C264 82 264 78 265.2 74.6C267.5 73.4 272 73 277 72.6C282.5 67.6 289 64 297.5 63.7C305.5 63.5 312.5 64.4 317.5 67.4L327.5 73.4C336 74.2 344.5 75.8 349.5 78.6C352.4 80.3 353.2 82.2 352.4 84.5H344A8.6 8.6 0 0 0 326.8 84.5H291.2A8.6 8.6 0 0 0 274 84.5Z" fill="#fff" stroke="#9333ea" stroke-width="2"/>
+  <path d="M284 72.8C287.5 69.4 291.5 67 297.5 66.8H303.5V73.1ZM306.5 66.8C311 66.9 314 67.8 316.5 69.4L322.3 73.3L306.5 73.2Z" stroke="#9333ea" stroke-width="1.1" opacity=".75"/>
+  <circle cx="282.6" cy="85.6" r="6.4" fill="#fff" stroke="#9333ea" stroke-width="1.8"/><circle cx="282.6" cy="85.6" r="2.2" stroke="#9333ea" stroke-width="1.1"/><circle cx="335.4" cy="85.6" r="6.4" fill="#fff" stroke="#9333ea" stroke-width="1.8"/><circle cx="335.4" cy="85.6" r="2.2" stroke="#9333ea" stroke-width="1.1"/>
+  <path d="M357 72a10 10 0 0 1 0 11M361 68a17 17 0 0 1 0 19" stroke="#9333ea" stroke-width="1.5"/>
+  <g fill="#9333ea"><circle cx="370" cy="77.5" r="2.6"/><circle cx="393" cy="77.5" r="2.5"/><circle cx="413" cy="77.5" r="2.4"/><circle cx="430" cy="77.5" r="2.2"/><circle cx="444" cy="77.5" r="2.1"/><circle cx="455" cy="77.5" r="2"/><circle cx="464" cy="77.5" r="1.9"/></g>
+  <path d="M353 62V50M492.4 68V50" stroke="#56657d" stroke-width="1" opacity=".6"/>
+  <path d="M355 55H490M359 52l-4.500 3l4.500 3M486 52l4.500 3l-4.500 3" stroke="#56657d" stroke-width="1.1"/>
+</svg>

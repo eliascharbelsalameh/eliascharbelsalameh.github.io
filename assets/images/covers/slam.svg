@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 104" preserveAspectRatio="xMaxYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- A four-legged robot, its lidar rays, and the map they draw -->
+  <path d="M0 94H640" stroke="#56657d" stroke-width="1.2" opacity=".55"/>
+  <g transform="translate(-26)">
+  <path d="M474 40L578 14M474 40L578 27M474 40L578 40M474 40L578 53M474 40L578 66M474 40L552 78M474 40L338 20M474 40L338 36M474 40L338 52M474 40L338 68M474 40L366 74" stroke="#9333ea" stroke-width=".9" opacity=".45"/>
+  <path d="M338 94V12M354 94V74H378V94" stroke="#56657d" stroke-width="1.5"/>
+  <path d="M578 94V8M540 94V78H564V94" stroke="#56657d" stroke-width="1.3" stroke-dasharray="0 4.5" opacity=".9"/>
+  <g fill="#9333ea"><circle cx="578" cy="14" r="2.3"/><circle cx="578" cy="27" r="2.3"/><circle cx="578" cy="40" r="2.3"/><circle cx="578" cy="53" r="2.3"/><circle cx="578" cy="66" r="2.3"/><circle cx="552" cy="78" r="2.3"/><circle cx="338" cy="20" r="2.3"/><circle cx="338" cy="36" r="2.3"/><circle cx="338" cy="52" r="2.3"/><circle cx="338" cy="68" r="2.3"/><circle cx="366" cy="74" r="2.3"/></g>
+  <path d="M438 66L431 80L439 93M494 66L487 80L495 93" stroke="#56657d" stroke-width="3.4" opacity=".45"/>
+  <path d="M430 52H500C503 52 505 54 505 57V63C505 66 503 68 500 68H430C427 68 425 66 425 63V57C425 54 427 52 430 52Z" fill="#fff" stroke="#56657d" stroke-width="1.7"/>
+  <path d="M505 54H514C516 54 517.5 55.5 517.5 57.5V61C517.5 63 516 64 514 64H505" fill="#fff" stroke="#56657d" stroke-width="1.7"/>
+  <path d="M446 66L437 80L445 93M486 66L477 80L490 93" stroke="#56657d" stroke-width="5.6"/>
+  <path d="M446 66L437 80L445 93M486 66L477 80L490 93" stroke="#fff" stroke-width="2.6"/>
+  <path d="M466 52V46H482V52M464 46V38.5C464 37 465 36 466.5 36H481.5C483 36 484 37 484 38.5V46Z" fill="#fff" stroke="#9333ea" stroke-width="1.8"/>
+</g>
+</svg>
