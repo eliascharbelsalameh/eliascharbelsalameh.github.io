@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 104" preserveAspectRatio="xMaxYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Young professionals of one region, linked across the globe -->
+  <circle cx="442" cy="52" r="40" stroke="#56657d" stroke-width="1.6" fill="#fff"/>
+  <path d="M402 52H482M408 32H476M408 72H476M442 12V92" stroke="#56657d" stroke-width="1.1"/>
+  <ellipse cx="442" cy="52" rx="19" ry="40" stroke="#56657d" stroke-width="1.1"/>
+  <path d="M391 32Q410 4 468 17M492 41Q512 62 478 75M458 80Q424 90 394 65" stroke="#ea580c" stroke-width="1.6" stroke-dasharray="3 4"/>
+  <path d="M376 59C376 45 396 45 396 59Z" stroke="#ea580c" stroke-width="1.8" fill="#fff"/><circle cx="386" cy="40" r="6" stroke="#ea580c" stroke-width="1.8" fill="#fff"/>
+  <path d="M472 36C472 22 492 22 492 36Z" stroke="#ea580c" stroke-width="1.8" fill="#fff"/><circle cx="482" cy="17" r="6" stroke="#ea580c" stroke-width="1.8" fill="#fff"/>
+  <path d="M487 74C487 60 507 60 507 74Z" stroke="#ea580c" stroke-width="1.8" fill="#fff"/><circle cx="497" cy="55" r="6" stroke="#ea580c" stroke-width="1.8" fill="#fff"/>
+  <path d="M388 87C388 73 408 73 408 87Z" stroke="#ea580c" stroke-width="1.8" fill="#fff"/><circle cx="398" cy="68" r="6" stroke="#ea580c" stroke-width="1.8" fill="#fff"/>
+  <path d="M456 87C456 73 476 73 476 87Z" stroke="#ea580c" stroke-width="1.8" fill="#fff"/><circle cx="466" cy="68" r="6" stroke="#ea580c" stroke-width="1.8" fill="#fff"/>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 104" preserveAspectRatio="xMaxYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- A judo jacket with its belt tied, on the mat -->
+  <path d="M350 92H540" stroke="#56657d" stroke-width="1.2" opacity=".55"/>
+  <path d="M426 14L404 20L374 46L385 60L410 42L409 89H481L480 42L505 60L516 46L486 20L464 14Q445 18 426 14Z" stroke="#56657d" stroke-width="1.8" fill="#fff"/>
+  <path d="M426 14Q445 18 464 14L462 21Q445 26 428 21Z" stroke="#56657d" stroke-width="1.5" fill="#fff"/>
+  <path d="M426 14L436 19L468 58H457Z" stroke="#56657d" stroke-width="1.5" fill="#fff"/>
+  <path d="M464 14L454 19L422 58H433Z" stroke="#56657d" stroke-width="1.5" fill="#fff"/>
+  <path d="M418 89V74M472 89V74" stroke="#56657d" stroke-width="1.5"/>
+  <path d="M380 53L391 40M510 53L499 40" stroke="#56657d" stroke-width="1.3"/>
+  <rect x="408" y="58" width="74" height="10" rx="2" stroke="#db2777" stroke-width="2" fill="#db2777" fill-opacity=".9"/>
+  <path d="M441 67L430 87L439 90L448 69M449 67L461 85L469 80L456 65" stroke="#db2777" stroke-width="1.8" fill="#fff"/>
+  <rect x="438" y="56" width="15" height="14" rx="4" stroke="#db2777" stroke-width="2" fill="#fff"/>
+  <path d="M440 60L451 67" stroke="#db2777" stroke-width="1.6"/>
+</svg>

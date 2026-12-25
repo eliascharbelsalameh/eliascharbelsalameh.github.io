@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 104" preserveAspectRatio="xMaxYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- A deadlift locked out: standing straight, the bar hanging from straight arms -->
+  <path d="M372 92H512" stroke="#56657d" stroke-width="1.2" opacity=".55"/>
+  <path d="M438 52L436 71L435 87" stroke="#56657d" stroke-width="10"/><path d="M438 52L436 71L435 87" stroke="#fff" stroke-width="7"/>
+  <path d="M450 52L452 71L453 87" stroke="#56657d" stroke-width="10"/><path d="M450 52L452 71L453 87" stroke="#fff" stroke-width="7"/>
+  <path d="M431 89.500H437M451 89.500H457" stroke="#56657d" stroke-width="4.2"/>
+  <path d="M432 29L456 29L450 55L438 55Z" stroke="#56657d" stroke-width="1.6" fill="#fff"/>
+  <path d="M389 61H499" stroke="#56657d" stroke-width="2.6"/><rect x="399" y="44.0" width="8" height="34" rx="2" stroke="#db2777" stroke-width="1.9" fill="#fff"/><rect x="399" y="44.0" width="8" height="34" rx="2" stroke="#db2777" stroke-width="0" fill="#db2777" fill-opacity=".22"/><rect x="392" y="49.0" width="6" height="24" rx="2" stroke="#db2777" stroke-width="1.9" fill="#fff"/><rect x="392" y="49.0" width="6" height="24" rx="2" stroke="#db2777" stroke-width="0" fill="#db2777" fill-opacity=".22"/><rect x="481" y="44.0" width="8" height="34" rx="2" stroke="#db2777" stroke-width="1.9" fill="#fff"/><rect x="481" y="44.0" width="8" height="34" rx="2" stroke="#db2777" stroke-width="0" fill="#db2777" fill-opacity=".22"/><rect x="490" y="49.0" width="6" height="24" rx="2" stroke="#db2777" stroke-width="1.9" fill="#fff"/><rect x="490" y="49.0" width="6" height="24" rx="2" stroke="#db2777" stroke-width="0" fill="#db2777" fill-opacity=".22"/>
+  <path d="M433 32L429 47L428 61" stroke="#56657d" stroke-width="8"/><path d="M433 32L429 47L428 61" stroke="#fff" stroke-width="5"/>
+  <path d="M455 32L459 47L460 61" stroke="#56657d" stroke-width="8"/><path d="M455 32L459 47L460 61" stroke="#fff" stroke-width="5"/>
+  <circle cx="428" cy="61" r="3.6" stroke="#56657d" stroke-width="1.6" fill="#fff"/>
+  <circle cx="460" cy="61" r="3.6" stroke="#56657d" stroke-width="1.6" fill="#fff"/>
+  <circle cx="444" cy="18" r="6.5" stroke="#56657d" stroke-width="1.6" fill="#fff"/>
+</svg>

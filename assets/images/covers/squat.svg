@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 104" preserveAspectRatio="xMaxYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- A back squat, seen from the front, at the bottom: hips at knee height, the bar across the back -->
+  <path d="M378 92H512" stroke="#56657d" stroke-width="1.2" opacity=".55"/>
+  <path d="M384 46H506" stroke="#56657d" stroke-width="2.6"/><rect x="394" y="29.0" width="8" height="34" rx="2" stroke="#db2777" stroke-width="1.9" fill="#fff"/><rect x="394" y="29.0" width="8" height="34" rx="2" stroke="#db2777" stroke-width="0" fill="#db2777" fill-opacity=".22"/><rect x="387" y="34.0" width="6" height="24" rx="2" stroke="#db2777" stroke-width="1.9" fill="#fff"/><rect x="387" y="34.0" width="6" height="24" rx="2" stroke="#db2777" stroke-width="0" fill="#db2777" fill-opacity=".22"/><rect x="488" y="29.0" width="8" height="34" rx="2" stroke="#db2777" stroke-width="1.9" fill="#fff"/><rect x="488" y="29.0" width="8" height="34" rx="2" stroke="#db2777" stroke-width="0" fill="#db2777" fill-opacity=".22"/><rect x="497" y="34.0" width="6" height="24" rx="2" stroke="#db2777" stroke-width="1.9" fill="#fff"/><rect x="497" y="34.0" width="6" height="24" rx="2" stroke="#db2777" stroke-width="0" fill="#db2777" fill-opacity=".22"/>
+  <path d="M439 70L423 70L427 87" stroke="#56657d" stroke-width="10.5"/><path d="M439 70L423 70L427 87" stroke="#fff" stroke-width="7.5"/>
+  <path d="M451 70L467 70L463 87" stroke="#56657d" stroke-width="10.5"/><path d="M451 70L467 70L463 87" stroke="#fff" stroke-width="7.5"/>
+  <path d="M421 89.500H430M460 89.500H469" stroke="#56657d" stroke-width="4.2"/>
+  <path d="M434 43L456 43L452 72L438 72Z" stroke="#56657d" stroke-width="1.6" fill="#fff"/>
+  <path d="M437 48L425 59L420 47" stroke="#56657d" stroke-width="8"/><path d="M437 48L425 59L420 47" stroke="#fff" stroke-width="5"/>
+  <path d="M453 48L465 59L470 47" stroke="#56657d" stroke-width="8"/><path d="M453 48L465 59L470 47" stroke="#fff" stroke-width="5"/>
+  <circle cx="420" cy="46" r="3.4" stroke="#56657d" stroke-width="1.6" fill="#fff"/>
+  <circle cx="470" cy="46" r="3.4" stroke="#56657d" stroke-width="1.6" fill="#fff"/>
+  <circle cx="445" cy="33" r="6.5" stroke="#56657d" stroke-width="1.6" fill="#fff"/>
+</svg>

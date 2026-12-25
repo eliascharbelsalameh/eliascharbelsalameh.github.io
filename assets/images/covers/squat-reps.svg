@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 104" preserveAspectRatio="xMaxYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Standing under the bar between repetitions: five of them, tallied -->
+  <path d="M366 92H488" stroke="#56657d" stroke-width="1.2" opacity=".55"/>
+  <path d="M368 33H482" stroke="#56657d" stroke-width="2.6"/><rect x="378" y="16.0" width="8" height="34" rx="2" stroke="#56657d" stroke-width="1.9" fill="#fff"/><rect x="371" y="21.0" width="6" height="24" rx="2" stroke="#56657d" stroke-width="1.9" fill="#fff"/><rect x="464" y="16.0" width="8" height="34" rx="2" stroke="#56657d" stroke-width="1.9" fill="#fff"/><rect x="473" y="21.0" width="6" height="24" rx="2" stroke="#56657d" stroke-width="1.9" fill="#fff"/>
+  <path d="M420 55L416 72L414 87" stroke="#56657d" stroke-width="10"/><path d="M420 55L416 72L414 87" stroke="#fff" stroke-width="7"/>
+  <path d="M430 55L434 72L436 87" stroke="#56657d" stroke-width="10"/><path d="M430 55L434 72L436 87" stroke="#fff" stroke-width="7"/>
+  <path d="M409 89.500H416M434 89.500H441" stroke="#56657d" stroke-width="4.2"/>
+  <path d="M415 30L435 30L431 57L419 57Z" stroke="#56657d" stroke-width="1.6" fill="#fff"/>
+  <path d="M418 35L408 45L402 34" stroke="#56657d" stroke-width="8"/><path d="M418 35L408 45L402 34" stroke="#fff" stroke-width="5"/>
+  <path d="M432 35L442 45L448 34" stroke="#56657d" stroke-width="8"/><path d="M432 35L442 45L448 34" stroke="#fff" stroke-width="5"/>
+  <circle cx="402" cy="33" r="3.4" stroke="#56657d" stroke-width="1.6" fill="#fff"/>
+  <circle cx="448" cy="33" r="3.4" stroke="#56657d" stroke-width="1.6" fill="#fff"/>
+  <circle cx="425" cy="21" r="6.5" stroke="#56657d" stroke-width="1.6" fill="#fff"/>
+  <path d="M506 34V70M516 34V70M526 34V70M536 34V70M499 64L543 40" stroke="#db2777" stroke-width="3.2"/>
+</svg>

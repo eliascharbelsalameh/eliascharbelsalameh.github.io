@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 104" preserveAspectRatio="xMaxYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Three small models: a garment classified, a curve fitted, a cell looked at -->
+  <rect x="336" y="20" width="62" height="68" rx="5" stroke="#56657d" stroke-width="1.4" fill="#fff"/>
+  <rect x="411" y="20" width="62" height="68" rx="5" stroke="#56657d" stroke-width="1.4" fill="#fff"/>
+  <rect x="486" y="20" width="62" height="68" rx="5" stroke="#56657d" stroke-width="1.4" fill="#fff"/>
+  <path d="M358 36C361 41 373 41 376 36L384 39L390 49L383 54L379 50V71H355V50L351 54L344 49L350 39Z" stroke="#56657d" stroke-width="1.6"/>
+  <path d="M341 33V26H348M386 26H393V33M393 75V82H386M348 82H341V75" stroke="#0891b2" stroke-width="2"/>
+  <path d="M419 28V80H466" stroke="#56657d" stroke-width="1.3"/>
+  <circle cx="424" cy="74" r="2.2" stroke="#56657d" stroke-width="1.2" fill="#56657d"/><circle cx="429" cy="62" r="2.2" stroke="#56657d" stroke-width="1.2" fill="#56657d"/><circle cx="435" cy="58" r="2.2" stroke="#56657d" stroke-width="1.2" fill="#56657d"/><circle cx="440" cy="45" r="2.2" stroke="#56657d" stroke-width="1.2" fill="#56657d"/><circle cx="446" cy="49" r="2.2" stroke="#56657d" stroke-width="1.2" fill="#56657d"/><circle cx="452" cy="38" r="2.2" stroke="#56657d" stroke-width="1.2" fill="#56657d"/><circle cx="457" cy="46" r="2.2" stroke="#56657d" stroke-width="1.2" fill="#56657d"/><circle cx="463" cy="34" r="2.2" stroke="#56657d" stroke-width="1.2" fill="#56657d"/>
+  <path d="M422 75C432 56 444 38 465 37" stroke="#0891b2" stroke-width="2.4"/>
+  <circle cx="513" cy="50" r="20" stroke="#56657d" stroke-width="1.6" fill="#fff"/>
+  <path d="M527 64L540 77" stroke="#56657d" stroke-width="4.5"/>
+  <path d="M502 47C502 39 512 37 519 41C527 45 526 58 517 61C508 64 502 56 502 47Z" stroke="#0891b2" stroke-width="1.8" fill="#fff"/>
+  <circle cx="515" cy="50" r="4.5" stroke="#0891b2" stroke-width="1.4" fill="#0891b2"/>
+</svg>

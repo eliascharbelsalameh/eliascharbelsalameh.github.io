@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 104" preserveAspectRatio="xMaxYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- A sentence read, and the emotion picked out of four faces -->
+  <path d="M336 40H382M336 49H376M336 58H382M336 67H362" stroke="#56657d" stroke-width="2"/>
+  <path d="M388 54H399M394 49L400 54L394 59" stroke="#56657d" stroke-width="1.6"/>
+  <circle cx="420" cy="54" r="14.5" stroke="#0891b2" stroke-width="2.4" fill="#fff"/><path d="M413 58Q420 66 427 58" stroke="#0891b2" stroke-width="1.7"/><circle cx="415" cy="50" r="1.6" stroke="#0891b2" stroke-width="1" fill="#0891b2"/><circle cx="425" cy="50" r="1.6" stroke="#0891b2" stroke-width="1" fill="#0891b2"/>
+  <circle cx="456" cy="54" r="14.5" stroke="#56657d" stroke-width="1.6" fill="#fff"/><path d="M450 63Q456 56 462 63" stroke="#56657d" stroke-width="1.7"/><circle cx="451" cy="50" r="1.6" stroke="#56657d" stroke-width="1" fill="#56657d"/><circle cx="461" cy="50" r="1.6" stroke="#56657d" stroke-width="1" fill="#56657d"/>
+  <circle cx="492" cy="54" r="14.5" stroke="#56657d" stroke-width="1.6" fill="#fff"/><path d="M486 62Q492 58 498 62" stroke="#56657d" stroke-width="1.7"/><path d="M483 43L490 46M501 43L494 46" stroke="#56657d" stroke-width="1.7"/><circle cx="487" cy="50" r="1.6" stroke="#56657d" stroke-width="1" fill="#56657d"/><circle cx="497" cy="50" r="1.6" stroke="#56657d" stroke-width="1" fill="#56657d"/>
+  <circle cx="528" cy="54" r="14.5" stroke="#56657d" stroke-width="1.6" fill="#fff"/><path d="M528 58a3.6 4 0 1 0 .1 0Z" stroke="#56657d" stroke-width="1.7"/><path d="M520 43Q523 40 526 43M530 43Q533 40 536 43" stroke="#56657d" stroke-width="1.4"/><circle cx="523" cy="50" r="1.6" stroke="#56657d" stroke-width="1" fill="#56657d"/><circle cx="533" cy="50" r="1.6" stroke="#56657d" stroke-width="1" fill="#56657d"/>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 104" preserveAspectRatio="xMaxYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- A person in a gi and a humanoid robot, holding the same guard face to face -->
+  <path d="M352 92H540" stroke="#56657d" stroke-width="1.2" opacity=".55"/>
+  <path d="M392 55L383 72L375 88" stroke="#56657d" stroke-width="9.5"/><path d="M392 55L383 72L375 88" stroke="#fff" stroke-width="6.5"/>
+  <path d="M393 35L408 40L414 29" stroke="#56657d" stroke-width="7.5"/><path d="M393 35L408 40L414 29" stroke="#fff" stroke-width="4.5"/>
+  <circle cx="415" cy="27" r="3.8" stroke="#56657d" stroke-width="1.7" fill="#fff"/>
+  <path d="M394 55L408 70L410 88" stroke="#56657d" stroke-width="9.5"/><path d="M394 55L408 70L410 88" stroke="#fff" stroke-width="6.5"/>
+  <path d="M387 33L401 33L399 57L387 57Z" stroke="#56657d" stroke-width="1.6" fill="#fff"/>
+  <path d="M390 33L397 44M401 35L390 51" stroke="#56657d" stroke-width="1.2"/>
+  <path d="M386 53H400" stroke="#56657d" stroke-width="3.4"/>
+  <path d="M395 54L398 64M392 54L391 63" stroke="#56657d" stroke-width="1.8"/>
+  <circle cx="395" cy="22" r="6.5" stroke="#56657d" stroke-width="1.6" fill="#fff"/>
+  <path d="M398 38L405 53L418 45" stroke="#56657d" stroke-width="8"/><path d="M398 38L405 53L418 45" stroke="#fff" stroke-width="5"/>
+  <circle cx="421" cy="43" r="3.8" stroke="#56657d" stroke-width="1.7" fill="#fff"/>
+  <path d="M375 89H382M410 89H418" stroke="#56657d" stroke-width="4"/>
+  <path d="M498 35L483 40L477 30" stroke="#0891b2" stroke-width="7.5"/><path d="M498 35L483 40L477 30" stroke="#fff" stroke-width="4.5"/>
+  <circle cx="483" cy="40" r="2.2" stroke="#0891b2" stroke-width="1.3" fill="#fff"/>
+  <circle cx="476" cy="27" r="3.8" stroke="#0891b2" stroke-width="1.7" fill="#fff"/>
+  <path d="M490 62H502L503.500 77Q515 80 515 87Q515 92 509 92H483Q477 92 477 87Q477 80 488.500 77Z" stroke="#0891b2" stroke-width="1.8" fill="#fff"/>
+  <path d="M486 33H506Q512 33 510.500 39L502 58H490L481.500 39Q480 33 486 33Z" stroke="#0891b2" stroke-width="1.8" fill="#fff"/>
+  <rect x="488" y="57" width="16" height="7" rx="3.5" stroke="#0891b2" stroke-width="1.8" fill="#fff"/>
+  <rect x="490" y="37" width="13" height="11" rx="2" stroke="#0891b2" stroke-width="1.5" fill="#fff"/>
+  <path d="M493 42.5h2l1.5 -2.500l2 5l1.500 -2.500h1" stroke="#0891b2" stroke-width="1.1"/>
+  <path d="M485 39L480 55L468 46" stroke="#0891b2" stroke-width="8"/><path d="M485 39L480 55L468 46" stroke="#fff" stroke-width="5"/>
+  <circle cx="480" cy="55" r="2.2" stroke="#0891b2" stroke-width="1.3" fill="#fff"/>
+  <circle cx="465" cy="44" r="3.8" stroke="#0891b2" stroke-width="1.7" fill="#fff"/>
+  <path d="M496 30V33" stroke="#0891b2" stroke-width="4"/>
+  <rect x="486" y="13" width="20" height="17" rx="8" stroke="#0891b2" stroke-width="1.8" fill="#fff"/>
+  <circle cx="490" cy="21" r="1.8" stroke="#0891b2" stroke-width="1" fill="#0891b2"/>
+  <circle cx="498" cy="21" r="1.8" stroke="#0891b2" stroke-width="1" fill="#0891b2"/>
+</svg>

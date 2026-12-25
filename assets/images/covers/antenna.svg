@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 104" preserveAspectRatio="xMaxYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- A cell tower and the cells round it, some carrying more traffic than others -->
+  <path d="M340 92H440" stroke="#56657d" stroke-width="1.2" opacity=".55"/>
+  <path d="M370 92L385 30L400 92M374.5 74H395.5M379 55H391M374.5 74L391 55M395.5 74L379 55M370 92L395.5 74M400 92L374.5 74M385 30V20" stroke="#56657d" stroke-width="1.6"/>
+  <circle cx="385" cy="20" r="3" stroke="#0891b2" stroke-width="1.8" fill="#fff"/>
+  <path d="M376 27A11 11 0 0 1 376 13M394 27A11 11 0 0 0 394 13M369 32A19 19 0 0 1 369 8M401 32A19 19 0 0 0 401 8" stroke="#56657d" stroke-width="1.5"/>
+  <path d="M449 43L455.5 32H468.5L475 43L468.5 54H455.5Z" stroke="#56657d" stroke-width="1.4" fill="#fff"/><path d="M449 43L455.5 32H468.5L475 43L468.5 54H455.5Z" stroke="#0891b2" stroke-width="0" fill="#0891b2" fill-opacity="0.15" style="stroke:none"/>
+  <path d="M449 65L455.5 54H468.5L475 65L468.5 76H455.5Z" stroke="#56657d" stroke-width="1.4" fill="#fff"/><path d="M449 65L455.5 54H468.5L475 65L468.5 76H455.5Z" stroke="#0891b2" stroke-width="0" fill="#0891b2" fill-opacity="0.75" style="stroke:none"/>
+  <path d="M468.5 54L475.0 43H488.0L494.5 54L488.0 65H475.0Z" stroke="#56657d" stroke-width="1.4" fill="#fff"/><path d="M468.5 54L475.0 43H488.0L494.5 54L488.0 65H475.0Z" stroke="#0891b2" stroke-width="0" fill="#0891b2" fill-opacity="0.4" style="stroke:none"/>
+  <path d="M488 43L494.5 32H507.5L514 43L507.5 54H494.5Z" stroke="#56657d" stroke-width="1.4" fill="#fff"/><path d="M488 43L494.5 32H507.5L514 43L507.5 54H494.5Z" stroke="#0891b2" stroke-width="0" fill="#0891b2" fill-opacity="0.9" style="stroke:none"/>
+  <path d="M488 65L494.5 54H507.5L514 65L507.5 76H494.5Z" stroke="#56657d" stroke-width="1.4" fill="#fff"/><path d="M488 65L494.5 54H507.5L514 65L507.5 76H494.5Z" stroke="#0891b2" stroke-width="0" fill="#0891b2" fill-opacity="0.2" style="stroke:none"/>
+  <path d="M507.5 54L514.0 43H527.0L533.5 54L527.0 65H514.0Z" stroke="#56657d" stroke-width="1.4" fill="#fff"/><path d="M507.5 54L514.0 43H527.0L533.5 54L527.0 65H514.0Z" stroke="#0891b2" stroke-width="0" fill="#0891b2" fill-opacity="0.55" style="stroke:none"/>
+</svg>

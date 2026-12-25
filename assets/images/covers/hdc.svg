@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 104" preserveAspectRatio="xMaxYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- An event camera watching a ball go by: only the pixels at its edges fire, and they become a hypervector -->
+  <path d="M361 70V76M361 76L350 91M361 76L372 91M361 76V89" stroke="#56657d" stroke-width="1.6"/>
+  <path d="M390 47L402 30.6M390 61L402 77.4" stroke="#56657d" stroke-width="1.1" stroke-dasharray="2.5 3" opacity=".75"/>
+  <g stroke="#56657d" stroke-width="1.7" fill="#fff"><rect x="347" y="39" width="27" height="31" rx="3"/><path d="M374 45H382V63H374Z"/><path d="M382 42H388C391 49 391 59 388 66H382Z"/></g>
+  <path d="M378 45V63" stroke="#56657d" stroke-width="1.1"/><circle cx="354" cy="46" r="1.9" fill="#9333ea"/><path d="M353 57H367M353 62H367" stroke="#56657d" stroke-width="1.2" opacity=".7"/>
+  <rect x="402" y="30.6" width="57.2" height="46.8" rx="2.5" fill="#fff" stroke="#56657d" stroke-width="1.6"/>
+  <path d="M428.4 36.2h4.4v4.4h-4.4zM433.6 36.2h4.4v4.4h-4.4zM423.2 41.4h4.4v4.4h-4.4zM418 46.6h4.4v4.4h-4.4zM418 51.8h4.4v4.4h-4.4zM418 57h4.4v4.4h-4.4zM423.2 62.2h4.4v4.4h-4.4zM428.4 67.4h4.4v4.4h-4.4zM433.6 67.4h4.4v4.4h-4.4zM402.4 41.4h4.4v4.4h-4.4zM407.6 41.4h4.4v4.4h-4.4zM402.4 51.8h4.4v4.4h-4.4zM402.4 62.2h4.4v4.4h-4.4zM407.6 62.2h4.4v4.4h-4.4z" fill="#56657d" opacity=".6"/><path d="M438.8 36.2h4.4v4.4h-4.4zM444 41.4h4.4v4.4h-4.4zM449.2 46.6h4.4v4.4h-4.4zM449.2 51.8h4.4v4.4h-4.4zM449.2 57h4.4v4.4h-4.4zM444 62.2h4.4v4.4h-4.4zM438.8 67.4h4.4v4.4h-4.4z" fill="#9333ea"/>
+  <path d="M463 54H470M467 50L471 54L467 58" stroke="#56657d" stroke-width="1.5"/>
+  <rect x="476" y="45" width="69" height="18" fill="#fff"/><path d="M476 45h6.9v18h-6.9zM496.7 45h6.9v18h-6.9zM503.6 45h6.9v18h-6.9zM517.4 45h6.9v18h-6.9zM538.1 45h6.9v18h-6.9z" fill="#9333ea"/>
+  <path d="M476 45H545V63H476ZM482.9 45V63M489.8 45V63M496.7 45V63M503.6 45V63M510.5 45V63M517.4 45V63M524.3 45V63M531.2 45V63M538.1 45V63" stroke="#56657d" stroke-width="1.4"/>
+</svg>

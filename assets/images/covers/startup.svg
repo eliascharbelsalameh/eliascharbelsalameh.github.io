@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 104" preserveAspectRatio="xMaxYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- From an idea to a robot to a company: a bulb, a robot arm, a factory -->
+  <path d="M396 92H548" stroke="#56657d" stroke-width="1.2" opacity=".55"/>
+  <g stroke="#ea580c" stroke-width="2" fill="#fff"><path d="M354 60C354 54 345 51 345 40A15 15 0 0 1 375 40C375 51 366 54 366 60Z"/><path d="M354 65H366M356 70H364"/><path d="M356 60V48L360 52L364 48V60" stroke-width="1.4" fill="none"/><path d="M360 18V14M339 26L336 23M381 26L384 23M338 43H333M382 43H387" stroke-width="1.6"/></g>
+  <path d="M376 62C386 74 394 80 408 82" stroke="#56657d" stroke-width="1.4" stroke-dasharray="3 4"/>
+  <path d="M403 77.5L409.5 82.3L402 85" stroke="#56657d" stroke-width="1.4"/>
+  <g stroke="#56657d" stroke-width="1.6" fill="#fff"><path d="M418 92V82H446V92"/><path d="M427 82L418 53L427 49L436 82Z"/><path d="M421 49L448 31L452 37L426 55Z"/><circle cx="423" cy="52" r="5.5"/><circle cx="450" cy="34" r="4.5"/><path d="M450 39V46M444 53V48Q444 46 446 46H454Q456 46 456 48V53" fill="none"/></g>
+  <path d="M461 32C472 24 484 28 492 40" stroke="#56657d" stroke-width="1.4" stroke-dasharray="3 4"/>
+  <path d="M486 39L492.5 40.5L493 34" stroke="#56657d" stroke-width="1.4"/>
+  <path d="M482 92V66L499 56V66L516 56V66L524 61V44H534V92Z" fill="#fff" stroke="#56657d" stroke-width="1.7"/>
+  <path d="M489 75H497M504 75H512M519 75H527" stroke="#56657d" stroke-width="4" stroke-linecap="butt"/>
+  <path d="M530 37C528 32 534 30 534 26C536 22 542 24 544 20" stroke="#56657d" stroke-width="1.2" opacity=".7"/>
+</svg>

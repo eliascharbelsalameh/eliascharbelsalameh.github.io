@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 104" preserveAspectRatio="xMaxYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Chess: a knight, with a king and a pawn, on the edge of a board -->
+  <rect x="344" y="82" width="200" height="10" rx="1" stroke="#56657d" stroke-width="1.5" fill="#fff"/>
+  <rect x="344" y="82" width="25" height="10" rx="0" stroke="#56657d" stroke-width="0" fill="#56657d" fill-opacity=".55"/><rect x="394" y="82" width="25" height="10" rx="0" stroke="#56657d" stroke-width="0" fill="#56657d" fill-opacity=".55"/><rect x="444" y="82" width="25" height="10" rx="0" stroke="#56657d" stroke-width="0" fill="#56657d" fill-opacity=".55"/><rect x="494" y="82" width="25" height="10" rx="0" stroke="#56657d" stroke-width="0" fill="#56657d" fill-opacity=".55"/>
+  <path d="M376 82C376 76 383 74 385 58H381V54H399V58H395C397 74 404 76 404 82Z" stroke="#56657d" stroke-width="1.7" fill="#fff"/>
+  <circle cx="390" cy="46" r="8" stroke="#56657d" stroke-width="1.6" fill="#fff"/>
+  <path d="M425 82V75H428C428 64 446 60 444 46L430 52C424 54 418 47 422 42L440 26L444 14L452 23C470 27 474 50 466 75H469V82Z" stroke="#db2777" stroke-width="2.2" fill="#db2777" fill-opacity=".2"/>
+  <circle cx="446" cy="32" r="2.2" stroke="#db2777" stroke-width="1" fill="#db2777"/>
+  <path d="M456 30C464 40 465 56 460 70" stroke="#db2777" stroke-width="1.4"/>
+  <path d="M497 82C497 76 504 74 506 60L499 40Q514 32 529 40L522 60C524 74 531 76 531 82Z" stroke="#56657d" stroke-width="1.7" fill="#fff"/>
+  <path d="M504 60H524M514 35V14M507 21H521" stroke="#56657d" stroke-width="2"/>
+</svg>

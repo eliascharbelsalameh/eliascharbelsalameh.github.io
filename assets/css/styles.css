@@ -501,12 +501,14 @@ html.deal .pa-seg i {
   .map-frame { contain-intrinsic-block-size: auto 347px; }
   .tl-item { contain-intrinsic-block-size: auto 166px; }
   .by-importance.view-grid .has-cover { contain-intrinsic-block-size: auto 250px; }
+  .by-importance.view-grid .has-cover.is-small { contain-intrinsic-block-size: auto 184px; }
   .skills-section { contain-intrinsic-block-size: auto 960px; }
   .site-footer { contain-intrinsic-block-size: auto 410px; }
   @media (max-width: 560px) {
     .highlights-section { contain-intrinsic-block-size: auto 530px; }
     .tl-item { contain-intrinsic-block-size: auto 186px; }
     .by-importance.view-grid .has-cover { contain-intrinsic-block-size: auto 285px; }
+    .by-importance.view-grid .has-cover.is-small { contain-intrinsic-block-size: auto 201px; }
     .skills-section { contain-intrinsic-block-size: auto 1660px; }
     .site-footer { contain-intrinsic-block-size: auto 595px; }
   }
@@ -1707,10 +1709,10 @@ body::before {
 @keyframes media-in { from { opacity: 0; transform: translateY(8px) scale(.97); } }
 
 /* --------------------------------- Covers --------------------------------- */
-/* A Key work card opens on a band with its logo(s) and a picture of the work
-   (app.js buildCover): in the grid, in importance order, on screen. The band
-   carries the listen button and "Details" moves up beside the dates, so the
-   text has the card's whole width. */
+/* A Key work card, and any other with a picture, opens on a band with its
+   logo(s) and that picture of the work (app.js buildCover): in the grid, in
+   importance order, on screen. The band carries the listen button and "Details"
+   moves up beside the dates, so the text has the card's whole width. */
 .tl-cover { display: none; }
 @media screen {
   .by-importance.view-grid .has-cover { --cover: 6rem; --in: 1.15rem; }
@@ -1732,13 +1734,21 @@ body::before {
   .by-importance.view-grid .has-cover .tl-more { position: absolute; top: calc(var(--cover) + .55rem); right: .75rem; min-height: 30px; margin: 0; }
   @media (pointer: coarse) { .by-importance.view-grid .has-cover .tl-more::before { content: ""; position: absolute; inset: -7px; } }   /* 44px to the finger */
   .by-importance.view-grid .has-cover.is-peek:not(.peek-up) .tl-cover { box-shadow: inset 0 2px var(--cat); }   /* the colour bar goes on over it */
+  /* outside Key work: a lower band, so that Key work keeps the lead. The whole drawing shows */
+  .by-importance.view-grid .has-cover.is-small { --cover: 4.75rem; }
+  .is-small .tl-cover .logo-plate { --k: .84; height: 32px; top: .65rem; gap: 9px; padding: 0 8px; }
+  .is-small .tl-cover.is-drawing > img { object-fit: contain; }
   /* narrower cards: a smaller drawing, clear of the logos */
   @media (max-width: 61em) {
     .tl-cover .logo-plate { --k: .86; height: 33px; gap: 9px; padding: 0 8px; }
     .tl-cover.is-drawing > img { top: auto; height: 76%; }
+    /* a smaller card's drawing may run off the left, where it is empty */
+    .is-small .tl-cover.is-drawing > img { left: auto; width: auto; max-width: none; height: 90%; aspect-ratio: 640 / 104; }
   }
   @media (max-width: 35em) {
     .by-importance.view-grid .has-cover { --cover: 5.5rem; --in: .75rem; }
+    .by-importance.view-grid .has-cover.is-small { --cover: 4.5rem; }
+    .is-small .tl-cover .logo-plate { --k: .8; height: 30px; top: .55rem; }
     .tl-cover .logo-plate { top: .6rem; }
     .by-importance.view-grid .has-cover .tl-date { padding-right: 2.4rem; }
     /* "Details" is a chevron here */
@@ -1760,6 +1770,16 @@ body::before {
 .logo-plate [src*="/wro"] { --w: 98; --h: 26; }
 .logo-plate [src*="/usek"] { --w: 44; --h: 29; }
 .logo-plate [src*="/inmind"] { --w: 26; --h: 26; }
+.logo-plate [src*="/adera"] { --w: 52; --h: 29; }
+.logo-plate [src*="/huawei"] { --w: 30; --h: 31; }
+.logo-plate [src*="/ieee.svg"] { --w: 55; --h: 31; }
+.logo-plate [src*="/ieee-ras"] { --w: 35; --h: 30; }
+.logo-plate [src*="/ieee-region-8"] { --w: 79; --h: 27; }
+.logo-plate [src*="/alfa"] { --w: 51; --h: 29; }
+.logo-plate [src*="/zaka"] { --w: 91; --h: 21; }
+.logo-plate [src*="/apave"] { --w: 72; --h: 25; }
+.logo-plate [src*="/aefe"] { --w: 37; --h: 29; }
+.logo-plate [src*="/coursera"] { --w: 28; --h: 28; }
 /* on a Highlights tile: small, in the free end of its last row */
 .hl-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: .5rem; margin-top: auto; padding-top: .6rem; }
 .hl-foot .hl-go { padding-top: 0; white-space: nowrap; }

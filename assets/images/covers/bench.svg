@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 104" preserveAspectRatio="xMaxYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- A bench press: back on the bench, feet on the floor, the bar straight above the chest -->
+  <path d="M362 92H525" stroke="#56657d" stroke-width="1.2" opacity=".55"/>
+  <path d="M380 92V30M380 36H388" stroke="#56657d" stroke-width="2.2"/>
+  <rect x="386" y="68" width="82" height="7" rx="3" stroke="#56657d" stroke-width="1.7" fill="#fff"/>
+  <path d="M398 75V92M452 75V92" stroke="#56657d" stroke-width="2.4"/>
+  <circle cx="419" cy="27" r="19" stroke="#db2777" stroke-width="2" fill="#fff"/>
+  <circle cx="419" cy="27" r="19" fill="#db2777" fill-opacity=".2"/>
+  <circle cx="419" cy="27" r="12" stroke="#db2777" stroke-width="1.3" fill="none"/>
+  <path d="M455 61L482 59L490 87" stroke="#56657d" stroke-width="10"/><path d="M455 61L482 59L490 87" stroke="#fff" stroke-width="7"/>
+  <path d="M488 89.500H499" stroke="#56657d" stroke-width="4.2"/>
+  <path d="M409 55L428 56L460 58L459 66L409 66Z" stroke="#56657d" stroke-width="1.6" fill="#fff"/>
+  <circle cx="399" cy="60" r="7" stroke="#56657d" stroke-width="1.6" fill="#fff"/>
+  <path d="M419 59L420 43L419 27" stroke="#56657d" stroke-width="9"/><path d="M419 59L420 43L419 27" stroke="#fff" stroke-width="6"/>
+  <circle cx="419" cy="27" r="4" stroke="#db2777" stroke-width="2" fill="#fff"/>
+</svg>

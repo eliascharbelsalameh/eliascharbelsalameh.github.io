@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 104" preserveAspectRatio="xMaxYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Organising: people round a table, a calendar on the wall -->
+  <path d="M338 92H545" stroke="#56657d" stroke-width="1.2" opacity=".55"/>
+  <path d="M416 66V52C416 41 444 41 444 52V66" stroke="#56657d" stroke-width="1.6" fill="#fff"/>
+  <circle cx="430" cy="34" r="6.5" stroke="#56657d" stroke-width="1.6" fill="#fff"/>
+  <path d="M359 50V75H374M361 75V92" stroke="#56657d" stroke-width="1.8"/><path d="M366 70L383 70L384 89" stroke="#56657d" stroke-width="8.5"/><path d="M366 70L383 70L384 89" stroke="#fff" stroke-width="5.5"/><path d="M360 47L372 47L371 72L361 72Z" stroke="#56657d" stroke-width="1.6" fill="#fff"/><path d="M368 51L375 62L387 59" stroke="#56657d" stroke-width="7"/><path d="M368 51L375 62L387 59" stroke="#fff" stroke-width="4"/><circle cx="367" cy="37" r="6.5" stroke="#56657d" stroke-width="1.6" fill="#fff"/>
+  <path d="M501 50V75H486M499 75V92" stroke="#56657d" stroke-width="1.8"/><path d="M494 70L477 70L476 89" stroke="#56657d" stroke-width="8.5"/><path d="M494 70L477 70L476 89" stroke="#fff" stroke-width="5.5"/><path d="M488 47L500 47L499 72L489 72Z" stroke="#56657d" stroke-width="1.6" fill="#fff"/><path d="M492 51L485 62L473 59" stroke="#56657d" stroke-width="7"/><path d="M492 51L485 62L473 59" stroke="#fff" stroke-width="4"/><circle cx="493" cy="37" r="6.5" stroke="#56657d" stroke-width="1.6" fill="#fff"/>
+  <path d="M430 64V90M414 91H446" stroke="#56657d" stroke-width="2.4"/>
+  <rect x="385" y="61" width="90" height="6" rx="3" stroke="#56657d" stroke-width="1.6" fill="#fff"/>
+  <rect x="514" y="16" width="34" height="34" rx="3" stroke="#ea580c" stroke-width="1.8" fill="#fff"/>
+  <path d="M514 25H548M522 12V19M540 12V19" stroke="#ea580c" stroke-width="1.8"/>
+  <rect x="519" y="31" width="4" height="3" rx="0" stroke="#ea580c" stroke-width="1" fill="#ea580c"/><rect x="519" y="40" width="4" height="3" rx="0" stroke="#ea580c" stroke-width="1" fill="#ea580c"/><rect x="529" y="31" width="4" height="3" rx="0" stroke="#ea580c" stroke-width="1" fill="#ea580c"/><rect x="529" y="40" width="4" height="3" rx="0" stroke="#ea580c" stroke-width="1" fill="#ea580c"/><rect x="539" y="31" width="4" height="3" rx="0" stroke="#ea580c" stroke-width="1" fill="#ea580c"/><rect x="539" y="40" width="4" height="3" rx="0" stroke="#ea580c" stroke-width="1" fill="#ea580c"/>
+</svg>

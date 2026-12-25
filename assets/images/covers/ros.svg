@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 104" preserveAspectRatio="xMaxYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- A laptop showing a graph of nodes, talking to a small mobile robot -->
+  <path d="M336 92H548" stroke="#56657d" stroke-width="1.2" opacity=".55"/>
+  <rect x="346" y="24" width="80" height="58" rx="4" stroke="#56657d" stroke-width="1.7" fill="#fff"/>
+  <path d="M346 82L336 91H436L426 82Z" stroke="#56657d" stroke-width="1.7" fill="#fff"/>
+  <path d="M367 52L382 38M367 52L385 67M387 38L402 50M390 67L403 56" stroke="#0891b2" stroke-width="1.5"/>
+  <path d="M377 38L382 38L381 43M398 44L402 50L395 50M380 64L385 67L380 70" stroke="#0891b2" stroke-width="1.5"/>
+  <circle cx="363" cy="53" r="5" stroke="#0891b2" stroke-width="1.8" fill="#fff"/>
+  <circle cx="386" cy="36" r="5" stroke="#0891b2" stroke-width="1.8" fill="#fff"/>
+  <circle cx="389" cy="68" r="5" stroke="#0891b2" stroke-width="1.8" fill="#fff"/>
+  <circle cx="407" cy="53" r="5" stroke="#0891b2" stroke-width="1.8" fill="#fff"/>
+  <path d="M446 66A12 12 0 0 0 446 48M453 72A21 21 0 0 0 453 42" stroke="#56657d" stroke-width="1.6"/>
+  <rect x="474" y="62" width="66" height="20" rx="6" stroke="#56657d" stroke-width="1.8" fill="#fff"/>
+  <rect x="495" y="50" width="24" height="12" rx="2" stroke="#56657d" stroke-width="1.6" fill="#fff"/>
+  <circle cx="507" cy="44" r="6" stroke="#56657d" stroke-width="1.6" fill="#fff"/>
+  <path d="M501 44H513" stroke="#56657d" stroke-width="1.2"/>
+  <circle cx="488" cy="83" r="9" stroke="#56657d" stroke-width="1.6" fill="#fff"/>
+  <circle cx="526" cy="83" r="9" stroke="#56657d" stroke-width="1.6" fill="#fff"/>
+  <circle cx="488" cy="83" r="2.5" stroke="#56657d" stroke-width="1.4" fill="#56657d"/>
+  <circle cx="526" cy="83" r="2.5" stroke="#56657d" stroke-width="1.4" fill="#56657d"/>
+</svg>

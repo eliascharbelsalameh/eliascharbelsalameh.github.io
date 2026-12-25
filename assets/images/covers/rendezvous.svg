@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 104" preserveAspectRatio="xMaxYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Rendezvous: six wheeled robots seen from above, all heading for one point -->
+  <defs><g id="r" stroke="#56657d" stroke-width="1.5" fill="#fff"><path d="M-9 -10.5H0M-9 10.5H0" stroke-width="4.4"/><path d="M-11 -8H3Q11 -5 11 0Q11 5 3 8H-11Z"/><circle cx="2" r="3"/><circle cx="2" r=".8" fill="#56657d"/></g></defs>
+  <g stroke="#9333ea" stroke-width="1.5" stroke-dasharray="4 4"><path d="M511 55H461M379 55H429M473.4 74.2L456.6 62.8M416.6 74.2L433.4 62.8M416.6 35.8L433.4 47.2M473.4 35.8L456.6 47.2"/></g>
+  <path d="M465.5 51.5L460 55L465.5 58.5M424.5 51.5L430 55L424.5 58.5M463.5 63.2L456.8 63L459.7 68.9M426.5 63.2L433.2 63L430.3 68.9M426.5 46.8L433.2 47L430.3 41.1M463.5 46.8L456.8 47L459.7 41.1" stroke="#9333ea" stroke-width="1.5"/>
+  <circle cx="445" cy="55" r="9" stroke="#9333ea" stroke-width="1.7"/><circle cx="445" cy="55" r="3.4" fill="#9333ea"/>
+  <use href="#r" transform="translate(525 55) rotate(180)"/><use href="#r" transform="translate(485 82) rotate(-146)"/><use href="#r" transform="translate(405 82) rotate(-34)"/><use href="#r" transform="translate(365 55)"/><use href="#r" transform="translate(405 28) rotate(34)"/><use href="#r" transform="translate(485 28) rotate(146)"/>
+</svg>

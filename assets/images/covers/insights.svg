@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 104" preserveAspectRatio="xMaxYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Papers looked into, and a finding charted from them -->
+  <rect x="338" y="18" width="40" height="54" rx="2" stroke="#56657d" stroke-width="1.6" fill="#fff"/>
+  <rect x="348" y="30" width="40" height="54" rx="2" stroke="#56657d" stroke-width="1.6" fill="#fff"/>
+  <path d="M355 40H381M355 49H381M355 58H381M355 67H370" stroke="#56657d" stroke-width="1.3"/>
+  <circle cx="390" cy="58" r="16" stroke="#56657d" stroke-width="2.2" fill="none"/>
+  <path d="M401.5 69.500L413 81" stroke="#56657d" stroke-width="4.5"/>
+  <path d="M426 52H446M441 47L447 52L441 57" stroke="#56657d" stroke-width="1.7"/>
+  <path d="M462 16V84H546" stroke="#56657d" stroke-width="1.6"/>
+  <rect x="470" y="60" width="14" height="24" rx="2" stroke="#56657d" stroke-width="1.6" fill="#fff"/>
+  <rect x="491" y="48" width="14" height="36" rx="2" stroke="#56657d" stroke-width="1.6" fill="#fff"/>
+  <rect x="512" y="24" width="14" height="60" rx="1" stroke="#9333ea" stroke-width="2" fill="#9333ea" fill-opacity=".85"/>
+</svg>

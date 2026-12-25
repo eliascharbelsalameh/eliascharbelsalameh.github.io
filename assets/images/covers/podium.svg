@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 104" preserveAspectRatio="xMaxYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- A podium, its third step picked out, and the bronze medal over it -->
+  <path d="M356 92H536" stroke="#56657d" stroke-width="1.2" opacity=".55"/>
+  <g stroke="#56657d" stroke-width="1.7" fill="#fff"><path d="M372 92V60H418V92"/><path d="M418 92V46H464V92"/></g>
+  <path d="M464 92V72H512V92" fill="#a16207" fill-opacity=".2" stroke="#a16207" stroke-width="2"/>
+  <path d="M474 16L485 36M502 16L491 36" stroke="#a16207" stroke-width="5" opacity=".55" stroke-linecap="butt"/>
+  <circle cx="488" cy="49" r="15" fill="#fff" stroke="#a16207" stroke-width="2.2"/>
+  <path d="M484 43.5C486 41 493 41 493 45C493 47.5 491 49 488 49C491 49 494 50.5 493.5 53.5C493 57.5 486 57.5 483.5 54.5" stroke="#a16207" stroke-width="2.4"/>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 104" preserveAspectRatio="xMaxYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- A book on power: a crown over it -->
+  <path d="M376 76Q410 66 443 78Q476 66 510 76V89Q476 80 443 92Q410 80 376 89Z" stroke="#56657d" stroke-width="1.8" fill="#fff"/><path d="M443 78V92" stroke="#56657d" stroke-width="1.5"/><path d="M386 79Q410 73 434 81M452 81Q476 73 500 79" stroke="#56657d" stroke-width="1.1"/>
+  <path d="M410 58L402 24L425 40L443 14L461 40L484 24L476 58Z" stroke="#db2777" stroke-width="2.2" fill="#fff"/>
+  <rect x="410" y="58" width="66" height="9" rx="2" stroke="#db2777" stroke-width="2.2" fill="#fff"/>
+  <circle cx="402" cy="22" r="3.5" stroke="#db2777" stroke-width="1.8" fill="#fff"/>
+  <circle cx="443" cy="12" r="3.5" stroke="#db2777" stroke-width="1.8" fill="#fff"/>
+  <circle cx="484" cy="22" r="3.5" stroke="#db2777" stroke-width="1.8" fill="#fff"/>
+  <circle cx="443" cy="49" r="3.5" stroke="#db2777" stroke-width="1" fill="#db2777"/>
+  <circle cx="426" cy="51" r="2.4" stroke="#db2777" stroke-width="1" fill="#db2777"/>
+  <circle cx="460" cy="51" r="2.4" stroke="#db2777" stroke-width="1" fill="#db2777"/>
+</svg>

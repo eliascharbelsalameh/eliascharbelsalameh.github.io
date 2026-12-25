@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 104" preserveAspectRatio="xMaxYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Solar panels on a roof, the sun, and the inverter they feed -->
+  <path d="M338 92H545" stroke="#56657d" stroke-width="1.2" opacity=".55"/>
+  <circle cx="360" cy="26" r="9" stroke="#56657d" stroke-width="1.6" fill="#fff"/>
+  <path d="M360 11V8M360 41V44M345 26H342M375 26H378M349 15L347 13M371 15L373 13M349 37L347 39M371 37L373 39" stroke="#56657d" stroke-width="1.6"/>
+  <path d="M398 92V54H516V92" stroke="#56657d" stroke-width="1.7" fill="#fff"/>
+  <path d="M386 56L420 20H494L528 56Z" stroke="#56657d" stroke-width="1.7" fill="#fff"/>
+  <path d="M404 51L424 26H490L510 51Z" stroke="#0891b2" stroke-width="2" fill="#0891b2" fill-opacity=".2"/>
+  <path d="M414 38.5H500M446 26L438 51M468 26L476 51" stroke="#0891b2" stroke-width="1.5"/>
+  <rect x="412" y="64" width="17" height="28" rx="2" stroke="#56657d" stroke-width="1.6" fill="#fff"/>
+  <rect x="424" y="77" width="1" height="1" rx="2" stroke="#56657d" stroke-width="1" fill="#fff"/>
+  <rect x="472" y="62" width="24" height="20" rx="3" stroke="#56657d" stroke-width="1.8" fill="#fff"/>
+  <path d="M477 69q3.5 -5 7 0t7 0M478 76H490" stroke="#56657d" stroke-width="1.5"/>
+  <path d="M510 51V72H496" stroke="#0891b2" stroke-width="1.8"/>
+  <path d="M484 82V92" stroke="#56657d" stroke-width="1.6"/>
+</svg>

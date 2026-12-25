@@ -627,13 +627,14 @@ motion" it waits on the still until you press play).
 
 **Covers.** In the grid, sorted by importance, a Key work card opens on a band
 with its logo(s) and a small picture of the work: `cover` in `data.js`, a file in
-`assets/images/covers/`. A photo or badge (WebP, about 220 px tall) sits at the
-right; a drawing (SVG, 640×104, its subject right of the middle and clear of the
-last 90 units, where the listen button is) fills the band, and the dark theme
-turns its dark lines light. Draw it with thin lines: slate `#56657d`, white fills
-and the card's category colour. Each logo's size on the band is in `styles.css`
-(`.logo-plate`), so that a wide name and a square badge look equally big; a new
-one gets a default size. The Highlights tiles show the logos only.
+`assets/images/covers/`. Any other card gets a lower one when it has a `cover`.
+A photo or badge (WebP, about 220 px tall) sits at the right; a drawing (SVG,
+640×104, its subject right of the middle and clear of the last 90 units, where
+the listen button is) fills the band, and the dark theme turns its dark lines
+light. Draw it with thin lines: slate `#56657d`, white fills and the card's
+category colour. Each logo's size on the band is in `styles.css` (`.logo-plate`),
+so that a wide name and a square badge look equally big; a new one gets a default
+size. The Highlights tiles show the logos only.
 
 **Narration.** Every card, the introduction, the player card, the rover and
 each section has a listen button that reads it aloud in English or French, with

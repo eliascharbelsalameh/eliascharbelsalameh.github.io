@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 104" preserveAspectRatio="xMaxYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- A runner in stride on a marked road, the finish flag ahead -->
+  <path d="M336 92H548" stroke="#56657d" stroke-width="1.2" opacity=".55"/>
+  <path d="M360 92V98M392 92V98M424 92V98M456 92V98M488 92V98" stroke="#56657d" stroke-width="1.5"/>
+  <path d="M449 33L461 45L473 36" stroke="#56657d" stroke-width="8"/><path d="M449 33L461 45L473 36" stroke="#fff" stroke-width="5"/>
+  <path d="M435 56L421 70L403 66" stroke="#56657d" stroke-width="9.5"/><path d="M435 56L421 70L403 66" stroke="#fff" stroke-width="6.5"/>
+  <path d="M403 66L399 71" stroke="#56657d" stroke-width="4.2"/>
+  <path d="M444 29L457 34L442 58L431 53Z" stroke="#56657d" stroke-width="1.6" fill="#fff"/>
+  <path d="M436 56L454 68L458 87" stroke="#56657d" stroke-width="10"/><path d="M436 56L454 68L458 87" stroke="#fff" stroke-width="7"/>
+  <path d="M457 89.500H466" stroke="#56657d" stroke-width="4.2"/>
+  <path d="M447 34L431 40L428 53" stroke="#56657d" stroke-width="8"/><path d="M447 34L431 40L428 53" stroke="#fff" stroke-width="5"/>
+  <circle cx="456" cy="19" r="6.5" stroke="#56657d" stroke-width="1.6" fill="#fff"/>
+  <path d="M372 32H398M364 44H392M374 56H390" stroke="#56657d" stroke-width="1.5"/>
+  <path d="M518 92V30" stroke="#56657d" stroke-width="2"/><rect x="518" y="30" width="27" height="21" rx="0" stroke="#db2777" stroke-width="1.8" fill="#fff"/><rect x="518" y="30" width="9" height="7" rx="0" stroke="#db2777" stroke-width="0" fill="#db2777"/><rect x="518" y="44" width="9" height="7" rx="0" stroke="#db2777" stroke-width="0" fill="#db2777"/><rect x="527" y="37" width="9" height="7" rx="0" stroke="#db2777" stroke-width="0" fill="#db2777"/><rect x="536" y="30" width="9" height="7" rx="0" stroke="#db2777" stroke-width="0" fill="#db2777"/><rect x="536" y="44" width="9" height="7" rx="0" stroke="#db2777" stroke-width="0" fill="#db2777"/>
+</svg>

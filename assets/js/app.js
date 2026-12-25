@@ -874,14 +874,15 @@
     // its place in the list; tabindex lets a jump from a highlight tile or the
     // map move keyboard focus here. What's in it is built when it first shows
     // (dressCard), so the folded entries cost next to nothing until then
-    rec.el = h("li", { class: "tl-item lvl-0" + (hasCover(it) ? " has-cover" : ""), id: rec.id, tabindex: "-1", style: "--cat:" + catColor((it.categories || [])[0]) });
+    rec.el = h("li", { class: "tl-item lvl-0" + (hasCover(it) ? " has-cover" + (tierOf(it) === "key" ? "" : " is-small") : ""), id: rec.id, tabindex: "-1", style: "--cat:" + catColor((it.categories || [])[0]) });
     if (BOT) { dressCard(rec); fillDetails(rec); }   // crawlers get every entry's full text at once
     return rec.el;
   }
-  /* The band on top of a Key work card: the logo(s) of its organisation and a
-     picture of the work (data.js `cover`). The text under it says the same, so
-     it is hidden from assistive tech. styles.css "Covers" says where it shows. */
-  function hasCover(it) { return tierOf(it) === "key" && !!(it.cover || it.logo); }
+  /* The band on top of a card (lower outside Key work): the logo(s) of its
+     organisation and a picture of the work (data.js `cover`). The text under it
+     says the same, so it is hidden from assistive tech. styles.css "Covers"
+     says where it shows. */
+  function hasCover(it) { return !!(it.cover || (tierOf(it) === "key" && it.logo)); }
   function coverImg(src) {
     var img = h("img", { src: at(src), alt: "", loading: "lazy", decoding: "async" });
     img.addEventListener("error", function () { img.remove(); });

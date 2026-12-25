@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 104" preserveAspectRatio="xMaxYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Climbing step by step to the flag at the top -->
+  <path d="M350 92H545" stroke="#56657d" stroke-width="1.2" opacity=".55"/>
+  <path d="M366 92V78H402V64H438V50H474V36H540V92" stroke="#56657d" stroke-width="1.8" fill="#fff"/>
+  <path d="M403 47L398 61L385 74" stroke="#56657d" stroke-width="8.5"/><path d="M403 47L398 61L385 74" stroke="#fff" stroke-width="5.5"/>
+  <path d="M403 47L421 46L419 60" stroke="#56657d" stroke-width="8.5"/><path d="M403 47L421 46L419 60" stroke="#fff" stroke-width="5.5"/>
+  <path d="M383 75.5h7M418 61.500h8" stroke="#56657d" stroke-width="3.6"/>
+  <path d="M408 29L399 37L394 47" stroke="#56657d" stroke-width="7"/><path d="M408 29L399 37L394 47" stroke="#fff" stroke-width="4"/>
+  <path d="M404 26L416 28L408 50L398 47Z" stroke="#56657d" stroke-width="1.6" fill="#fff"/>
+  <path d="M412 30L421 39L431 33" stroke="#56657d" stroke-width="7"/><path d="M412 30L421 39L431 33" stroke="#fff" stroke-width="4"/>
+  <circle cx="415" cy="17" r="6" stroke="#56657d" stroke-width="1.6" fill="#fff"/>
+  <path d="M510 36V9" stroke="#56657d" stroke-width="2"/>
+  <path d="M510 11Q519 7 526 11T541 11V24Q533 28 526 24T510 24Z" stroke="#ea580c" stroke-width="2" fill="#ea580c" fill-opacity=".85"/>
+</svg>

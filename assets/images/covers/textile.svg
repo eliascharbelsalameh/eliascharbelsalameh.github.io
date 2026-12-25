@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 104" preserveAspectRatio="xMaxYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Textile recycling: an old T-shirt, the recycling arrows, a spool of new yarn -->
+  <path d="M362 28C366 36 382 36 386 28L400 32L412 48L401 56L395 49V88H353V49L347 56L336 48L348 32Z" fill="#fff" stroke="#56657d" stroke-width="1.7"/>
+  <g stroke="#d946ef" stroke-width="2.4"><path d="M428.8 52.2A18 18 0 0 1 460.9 45.4"/><path d="M463.2 57.8A18 18 0 0 1 431.1 64.6"/><path d="M462.5 37.5L461.8 46.4L453 45.6M429.5 72.5L430.2 63.6L439 64.4"/></g>
+  <path d="M498 33H534M498 77H534" stroke="none"/>
+  <path d="M502 34H530V76H502Z" fill="#fff" stroke="#56657d" stroke-width="1.6"/>
+  <path d="M502 40L530 45M502 47L530 52M502 54L530 59M502 61L530 66M502 68L530 73" stroke="#56657d" stroke-width="1.2"/>
+  <g stroke="#56657d" stroke-width="1.7" fill="#fff"><rect x="494" y="26" width="44" height="8" rx="3"/><rect x="494" y="76" width="44" height="8" rx="3"/></g>
+  <path d="M530 62C544 64 546 74 540 80C535 86 541 92 550 89" stroke="#56657d" stroke-width="1.3"/>
+</svg>

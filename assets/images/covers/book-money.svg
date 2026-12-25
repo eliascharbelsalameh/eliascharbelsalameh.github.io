@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 104" preserveAspectRatio="xMaxYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- A book on money: a plant growing from it, bearing coins -->
+  <path d="M376 76Q410 66 443 78Q476 66 510 76V89Q476 80 443 92Q410 80 376 89Z" stroke="#56657d" stroke-width="1.8" fill="#fff"/><path d="M443 78V92" stroke="#56657d" stroke-width="1.5"/><path d="M386 79Q410 73 434 81M452 81Q476 73 500 79" stroke="#56657d" stroke-width="1.1"/>
+  <path d="M443 76V32M443 60Q430 60 421 52M443 54Q456 54 466 48" stroke="#56657d" stroke-width="2"/>
+  <path d="M443 72C436 61 424 62 419 68C427 75 437 77 443 72ZM443 72L429 68.5" stroke="#56657d" stroke-width="1.5" fill="#fff"/>
+  <path d="M443 70C450 59 462 60 467 66C459 73 449 75 443 70ZM443 70L457 66.5" stroke="#56657d" stroke-width="1.5" fill="#fff"/>
+  <path d="M443 46C443 37 435 31 427 32C428 41 434 46 443 46ZM443 46L433 37" stroke="#56657d" stroke-width="1.5" fill="#fff"/>
+  <circle cx="413" cy="45" r="11.5" stroke="#db2777" stroke-width="2" fill="#fff"/><path d="M416.5 41.5C414.5 39.5 409.5 40 409.5 43C409.5 46 416.5 44 416.5 47.5C416.5 50.5 411.5 51 409.5 48.5M413 37.5V52.5" stroke="#db2777" stroke-width="1.6"/>
+  <circle cx="443" cy="21" r="11.5" stroke="#db2777" stroke-width="2" fill="#fff"/><path d="M446.5 17.5C444.5 15.5 439.5 16 439.5 19C439.5 22 446.5 20 446.5 23.5C446.5 26.5 441.5 27 439.5 24.5M443 13.5V28.5" stroke="#db2777" stroke-width="1.6"/>
+  <circle cx="474" cy="40" r="11.5" stroke="#db2777" stroke-width="2" fill="#fff"/><path d="M477.5 36.5C475.5 34.5 470.5 35 470.5 38C470.5 41 477.5 39 477.5 42.5C477.5 45.5 472.5 46 470.5 43.5M474 32.5V47.5" stroke="#db2777" stroke-width="1.6"/>
+</svg>

@@ -68,10 +68,11 @@
                             "assets/images/logos/usek.webp" or a list of two or
                             three for a joint lab (optional). Logos belong to
                             their organisations (see LICENSE).
-     cover        (string)  A picture for the band on top of a Key work card
-                            (importance 5), beside its logo(s), e.g.
+     cover        (string)  A picture for the band on top of a card, beside
+                            its logo(s); lower outside Key work, e.g.
                             "assets/images/covers/slam.svg" or a photo
-                            (optional). No cover and no logo: no band.
+                            (optional). Without one, only a Key work card
+                            (importance 5) with a logo gets a band.
      figures      (array)   Figures shown in the opened card, as thumbnails
                             that open full size (optional), each
                             { src:"assets/images/figures/…", caption:"…", alt:"…" }
@@ -265,6 +266,7 @@ window.PORTFOLIO = {
       ]
     },
     {
+      cover: "assets/images/covers/startup.svg",
       title: "IEEE RAS IAB Startups & Entrepreneurship (volunteer)",
       title_fr: "IEEE RAS IAB Startups & Entrepreneurship (volontariat)",
       org: "IEEE Robotics and Automation Society",
@@ -285,6 +287,7 @@ window.PORTFOLIO = {
       tags_fr: ["Leadership", "Entrepreneuriat", "Partenariats", "Événements"]
     },
     {
+      cover: "assets/images/covers/lead.svg",
       title: "IEEE Young Professionals R8 LEAD 2.0 Program",
       title_fr: "Programme IEEE Young Professionals R8 LEAD 2.0",
       org: "IEEE Region 8",
@@ -356,6 +359,7 @@ window.PORTFOLIO = {
       ]
     }
     ,{
+      cover: "assets/images/covers/chip.svg",
       title: "R&D Engineer, Embedded AI & Control (CDD)",
       title_fr: "Ingénieur R&D, IA embarquée & automatique (CDD)",
       org: "ADERA",
@@ -413,6 +417,7 @@ window.PORTFOLIO = {
       tags_fr: ["Enseignement", "Systèmes linéaires", "Automatique", "MATLAB/Simulink", "Mentorat"]
     }
     ,{
+      cover: "assets/images/covers/judo.svg",
       title: "Judo",
       title_fr: "Judo",
       org: "Arts Martiaux Pessac Madran",
@@ -460,6 +465,7 @@ window.PORTFOLIO = {
       tags_fr: ["MPC", "Apprentissage par renforcement", "Fonctions barrières de contrôle", "ADAS", "SCANeR studio", "MATLAB/Simulink"]
     },
     {
+      cover: "assets/images/covers/rendezvous.svg",
       title: "Cooperative Control of 6 Robots in Rendezvous",
       title_fr: "Commande coopérative de 6 robots en rendez-vous",
       org: "UTC, Control of Autonomous Cooperative Robots",
@@ -534,6 +540,7 @@ window.PORTFOLIO = {
       links: [{ label: "GitHub", url: "https://github.com/eliascharbelsalameh/Quadcopter_Backstepping_Control" }]
     },
     {
+      cover: "assets/images/covers/rise.svg",
       title: "RISE for Collaboration: Research Program",
       title_fr: "RISE for Collaboration : programme de recherche",
       org: "RISE",
@@ -577,6 +584,7 @@ window.PORTFOLIO = {
       tags_fr: ["Robotique", "Commande", "Estimation", "Optimisation", "Vision robotique"]
     },
     {
+      cover: "assets/images/covers/hdc.svg",
       title: "Hyperdimensional Computing for Neuromorphic Vision",
       title_fr: "Calcul hyperdimensionnel pour la vision neuromorphique",
       org: "UTC, Research Project (lead)",
@@ -712,6 +720,7 @@ window.PORTFOLIO = {
       links: [{ label: "Source code on request", label_fr: "Code source sur demande", url: "#contact" }]
     },
     {
+      cover: "assets/images/covers/ros.svg",
       title: "ROS2 Workshop (IC2AI'25)",
       title_fr: "Atelier ROS2 (IC2AI'25)",
       org: "IEEE Lebanon, Joint Chapter RA/IM/CS",
@@ -727,6 +736,7 @@ window.PORTFOLIO = {
       summary_fr: "Formation pratique ROS2 lors de l'atelier IC2AI'25."
     },
     {
+      cover: "assets/images/covers/insights.svg",
       title: "AI for Research and Insights - Gemini",
       title_fr: "L'IA pour la recherche et l'analyse - Gemini",
       org: "Coursera",
@@ -741,6 +751,7 @@ window.PORTFOLIO = {
       summary_fr: "Application de l'IA aux workflows de recherche et à la production d'analyses."
     },
     {
+      cover: "assets/images/covers/neuron.svg",
       title: "AI Fundamentals - Gemini",
       title_fr: "Fondamentaux de l'IA - Gemini",
       org: "Coursera",
@@ -757,6 +768,7 @@ window.PORTFOLIO = {
 
     /* ---- 2024 ------------------------------------------------------ */
     {
+      cover: "assets/images/covers/textile.svg",
       title: "Co-founder, Byssus (textile-waste recycling)",
       title_fr: "Cofondateur, Byssus (recyclage de déchets textiles)",
       org: "Byssus",
@@ -781,6 +793,7 @@ window.PORTFOLIO = {
       tags_fr: ["Entrepreneuriat", "Automatisation", "Prototypage", "Développement durable"]
     },
     {
+      cover: "assets/images/covers/podium.svg",
       title: "Huawei ICT Innovation Competition: 3rd place, MECA region",
       title_fr: "Huawei ICT Innovation Competition : 3e place, région MECA",
       org: "Huawei",
@@ -798,6 +811,7 @@ window.PORTFOLIO = {
       tags_fr: ["Innovation", "Concours"]
     },
     {
+      cover: "assets/images/covers/seedling.svg",
       title: "Seeds for the Future: MECA Program",
       title_fr: "Seeds for the Future : programme MECA",
       org: "Huawei",
@@ -814,6 +828,7 @@ window.PORTFOLIO = {
       tags_fr: ["TIC", "Tech4Good", "Leadership"]
     },
     {
+      cover: "assets/images/covers/bootcamp.svg",
       title: "AI Bootcamp",
       title_fr: "Bootcamp IA",
       org: "ZAKA AI",
@@ -830,6 +845,7 @@ window.PORTFOLIO = {
       tags_fr: ["IA", "Apprentissage automatique", "Apprentissage profond"]
     },
     {
+      cover: "assets/images/covers/antenna.svg",
       title: "Telecommunications Intern, RAN Capacity",
       title_fr: "Stagiaire télécommunications, capacité RAN",
       org: "Alfa Telecommunications",
@@ -854,6 +870,7 @@ window.PORTFOLIO = {
       tags_fr: ["RAN", "Télécom", "Optimisation réseau", "Analyse de données"]
     },
     {
+      cover: "assets/images/covers/balance.svg",
       title: "Self-Balancing Robot",
       title_fr: "Robot auto-équilibré",
       org: "Personal Project",
@@ -894,6 +911,7 @@ window.PORTFOLIO = {
       links: [{ label: "GitHub", url: "https://github.com/eliascharbelsalameh/self-balancing-robot" }]
     },
     {
+      cover: "assets/images/covers/hri.svg",
       title: "Martial-Arts Assistant on Pepper (HRI)",
       title_fr: "Assistant d'arts martiaux sur Pepper (IHR)",
       org: "USEK (GIN456)",
@@ -938,6 +956,7 @@ window.PORTFOLIO = {
       ]
     },
     {
+      cover: "assets/images/covers/rag.svg",
       title: "Retrieval-Augmented Generation Chatbot (Web App)",
       title_fr: "Chatbot à génération augmentée par récupération (application web)",
       org: "Personal Project",
@@ -967,6 +986,7 @@ window.PORTFOLIO = {
       links: [{ label: "GitHub", url: "https://github.com/eliascharbelsalameh/Chatbot_RAG_Webapp" }]
     },
     {
+      cover: "assets/images/covers/emotion.svg",
       title: "Emotion Analysis: NLP Classifier",
       title_fr: "Analyse des émotions : classifieur TALN",
       org: "Personal Project",
@@ -996,6 +1016,7 @@ window.PORTFOLIO = {
       links: [{ label: "GitHub", url: "https://github.com/eliascharbelsalameh/emotion_analysis" }]
     },
     {
+      cover: "assets/images/covers/models.svg",
       title: "AI Model Portfolio: Vision & Regression",
       title_fr: "Portfolio de modèles IA : vision & régression",
       org: "Academic USEK Projects",
@@ -1055,6 +1076,7 @@ window.PORTFOLIO = {
         { label: "Function Approx.", url: "https://github.com/eliascharbelsalameh/Function_Approximation-AI" }
       ]
     },{
+      cover: "assets/images/covers/chair.svg",
       title: "Chair, IEEE USEK Student Branch",
       title_fr: "Président, IEEE USEK Student Branch",
       org: "IEEE",
@@ -1084,6 +1106,7 @@ window.PORTFOLIO = {
 
     /* ---- 2023 ------------------------------------------------------ */
     {
+      cover: "assets/images/covers/grading.svg",
       title: "Teaching & Research Assistant",
       title_fr: "Assistant d'enseignement et de recherche",
       org: "USEK, Electrical & Electronics Eng.",
@@ -1111,6 +1134,7 @@ window.PORTFOLIO = {
       tags_fr: ["Enseignement", "Automatisation", "Mentorat"]
     },
     {
+      cover: "assets/images/covers/solar.svg",
       title: "Installing Solar PV Systems for Residential Use",
       title_fr: "Installation de systèmes photovoltaïques résidentiels",
       org: "Apave",
@@ -1127,6 +1151,7 @@ window.PORTFOLIO = {
       tags_fr: ["Photovoltaïque", "Réseaux électriques"]
     },
     {
+      cover: "assets/images/covers/water.svg",
       title: "Electrical Engineering Intern",
       title_fr: "Stagiaire en génie électrique",
       org: "EMCO Group",
@@ -1150,6 +1175,7 @@ window.PORTFOLIO = {
       tags_fr: ["Conception électrique", "API", "Automatisation", "P&ID"]
     },
     {
+      cover: "assets/images/covers/levelup.svg",
       title: "Level Up Leadership Program 2023",
       title_fr: "Programme Level Up Leadership 2023",
       org: "Level Up",
@@ -1163,6 +1189,7 @@ window.PORTFOLIO = {
       summary_fr: "Programme structuré de développement du leadership validé."
     },
     {
+      cover: "assets/images/covers/organise.svg",
       title: "Vice Chair, IEEE USEK Student Branch",
       title_fr: "Vice-président, IEEE USEK Student Branch",
       org: "IEEE",
@@ -1194,6 +1221,7 @@ window.PORTFOLIO = {
 
     /* ---- 2022 ------------------------------------------------------ */
     {
+      cover: "assets/images/covers/treasurer.svg",
       title: "Treasurer, IEEE USEK Student Branch",
       title_fr: "Trésorier, IEEE USEK Student Branch",
       org: "IEEE",
@@ -1261,6 +1289,7 @@ window.PORTFOLIO = {
 
     /* ---- 2006 ------------------------------------------------------ */
     {
+      cover: "assets/images/covers/bac.svg",
       title: "French & Lebanese Double Baccalaureate: General Sciences",
       title_fr: "Double baccalauréat franco-libanais : sciences générales",
       org: "Collège Saint Joseph Antoura (CSJA), AEFE",
@@ -1277,6 +1306,7 @@ window.PORTFOLIO = {
 
     /* ---- Personal / Athletics ---- */
     {
+      cover: "assets/images/covers/squat.svg",
       title: "Back Squat: 166 kg (1-rep-max PR)",
       title_fr: "Squat arrière : 166 kg (record max sur 1 rép.)",
       org: "Strength training",
@@ -1291,6 +1321,7 @@ window.PORTFOLIO = {
       tags_fr: ["Force", "Powerlifting", "166 kg"]
     },
     {
+      cover: "assets/images/covers/squat-reps.svg",
       title: "Back Squat: 140 kg x 5",
       title_fr: "Squat arrière : 140 kg × 5",
       org: "Strength training",
@@ -1305,6 +1336,7 @@ window.PORTFOLIO = {
       tags_fr: ["Force", "Powerlifting", "140 kg"]
     },
     {
+      cover: "assets/images/covers/deadlift.svg",
       title: "Deadlift: 180 kg (1-rep-max PR)",
       title_fr: "Soulevé de terre : 180 kg (record max sur 1 rép.)",
       org: "Strength training",
@@ -1319,6 +1351,7 @@ window.PORTFOLIO = {
       tags_fr: ["Force", "Powerlifting", "180 kg"]
     },
     {
+      cover: "assets/images/covers/bench.svg",
       title: "Bench Press: 120 kg × 2",
       title_fr: "Développé couché : 120 kg × 2",
       org: "Strength training",
@@ -1333,6 +1366,7 @@ window.PORTFOLIO = {
       tags_fr: ["Force", "Développé couché", "120 kg"]
     },
     {
+      cover: "assets/images/covers/run.svg",
       title: "Completed an 8K run",
       title_fr: "Course de 8 km terminée",
       org: "Running",
@@ -1347,6 +1381,7 @@ window.PORTFOLIO = {
       tags_fr: ["Course à pied", "Endurance", "8 km"]
     },
     {
+      cover: "assets/images/covers/book-money.svg",
       title: "Reading: \"Rich Dad Poor Dad\" by Robert Kiyosaki",
       title_fr: "Lecture : « Rich Dad Poor Dad » de Robert Kiyosaki",
       org: "Reading",
@@ -1361,6 +1396,7 @@ window.PORTFOLIO = {
       tags_fr: ["Lecture", "Finance personnelle"]
     },
     {
+      cover: "assets/images/covers/book-mastery.svg",
       title: "Reading: \"Mastery\" by Robert Greene",
       title_fr: "Lecture : « Mastery » de Robert Greene",
       org: "Reading",
@@ -1376,6 +1412,7 @@ window.PORTFOLIO = {
     },
     {
       id: "reading-the-prince-by-nicolo-mac-2026-06",
+      cover: "assets/images/covers/book-prince.svg",
       title: "Reading: \"The Prince\" by Niccolò Machiavelli",
       title_fr: "Lecture : « Le Prince » de Machiavel",
       org: "Reading",
@@ -1390,6 +1427,7 @@ window.PORTFOLIO = {
       tags_fr: ["Lecture", "Développement personnel"]
     },
     {
+      cover: "assets/images/covers/chess.svg",
       title: "Started playing chess",
       title_fr: "Début de la pratique des échecs",
       org: "Chess",

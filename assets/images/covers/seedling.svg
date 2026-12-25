@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 104" preserveAspectRatio="xMaxYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- A seedling whose roots are circuit traces -->
+  <path d="M372 54H520" stroke="#56657d" stroke-width="1.6"/>
+  <path d="M446 54C446 46 444 40 446 30" stroke="#56657d" stroke-width="2"/>
+  <g stroke="#56657d" stroke-width="1.6" fill="#fff"><path d="M445 39C434 42 416 37 413 20C430 17 444 24 445 39Z"/><path d="M446 31C448 19 462 13 478 16C475 30 461 36 446 31Z"/><path d="M445 39C437 33 429 28 421 26M446 31C454 25 461 22 469 21" stroke-width="1.1" fill="none"/></g>
+  <path d="M446 54V85M440 54V63L428 75H409M434 54V58L426 66H388M440 63V79L433 86H420M452 54V63L464 75H483M458 54V58L466 66H504M452 63V79L459 86H472" stroke="#ef4444" stroke-width="1.8"/>
+  <g stroke="#ef4444" stroke-width="1.7" fill="#fff"><circle cx="446" cy="88.5" r="3.4"/><circle cx="405.5" cy="75" r="3.4"/><circle cx="384.5" cy="66" r="3.4"/><circle cx="416.5" cy="86" r="3.4"/><circle cx="486.5" cy="75" r="3.4"/><circle cx="507.5" cy="66" r="3.4"/><circle cx="475.500" cy="86" r="3.4"/></g>
+</svg>

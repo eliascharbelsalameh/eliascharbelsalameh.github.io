@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 104" preserveAspectRatio="xMaxYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- A book on mastery: a long path of steps up to a peak -->
+  <path d="M376 76Q410 66 443 78Q476 66 510 76V89Q476 80 443 92Q410 80 376 89Z" stroke="#56657d" stroke-width="1.8" fill="#fff"/><path d="M443 78V92" stroke="#56657d" stroke-width="1.5"/><path d="M386 79Q410 73 434 81M452 81Q476 73 500 79" stroke="#56657d" stroke-width="1.1"/>
+  <path d="M400 72L452 16L500 72" stroke="#56657d" stroke-width="1.7" fill="#fff"/>
+  <path d="M414 68H424V59H433V50H441V41H448V30H452" stroke="#db2777" stroke-width="2.6"/>
+  <path d="M452 16V6" stroke="#56657d" stroke-width="1.6"/>
+  <path d="M452 6L465 9.500L452 13Z" stroke="#db2777" stroke-width="1.6" fill="#db2777"/>
+</svg>
