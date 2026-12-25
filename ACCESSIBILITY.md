@@ -7,9 +7,11 @@ at level AA.
 
 ## What the site does
 
-- **Keyboard.** Everything that works with a mouse also works with the keyboard.
-  A "Skip to timeline" link comes first, and focus is always visible. `/` jumps
-  to the search box and `Escape` closes the open preview, then the menu.
+- **Keyboard.** Everything that works with a mouse also works with the
+  keyboard. A "Skip to timeline" link comes first, and focus is always visible.
+  `/` jumps to the search box and `Escape` closes the open preview, then the
+  menu. What you Tab to is scrolled clear of the back-to-top button and the
+  narration player, and on a phone a Highlights tile is swiped fully into view.
 - **Previews on hover.** The preview that opens over a timeline entry also opens
   when the entry has keyboard focus. It stays open while the pointer is over it
   and `Escape` closes it without moving the pointer (WCAG 1.4.13).
@@ -36,17 +38,20 @@ at level AA.
   about a second and a half. It covers no text and takes no clicks: the page can
   be read and used, with a mouse, a finger or the keyboard, while it plays.
 - **Larger text.** The layout follows your browser's text size as well as its
-  zoom: with larger text the header and the hero change to their narrower form.
-- **Contrast themes.** Under a Windows contrast theme the pressed buttons and the
-  player card's bars use your theme's own highlight colour.
+  zoom: with larger text the header and the hero change to their narrower form,
+  and at twice the size a phone still needs no sideways scrolling.
+- **Contrast themes.** Under a Windows contrast theme the pressed buttons and
+  the player card's bars use your theme's own highlight colour, and logos and
+  the cards' drawings keep their own background.
 - **Contrast.** Text and controls aim for at least 4.5:1 contrast (3:1 for large
   text and icons) in both the light and the dark theme.
-- **Screen readers.** Buttons and regions have labels, the page language changes
-  to French when you choose French, and the number of matching entries is
-  announced when you filter. Decorative pictures and animations are hidden from
-  screen readers.
+- **Screen readers.** Buttons and regions have labels, the page language
+  changes to French when you choose French, and the number of matching entries
+  is announced when you filter. The French page says that the blog is in
+  English. Decorative pictures and animations are hidden from screen readers.
 - **Without JavaScript.** Every timeline entry is still listed, most important
-  first. The blog pages are plain HTML.
+  first. The section links stay on screen, and the menu and theme buttons,
+  which need JavaScript, are left out. The blog pages are plain HTML.
 - **Themes and print.** Light and dark themes follow your system until you pick
   one. The page prints as a short CV, with real headings and links in the PDF.
 
@@ -90,4 +95,4 @@ If something gets in your way, please say so:
 
 Saying which page, browser and assistive technology you were using helps.
 
-_Last reviewed: 23 December 2026._
+_Last reviewed: 25 December 2026._

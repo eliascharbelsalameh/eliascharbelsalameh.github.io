@@ -149,9 +149,10 @@ shared time axis. You don't edit it directly. Its lane comes from the entry:
 | Personal | anything in the `personal` category (overrides the above) |
 
 The axis covers roughly the last five years. Anything older is cut off at the left
-edge rather than squashing everything else. (The small copy of this map that
-appears beside a projected card shows an entry that starts before the axis with an
-arrow and a note such as "since 2006".)
+edge rather than squashing everything else. (The small copy of this map that appears
+beside a projected card shows an entry that starts before the axis with an arrow and
+a note such as "since 2006".) On touch screens the map's rows are spaced further
+apart, so that each bar can be tapped.
 
 ### Skills that link to your work
 A skill in the `skills` array becomes a clickable filter when it appears, as a
@@ -236,14 +237,15 @@ white and against the dark card (`#151c2c`). Avoid the link blue (`#2563eb`), th
 or a status.
 
 ### Contact buttons
-The hero's first button is **Email me** (from `profile.email`), followed by
-LinkedIn and GitHub. In the footer, the e-mail address has a **copy** button
-beside it (a tick and "Copied" confirm it; screen readers hear it too). The header
-has a **Contact** button at every width that jumps to the contact block at the
-bottom. The header's **Blog** link and the footer's **Blog · Atom feed** links lead
-to the blog, which is in English; someone who was reading the French page comes back
-to it from there. The copy of your contact links in `index.html` and `fr/index.html`
-is written by `node tools/build.mjs`, so you only ever change them in `data.js`.
+The hero's first button is **Email me** (from `profile.email`), followed by LinkedIn
+and GitHub. In the footer, the e-mail address has a **copy** button beside it (a
+tick and "Copied" confirm it; screen readers hear it too). The header has a
+**Contact** button at every width that jumps to the contact block at the bottom. The
+header's **Blog** link and the footer's **Blog · Atom feed** links lead to the blog,
+which is in English (the French page says so beside the links); someone who was
+reading the French page comes back to it from there. The copy of your contact links
+in `index.html` and `fr/index.html` is written by `node tools/build.mjs`, so you
+only ever change them in `data.js`.
 
 ### CV download (off by default)
 The timeline itself is the showcase, so there is no "Download CV" button unless you ask
@@ -356,15 +358,15 @@ skill's English name in `data.js`: after renaming a skill, old links to it open 
 default view.
 
 ### Link straight to one entry
-Every card has its own address, `#entry-…`. Clicking a Highlights tile or a bar on the
-map puts it in the address bar, so you can copy it from there. Opening such a link
-scrolls to that card and opens it fully, in whichever order and view the visitor
-has chosen. The address is made from the English title and start date, so
-**editing the words of an entry's title changes its link** (punctuation changes
-don't). Add `id: "phd"` to an entry in `data.js` to pin it to `#entry-phd` instead.
-Its narration is filed under the same name, so rename the key in `scripts.json` and
-the clips too ([section 7](#7-logos-figures-and-narration)), or the card loses its
-listen button.
+Every card has its own address, `#entry-…`. Clicking a Highlights tile or a bar on
+the map marks it as pressed, then puts the card's address in the address bar, so you
+can copy it from there. Opening such a link scrolls to that card and opens it fully,
+in whichever order and view the visitor has chosen. The address is made from the
+English title and start date, so **editing the words of an entry's title changes its
+link** (punctuation changes don't). Add `id: "phd"` to an entry in `data.js` to pin
+it to `#entry-phd` instead. Its narration is filed under the same name, so rename
+the key in `scripts.json` and the clips too
+([section 7](#7-logos-figures-and-narration)), or the card loses its listen button.
 
 ### Visitor shortcuts
 - **`/`**: jump to the search box; **`Esc`**: close a card preview, or clear the search box.

@@ -31,6 +31,9 @@
 
 .blog-main { padding: clamp(1.5rem, 4vw, 3rem) 0 clamp(2.5rem, 5vw, 4rem); }
 .blog-wrap { max-width: 46rem; }
+/* the list and the posts: about 70 characters a line. On a wider screen the
+   text grows a little rather than the column getting thin under the header */
+.blog-wrap:not(.nf) { max-width: 38rem; }
 
 /* 404 (written by tools/build.mjs): a terminal that can't find the page */
 .nf { padding-top: clamp(.5rem, 5vw, 3rem); }
@@ -74,7 +77,7 @@
 .post-card-title a { color: var(--text); }
 .post-card-title a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }   /* whole card clickable */
 .post-card-title a:hover { text-decoration: none; }
-.post-card-desc { margin: .4rem 0 0; color: var(--text-muted); font-size: var(--fs-ui); }
+.post-card-desc { margin: .4rem 0 0; color: var(--text-muted); font-size: var(--fs-ui); max-width: 64ch; }
 
 /* shared bits */
 .post-meta { margin: 0; font-family: var(--font-mono); font-size: var(--fs-meta); color: var(--text-muted); font-variant-numeric: tabular-nums; }
@@ -90,6 +93,12 @@
 
 .prose { font-size: 1.0625rem; line-height: 1.75; }
 .prose > * { margin: 0 0 1.15rem; }
+@media screen and (min-width: 48em) { .prose { font-size: 1.125rem; } }
+/* no word left alone on a last line, and titles with lines of about the same length */
+@media screen {
+  .prose p, .prose li, .post-card-desc, .post-author p { text-wrap: pretty; }
+  .post-title, .post-card-title { text-wrap: balance; }
+}
 .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 { margin: 2.2rem 0 .8rem; scroll-margin-top: calc(var(--header-h, 61px) + 12px); }
 .prose h2 { font-size: 1.5rem; }
 .prose h3 { font-size: 1.2rem; }

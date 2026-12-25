@@ -122,6 +122,11 @@ html[data-theme="dark"] {
    (app.js keeps this, the filter bar's top and --ctl-h in sync) */
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h, 61px) + 6px); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* up to about here the back-to-top button stands over the page's column: a
+   button reached with Tab stops above it, not under it (while the player is
+   up, app.js pads for that too). Not on a very short screen (a phone on its
+   side, 400% zoom): too little would be left, and focus lands under the header */
+@media (max-width: 78em) and (min-height: 30em) { html { scroll-padding-bottom: 4.75rem; } }
 
 body {
   margin: 0;
@@ -245,6 +250,11 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.9; }
 @keyframes read-progress { to { transform: scaleX(1); } }
 .header-actions { display: flex; align-items: center; gap: .55rem; margin-left: 1.2rem; }
 .header-contact { flex: none; }
+/* French only (the tag is empty in English): the blog is in English */
+.site-nav .lang-tag { margin-left: .25rem; padding: 0 .15rem; border: 1px solid var(--border-strong); border-radius: 4px; font-size: var(--fs-micro); font-weight: 600; line-height: 1.35; }
+.site-nav .lang-tag:empty { display: none; }
+/* just above the width where the links fold away, the tag needs their spacing */
+@media (min-width: 61.3125em) and (max-width: 66em) { html[lang="fr"] .site-nav { gap: .75rem; } }
 
 .theme-toggle, .menu-toggle {
   display: grid; place-items: center; width: 38px; height: 38px; border-radius: 999px; flex: none;
@@ -497,8 +507,10 @@ html.deal .pa-seg i {
     content-visibility: auto; overflow-clip-margin: 90px;
   }
   html.is-jumping :is(.highlights-section, .map-frame, .tl-item, .skills-section, .site-footer) { content-visibility: visible; }   /* app.js realHeights */
+  .highlights-section.is-real, .map-frame.is-real, .tl-item.is-real, .skills-section.is-real, .site-footer.is-real { content-visibility: visible; }   /* the same, above a jump's target only */
   .highlights-section { contain-intrinsic-block-size: auto 760px; }
   .map-frame { contain-intrinsic-block-size: auto 347px; }
+  @media (pointer: coarse) { .map-frame { contain-intrinsic-block-size: auto 427px; } }   /* wider rows */
   .tl-item { contain-intrinsic-block-size: auto 166px; }
   .by-importance.view-grid .has-cover { contain-intrinsic-block-size: auto 250px; }
   .by-importance.view-grid .has-cover.is-small { contain-intrinsic-block-size: auto 184px; }
@@ -1353,6 +1365,27 @@ html.deal .pa-seg i {
           mask-image: linear-gradient(90deg, transparent, #000 1.2rem);
 }
 .map-mark.is-dim { opacity: .16; }
+/* a finger needs more than a mouse: rows 24px apart (app.js places the bars by
+   these), thicker bars, and a tap area 24px high and, where the next bar in the
+   row leaves room, 24px wide. It lies under the other bars, so it never takes
+   a tap aimed at one of them */
+@media (pointer: coarse) {
+  .map { --map-row: 24px; --map-top: 7px; --map-pad: 0px; }
+  .map-mark { height: 10px; }
+  .map-mark::before { z-index: -1; inset: -7px min(-2px, calc((100% - 24px) / 2)); }
+  .map-mark.is-point::before { inset: -7.5px; }
+  .map-mark.is-clipped { -webkit-mask-clip: no-clip; mask-clip: no-clip; }   /* a mask would cut the tap area off too */
+  .map-mark.is-upcoming::before { inset: -8.5px 0 -8.5px min(-2px, calc(100% - 24px)); }
+}
+/* just tapped: said at once, while the card it leads to is being made ready
+   (app.js jumpHandler) */
+.hl-tile.is-pressed {
+  border-color: var(--cat); background-color: color-mix(in srgb, var(--cat) 10%, var(--surface));
+  box-shadow: 0 0 0 2px var(--cat); transition: none;
+}
+.map-mark.is-pressed, .map.has-focus .map-mark.is-pressed {
+  opacity: 1; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--c); transition: none;
+}
 /* a projected card (see "The projection") lights up its own bar */
 .map.has-focus .map-mark { opacity: .2; }
 .map.has-focus .map-mark.is-focus { opacity: 1; z-index: 2; transform: scaleY(1.6); box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--c); }
@@ -1886,6 +1919,21 @@ body::before {
   .site-nav a[aria-current="true"]::after { display: none; }
   .header-actions { margin-left: auto; gap: .4rem; }
 }
+/* without JavaScript the menu button can't open anything: on the home page
+   the section links take a row of their own under the header, which then
+   scrolls away with the page rather than cover a tall strip of it (the blog
+   pages, whose links always show, hide their theme button with <noscript>) */
+html:not(.js) .page-home :is(.menu-toggle, .theme-toggle) { display: none; }
+@media (max-width: 61.25em) {
+  html:not(.js):has(.page-home) { scroll-padding-top: 6px; }
+  html:not(.js) .page-home .site-header { position: static; }
+  html:not(.js) .page-home .header-inner { flex-wrap: wrap; row-gap: .2rem; }
+  html:not(.js) .page-home .site-nav {
+    display: flex; order: 1; position: static; flex-direction: row; flex-wrap: wrap; width: 100%;
+    padding: 0; background: none; border: 0; box-shadow: none;
+  }
+  html:not(.js) .page-home .site-nav a { padding: .2rem .35rem; font-size: var(--fs-ui); }
+}
 @media (max-width: 53.75em) {
   .hero-inner { grid-template-columns: minmax(0, 1fr); grid-template-areas: "text" "stats" "visual"; }   /* the figures first: proof before the self-rated card */
   .hero:not(:has(~ *)) .hero-visual { display: none; }   /* they come after the card in the code: it waits until something follows the hero, so until all of them are here, or it would show in their place for a moment (:last-child can't tell: it never matches while its parent is still arriving) */
@@ -1961,7 +2009,56 @@ body::before {
 @media (max-height: 30em) { .controls { position: static; } }
 /* text set much larger on a phone: the header's Contact is its icon (the name stays for assistive tech) */
 @media (max-width: 17em) {
+  .controls-meta { flex-wrap: wrap; }
+  /* the key figures grow with the text, one to a row (above, the screen's width
+     holds them back so two fit) */
+  .hero-stats { grid-template-columns: minmax(0, 1fr); }
+  .hero-stats .stat-value { font-size: var(--fs-lead); }
+  /* "View in timeline" stays inside its tile */
+  .hl-foot { flex-wrap: wrap; }
+  .hl-foot .hl-go { min-width: 0; white-space: normal; }
   .header-contact span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+/* text set twice as large, or half as large again on the smallest phones
+   (these sizes follow that setting): let rows wrap and tighten the header, so
+   nothing is wider than the screen */
+@media (max-width: 13.5em) {
+  .header-inner { width: calc(100% - 1rem); gap: 4px; }
+  .header-actions { gap: 4px; }
+  .header-contact { padding-inline: 11px; }
+  .lang-toggle { padding: 0 4px; }
+  /* buttons wrap their text; the address breaks before its @ (app.js iconLink) */
+  .footer-links .btn { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: break-word; padding-inline: 12px; gap: 6px; border-radius: 22px; }
+  .footer-links .btn span { min-width: 0; }
+  .mail-pair { max-width: 100%; }
+  .footer-links .mail-pair .btn:first-child { padding-inline: 10px; }
+  .mail-pair .btn:first-child svg { display: none; }   /* its room goes to the address */
+  .mail-pair .btn:first-child { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+  .footer-links .copy-btn { flex: none; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+  .section-title { flex-wrap: wrap; }
+  /* as large as the longest word allows: --word letters (app.js; 12 without
+     it), each .6em wide in this font, in the width of .wrap */
+  .section-head h2, .page-home .footer-cta h2 { font-size: min(var(--fs-h2), calc((100vw - 2.5rem) / (var(--word, 12) * .61))); min-width: 0; overflow-wrap: break-word; }
+  .controls { padding-inline: 8px; }
+  .search { padding-inline: 10px; }
+  .seg { flex: 0 1 auto; flex-wrap: wrap; max-width: 100%; border-radius: 22px; }
+  .result-count { white-space: normal; }
+  .skills-grid { grid-template-columns: minmax(0, 1fr); }
+  .skill-group h3 span:first-child { min-width: 0; overflow-wrap: anywhere; }
+  .chip, .tl-tag { max-width: 100%; overflow-wrap: anywhere; }
+  .tl-figs { grid-template-columns: minmax(0, 1fr); }
+  .map { --map-label: 5rem; }
+  .map-label { padding-right: 4px; overflow-wrap: anywhere; }
+  .pcard-top { grid-template-columns: auto minmax(0, 1fr); }
+  .pcard-photo { grid-column: 1 / -1; justify-self: center; }
+}
+
+/* no word left alone on a last line, and titles that wrap to lines of about
+   the same length. Screen only: the printed CV stays as it is */
+@media screen {
+  .hero-tagline, .hero-summary, .section-sub, .tl-org, .tl-key, .tl-summary, .tl-highlights li, .hl-org, .hl-sum { text-wrap: pretty; }
+  .section-head h2, .tl-title, .hl-title { text-wrap: balance; }
 }
 
 /* ---------------------------- Intro splash -------------------------------- */
@@ -2066,6 +2163,11 @@ html[data-theme="dark"].splash-on .splash {
   [aria-pressed="true"] .count { color: inherit !important; background: none !important; }
   .pcard, .pa-seg { outline: 1px solid; }
   .pa-seg i { forced-color-adjust: none; background: Highlight; }
+  /* logos and the cards' drawings are dark lines made for their own light
+     ground (or, in the dark theme, turned light on dark): they keep it */
+  .logo-plate, .tl-logo, .tl-cover { forced-color-adjust: none; }
+  .hl-foot .logo-plate { --k: .7; gap: 9px 6px; justify-content: center; height: 28px; margin-bottom: -4px; padding: 3px 7px; background: #fff; border-radius: 6px; mix-blend-mode: normal; }
+  .hl-tile.is-pressed, .map-mark.is-pressed { outline: 2px solid Highlight; outline-offset: 2px; }
 }
 
 /* ------------------------------- Print ------------------------------------ */

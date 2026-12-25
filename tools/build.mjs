@@ -490,6 +490,7 @@ ${o.article.tags.map((t) => `  <meta property="article:tag" content="${esc(t)}" 
   <link rel="preload" href="${o.rel}assets/fonts/roboto-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="${o.rel}assets/css/styles.css" />
   <link rel="stylesheet" href="${o.rel}assets/css/blog.css" />
+  <noscript><style>.theme-toggle { display: none; }</style></noscript>   <!-- it needs JavaScript -->
 
 ${THEME_SCRIPT}
 
@@ -851,6 +852,7 @@ function frenchHome(html, D, P, T) {
   const put = { ph: "placeholder", aria: "aria-label", title: "title" };
   return fillRegions(html, homeRegions(D, P, T, "fr"), "index.html")
     .replace(`<html lang="en"`, `<html lang="fr"`)
+    .replace(/<a\b[^<>]*\sdata-en-only\b/g, `$& hreflang="en"`)   // the blog is in English only
     .replace(`<head>`, `<head>\n  <!-- ${GENERATED} from index.html. Edit that and re-run the build, not this file. -->`)
     .replace(`href="fr/" hreflang="fr"`, `href="../" hreflang="en"`)
     .replace(`<span id="lang-label">FR<`, `<span id="lang-label">EN<`)
@@ -1002,6 +1004,7 @@ function notFoundPage(D, P) {
   <link rel="preload" href="${rel}assets/fonts/roboto-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="${rel}assets/css/styles.css" />
   <link rel="stylesheet" href="${rel}assets/css/blog.css" />
+  <noscript><style>.theme-toggle { display: none; }</style></noscript>   <!-- it needs JavaScript -->
 
 ${THEME_SCRIPT}
 </head>

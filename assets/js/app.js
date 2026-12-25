@@ -13,7 +13,7 @@
      via parallel `*_fr` fields (see tf() below). */
   var I18N = {
     en: {
-      nav_about: "About", nav_highlights: "Highlights", nav_timeline: "Timeline", nav_skills: "Skills", nav_blog: "Blog",
+      nav_about: "About", nav_highlights: "Highlights", nav_timeline: "Timeline", nav_skills: "Skills", nav_blog: "Blog", blog_tag: "", blog_note: "",
       feed: "Atom feed",
       nav_label: "Sections", menu: "Menu", contact_btn: "Contact", skip: "Skip to timeline",
       lang_switch: "FR, switch to French",
@@ -80,7 +80,7 @@
       shown: function (a, b) { return a + " of " + b + " shown"; }
     },
     fr: {
-      nav_about: "Profil", nav_highlights: "Points forts", nav_timeline: "Parcours", nav_skills: "Compétences", nav_blog: "Blog",
+      nav_about: "Profil", nav_highlights: "Points forts", nav_timeline: "Parcours", nav_skills: "Compétences", nav_blog: "Blog", blog_tag: "EN", blog_note: " (en anglais)",
       feed: "Flux Atom",
       nav_label: "Sections", menu: "Menu", contact_btn: "Contact", skip: "Aller au parcours",
       lang_switch: "EN, passer en anglais",
@@ -429,6 +429,14 @@
     var label = $("#lang-label"), btn = $("#lang-toggle");
     if (label) label.textContent = LANG === "fr" ? "EN" : "FR";
     if (btn) { btn.href = at(LANG === "fr" ? "?lang=en" : "fr/"); btn.hreflang = LANG === "fr" ? "en" : "fr"; }
+    // the blog is in English: the French page says so to browsers too
+    $$("a[data-en-only]").forEach(function (a) {
+      if (LANG === "fr") a.setAttribute("hreflang", "en"); else a.removeAttribute("hreflang");
+    });
+    // with very large text a section title is as big as its longest word allows
+    $$(".section-head h2, .footer-cta h2").forEach(function (el) {
+      el.style.setProperty("--word", Math.max.apply(null, el.textContent.trim().split(/\s+/).map(function (w) { return w.length; })));
+    });
     applyMeta();
   }
 
@@ -521,7 +529,9 @@
   /* ------------------------------- HERO ----------------------------------- */
   /* icon + label link, built as nodes so label text is never parsed as HTML */
   function iconLink(cls, href, ico, label, external) {
-    var a = h("a", { class: cls, href: at(href), html: ico }, h("span", {}, label));
+    var at1 = String(label).indexOf("@");   // where an e-mail address may wrap (large text, narrow screen)
+    var a = h("a", { class: cls, href: at(href), html: ico },
+      at1 > 0 ? h("span", {}, label.slice(0, at1), h("wbr"), label.slice(at1)) : h("span", {}, label));
     if (external) { a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener"); }
     return a;
   }
@@ -1815,18 +1825,35 @@
      (styles.css "Off the screen"), and a jump past them would land off its
      mark. So everything takes its real height as a jump starts; two frames
      later the browser has noted those heights and can skip the parts again. */
+  /* upTo: the jump's target, when we know it. Only what comes before it in the
+     page decides where it sits, so the rest can stay skipped (on a slow phone
+     laying out every card takes most of the wait). */
   var holdUntil = 0;   // (while a link to one card settles, they keep it)
-  function realHeights() {
+  function realHeights(upTo) {
     var d = document.documentElement;
-    d.classList.add("is-jumping");
+    if (upTo) $$(".highlights-section, .map-frame, .tl-item, .skills-section, .site-footer").forEach(function (el) {
+      if (el === upTo || el.compareDocumentPosition(upTo) & Node.DOCUMENT_POSITION_FOLLOWING) el.classList.add("is-real");
+    });
+    else d.classList.add("is-jumping");
     clearTimeout(realHeights.timer);
     realHeights.timer = setTimeout(function () {
-      requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.remove("is-jumping"); }); });
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          d.classList.remove("is-jumping");
+          $$(".is-real").forEach(function (el) { el.classList.remove("is-real"); });
+        });
+      });
     }, Math.max(0, holdUntil - Date.now()));
   }
   function scrollToEl(el, instant) {
-    realHeights();
+    realHeights(el);
     var top = Math.max(0, pageTop(el) - jumpOffset());
+    // near the end of the page, what comes after counts too: a page still too
+    // short (estimated heights) would stop the scroll early
+    if (top > document.documentElement.scrollHeight - window.innerHeight) {
+      realHeights();
+      top = Math.max(0, pageTop(el) - jumpOffset());
+    }
     if (instant) {
       // behavior "auto" would defer to the page's CSS smooth scrolling
       var html = document.documentElement, prev = html.style.scrollBehavior;
@@ -1854,13 +1881,31 @@
     clearTimeout(r.flashTimer);
     r.flashTimer = setTimeout(function () { r.el.classList.remove("is-flash"); }, 1800);
   }
+  /* Opening a card and finding its place takes a slow phone most of a second:
+     first show that the tile or bar was pressed, let that be painted, then do
+     the work. The timeout is for when no frame comes (a hidden tab). */
+  var jumping = null;
+  function jumpAfterPaint(link, id) {
+    if (jumping) return;   // already on its way: don't do it twice
+    jumping = link;
+    link.classList.add("is-pressed");
+    var late = setTimeout(go, 250);
+    requestAnimationFrame(function () { setTimeout(go, 0); });
+    function go() {
+      if (jumping !== link) return;
+      jumping = null;
+      clearTimeout(late);
+      link.classList.remove("is-pressed");
+      focusEntry(id);
+    }
+  }
   /* a plain click jumps in-page; modified clicks keep the browser's own behaviour */
   function jumpHandler(id) {
     return function (ev) {
       if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
       ev.preventDefault();
       hideTip();
-      focusEntry(id);
+      jumpAfterPaint(ev.currentTarget, id);
     };
   }
   function openFromHash(instant) {
@@ -1879,7 +1924,7 @@
       var it = r.it, result = tf(it, "result"), line = result || tf(it, "summary"), org = tf(it, "org");
       grid.appendChild(h("a", {
         class: "hl-tile", href: "#" + r.id, style: "--cat:" + catColor((it.categories || [])[0]),
-        onclick: jumpHandler(r.id)
+        onclick: jumpHandler(r.id), onfocus: showTile
       },
         h("div", { class: "hl-top" },
           h("span", { class: "hl-ico", html: icon(it.kind) }),
@@ -1891,6 +1936,16 @@
         h("div", { class: "hl-foot" },
           h("span", { class: "hl-go" }, T.hl_open, h("span", { class: "hl-go-ico", html: SOCIAL.arrow })), logoPlate(it))));
     });
+  }
+
+  /* On phones the tiles are a swipeable row that snaps: a tile reached with the
+     keyboard can have most of itself off the screen, so bring it to the start.
+     Not for a tap or a click (:focus-visible), nothing to do in the wide grid. */
+  function showTile(ev) {
+    var t = ev.currentTarget, row = t.parentNode;
+    try { if (!t.matches(":focus-visible")) return; } catch (e) { return; }
+    if (row.scrollWidth <= row.clientWidth + 1) return;
+    t.scrollIntoView({ block: "nearest", inline: "start", behavior: reduceMotion() ? "auto" : "smooth" });
   }
 
   /* With a mouse, a soft light follows the pointer across a Highlights tile
@@ -1956,7 +2011,7 @@
      Bars that overlap inside a lane are packed onto extra rows. It stays the
      time overview whatever order the cards below are sorted in. */
   var LANES = ["work", "education", "projects", "leadership", "awards", "personal"];
-  var MAP_ROW = 16;   // px per packed row
+  var MAP_ROW = "var(--map-row, 16px)";   // one packed row (styles.css widens it for touch)
   function laneOf(it) {
     if ((it.categories || []).indexOf("personal") !== -1) return "personal";
     return { experience: "work", research: "work", education: "education", project: "projects",
@@ -2040,10 +2095,10 @@
     used.forEach(function (name, i) {
       var row = "grid-row:" + (i + 2);
       inner.appendChild(h("div", { class: "map-label", style: row }, T.lanes[name]));
-      var track = h("div", { class: "map-track", style: row + ";height:" + (lanes[name].rows * MAP_ROW + 8) + "px" });
+      var track = h("div", { class: "map-track", style: row + ";height:calc(" + lanes[name].rows + " * " + MAP_ROW + " + var(--map-pad, 8px))" });
       lanes[name].forEach(function (sp) {
         var r = sp.r, it = r.it, box = spanBox(M, sp);
-        var style = "--c:" + catColor((it.categories || [])[0]) + ";top:" + (4 + sp.row * MAP_ROW) + "px;left:" + box.l + "%" +
+        var style = "--c:" + catColor((it.categories || [])[0]) + ";top:calc(var(--map-top, 4px) + " + sp.row + " * " + MAP_ROW + ");left:" + box.l + "%" +
                     ";--d:" + Math.round(box.l * 4 + i * 25) + "ms";   // draw-in delay: earlier starts first
         if (sp.kind !== "point") style += ";width:" + box.w + "%";
         var m = h("a", {
@@ -2957,14 +3012,28 @@
     // its height, for the one thing that has to stay clear of it on a phone
     // (styles.css .to-top). Not on <html>: a variable there is inherited by
     // every element, so the whole page would be restyled
-    var top = $("#to-top");
-    if (top) top.style.setProperty("--np-h", el.offsetHeight + "px");
+    var top = $("#to-top"), high = el.offsetHeight;
+    if (top) top.style.setProperty("--np-h", high + "px");
+    // what the keyboard reaches must clear it too: on a phone the back-to-top
+    // button stands on top of it, elsewhere it has the corner to itself. That
+    // can wait until the player is on screen, so the tap answers sooner
+    cancelPad();
+    np.padFrame = requestAnimationFrame(function () {
+      np.padTimer = setTimeout(function () {
+        if (!el.classList.contains("is-in")) return;
+        document.documentElement.style.scrollPaddingBottom = "min(45vh, " + high + "px + " +
+          (window.matchMedia("(max-width: 30em)").matches ? "4.5rem" : "clamp(1rem, 3vw, 2rem) + .5rem") + ")";
+      }, 0);
+    });
   }
+  function cancelPad() { cancelAnimationFrame(np.padFrame); clearTimeout(np.padTimer); }
   function hidePlayer() {
     var el = np.el;
     if (!el || el.hidden) return;
     el.classList.remove("is-in");
     document.documentElement.classList.remove("np-open");
+    cancelPad();
+    document.documentElement.style.scrollPaddingBottom = "";
     clearTimeout(el.hideTimer);
     el.hideTimer = setTimeout(function () { if (!np.key) el.hidden = true; }, reduceMotion() ? 0 : 260);
   }
@@ -3221,13 +3290,15 @@
   initLater();
   window.addEventListener("hashchange", function () { openFromHash(false); });
   // the section links jump on their own (the browser scrolls): same need
+  // (tiles and map bars see to it themselves, after they've shown the press)
   document.addEventListener("click", function (ev) {
-    if (ev.target.closest && ev.target.closest('a[href^="#"]')) realHeights();
+    var a = ev.target.closest && ev.target.closest('a[href^="#"]');
+    if (a && !a.matches(".hl-tile, .map-mark")) realHeights();
   }, true);
   // and so is a link to a section from another page: it's followed once this one has loaded
   if (location.hash) {
     document.documentElement.classList.add("is-jumping");
-    window.addEventListener("load", realHeights, { once: true });
+    window.addEventListener("load", function () { realHeights(); }, { once: true });
   }
 
   /* Web fonts and late layout keep shifting the page for a moment after load,

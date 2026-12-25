@@ -174,7 +174,7 @@ window.PORTFOLIO = {
     pageTitle_fr: "Elias Charbel Salameh · Doctorant CIFRE chez Stellantis",
     pageDescription: "CIFRE PhD candidate at Stellantis, working on robotics, control and AI for certifiable, low-consumption automotive algorithms.",
     pageDescription_fr: "Doctorant CIFRE chez Stellantis : robotique, automatique et IA pour des algorithmes automobiles certifiables et à faible consommation.",
-    updated: "2026-12-24",   // "last updated on" date in the footer and the home page's sitemap <lastmod>; bump it when you edit the site
+    updated: "2026-12-25",   // "last updated on" date in the footer and the home page's sitemap <lastmod>; bump it when you edit the site
     // Contacts: edit freely. Set any to "" to hide it.
     email: "esalameh@proton.me",
     phone: "+33 7 83 75 76 69",
