@@ -151,7 +151,7 @@ a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 /* links inside a line of text are underlined: next to grey text, colour
    alone doesn't tell them apart (WCAG 1.4.1) */
-.footer-note a, .section-sub a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.footer-note a, .footer-id a, .section-sub a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
 img { max-width: 100%; display: block; }
 svg { fill: none; stroke: currentColor; stroke-width: 1.9; }
 
@@ -1090,6 +1090,7 @@ html.deal .pa-seg i {
 .site-footer { border-top: 1px solid var(--border); background: var(--surface); padding: clamp(2.5rem, 5vw, 4rem) 0 2rem; margin-top: 1rem; }
 .footer-cta h2 { font-size: var(--fs-h2); }
 .footer-links { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.3rem; }
+.footer-id { flex-basis: 100%; margin: 0; color: var(--text-muted); font-size: var(--fs-meta); line-height: 1.85; }   /* IEEE membership, on a row of its own; lines far enough apart to tap its links */
 .footer-note { margin-top: 2.5rem; color: var(--text-muted); font-size: var(--fs-meta); }
 .footer-lead { margin: .55rem 0 0; font-size: var(--fs-lead); font-weight: 500; line-height: 1.4; color: var(--text); }
 
@@ -2227,8 +2228,8 @@ html[data-theme="dark"].splash-on .splash {
   .cv h1, .cv h2, .cv h3, .cv p, .cv ul { margin: 0; }
   .cv a { color: inherit; text-decoration: none; }
   .cv h1 { font: 700 18pt/1.1 "Roboto Mono", monospace; letter-spacing: -.03em; }
-  .cv-head { display: flex; justify-content: space-between; align-items: end; margin-bottom: 1.4mm; }
-  .cv-head div + div { text-align: right; }
+  .cv-head { display: flex; justify-content: space-between; align-items: end; margin-bottom: .7mm; }
+  .cv-head div + div { text-align: right; font-size: 8.2pt; line-height: 1.12; }   /* four lines in the height of three: in French on US Letter, page 1 has 4pt to spare */
   .cv-role { font-size: 10.5pt; font-weight: 600; color: #1d4ed8; }
   .cv h2 {
     margin: 2.2mm 0 .9mm; border-bottom: .3mm solid #1b2a4a; break-after: avoid;

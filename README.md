@@ -238,7 +238,11 @@ or a status.
 
 ### Contact buttons
 The hero's first button is **Email me** (from `profile.email`), followed by LinkedIn
-and GitHub. In the footer, the e-mail address has a **copy** button beside it (a
+and GitHub. The footer adds the ORCID record (`profile.orcid`) and, on a line under
+the buttons, the IEEE membership with its societies (`profile.ieee`; check its grade
+and societies at each renewal). Both are also in the printed CV, the terminal's
+`contact` and the structured data. `orcid: ""` and `ieee: null` hide them.
+In the footer, the e-mail address has a **copy** button beside it (a
 tick and "Copied" confirm it; screen readers hear it too). The header has a
 **Contact** button at every width that jumps to the contact block at the bottom. The
 header's **Blog** link and the footer's **Blog · Atom feed** links lead to the blog,

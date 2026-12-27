@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="format-detection" content="telephone=no" />   <!-- iPhones would make the IEEE number a phone link -->
   <!-- Tab title, search description, the page's addresses (English at /, French
        at /fr/) and the link preview (Open Graph): written by tools/build.mjs
        from profile.pageTitle / pageDescription in data.js. fr/index.html is this
@@ -811,7 +812,9 @@
           <a class="btn btn-ghost" href="mailto:&#101;&#115;&#97;&#108;&#97;&#109;&#101;&#104;&#64;&#112;&#114;&#111;&#116;&#111;&#110;&#46;&#109;&#101;">&#101;&#115;&#97;&#108;&#97;&#109;&#101;&#104;&#64;&#112;&#114;&#111;&#116;&#111;&#110;&#46;&#109;&#101;</a>
           <a class="btn btn-ghost" href="https://www.linkedin.com/in/eliascharbelsalameh" rel="me">LinkedIn</a>
           <a class="btn btn-ghost" href="https://github.com/eliascharbelsalameh" rel="me">GitHub</a>
+          <a class="btn btn-ghost" href="https://orcid.org/0009-0000-3506-9225" rel="me">ORCID</a>
           <a class="btn btn-ghost" href="tel:&#43;&#51;&#51;&#55;&#56;&#51;&#55;&#53;&#55;&#54;&#54;&#57;">&#43;&#51;&#51;&#32;&#55;&#32;&#56;&#51;&#32;&#55;&#53;&#32;&#55;&#54;&#32;&#54;&#57;</a>
+          <p class="footer-id">IEEE Graduate Student Member no. 98688735 · <a href="https://www.ieee-ras.org/">Robotics &amp; Automation</a>, <a href="https://ieeecss.org/">Control Systems</a> and <a href="https://vtsociety.org/">Vehicular Technology</a> Societies</p>
           <!-- /build:footer -->
         </div>
         <span class="sr-only" id="copy-status" role="status"></span>
@@ -901,7 +904,7 @@
         "mainEntity": {
           "@id": "https://eliascharbelsalameh.github.io/#person"
         },
-        "dateModified": "2026-12-25T00:00:00+01:00"
+        "dateModified": "2026-12-27T00:00:00+01:00"
       },
       {
         "@type": "Person",
@@ -986,7 +989,18 @@
         "memberOf": [
           {
             "@type": "Organization",
-            "name": "IEEE Robotics and Automation Society"
+            "name": "IEEE Robotics and Automation Society",
+            "url": "https://www.ieee-ras.org/"
+          },
+          {
+            "@type": "Organization",
+            "name": "IEEE Control Systems Society",
+            "url": "https://ieeecss.org/"
+          },
+          {
+            "@type": "Organization",
+            "name": "IEEE Vehicular Technology Society",
+            "url": "https://vtsociety.org/"
           }
         ],
         "knowsLanguage": [
@@ -1052,9 +1066,15 @@
           "Technical Communication",
           "Teamwork"
         ],
+        "identifier": {
+          "@type": "PropertyValue",
+          "propertyID": "IEEE member number",
+          "value": "98688735"
+        },
         "sameAs": [
           "https://www.linkedin.com/in/eliascharbelsalameh",
-          "https://github.com/eliascharbelsalameh"
+          "https://github.com/eliascharbelsalameh",
+          "https://orcid.org/0009-0000-3506-9225"
         ]
       }
     ]

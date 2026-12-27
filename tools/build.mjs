@@ -443,6 +443,7 @@ const CONTACT_ICONS = {
   mail: ICON_MAIL,
   linkedin: `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="currentColor"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4M11 17v-7" stroke="currentColor"/></svg>`,
   github: `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a4 4 0 0 1 1-2.7c-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7a4 4 0 0 1 1 2.7c0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.8v2.7c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>`,
+  orcid: `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.4 10.6v5.6M8.4 7.8v.01M11.5 7.9h1.6a4.15 4.15 0 0 1 0 8.3h-1.6z"/></svg>`,
   phone: `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 4h3l1.5 4-2 1.5a11 11 0 0 0 5 5l1.5-2 4 1.5V18a2 2 0 0 1-2.2 2A15 15 0 0 1 4 6.2 2 2 0 0 1 5 4z"/></svg>`
 };
 const icons = (rel) => `<link rel="icon" href="${rel}favicon.ico" sizes="48x48" />
@@ -458,6 +459,7 @@ function pageHead(o, P) {
   <!-- ${GENERATED}${o.source ? ` from ${o.source}` : ""}. Edit that and re-run the build, not this file. -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="format-detection" content="telephone=no" />
   <title>${esc(o.title)}</title>
   <meta name="description" content="${esc(o.description)}" />
   <meta name="robots" content="max-image-preview:large" />
@@ -528,7 +530,7 @@ function pageHeader(rel, current) {
 }
 
 function pageFooter(rel, P, year) {
-  const links = contactLinks(P).map((l) => `          <a class="btn btn-ghost" href="${esc(l.href)}"${l.ext ? ' rel="me"' : ""}>${CONTACT_ICONS[l.kind]}<span>${esc(l.label)}</span></a>`).join("\n");
+  const links = contactLinks(P).map((l) => `          <a class="btn btn-ghost" href="${esc(l.href)}"${l.ext ? ' rel="me"' : ""}>${CONTACT_ICONS[l.kind]}<span>${esc(l.label)}</span></a>`).concat(ieeeLine(P, "en").map((l) => `          ${l}`)).join("\n");
   return `  <footer class="site-footer" id="contact">
     <div class="wrap footer-inner">
       <div class="footer-cta">
@@ -550,13 +552,22 @@ ${links}
 `;
 }
 
-function contactLinks(P, withPhone = true) {
+/* the footer gets them all; the hero only the first three (`footer` false) */
+function contactLinks(P, footer = true) {
   const out = [];
   if (P.email) out.push({ kind: "mail", href: "mailto:" + P.email, label: P.email });
   if (P.linkedin) out.push({ kind: "linkedin", href: P.linkedin, label: "LinkedIn", ext: true });
   if (P.github) out.push({ kind: "github", href: P.github, label: "GitHub", ext: true });
-  if (withPhone && P.phone) out.push({ kind: "phone", href: "tel:" + P.phone.replace(/\s+/g, ""), label: P.phone });
+  if (footer && P.orcid) out.push({ kind: "orcid", href: P.orcid, label: "ORCID", ext: true });
+  if (footer && P.phone) out.push({ kind: "phone", href: "tel:" + P.phone.replace(/\s+/g, ""), label: P.phone });
   return out;
+}
+/* the line under the footer's buttons (app.js ieeeParts draws the same) */
+function ieeeLine(P, lang) {
+  if (!P.ieee) return [];
+  const w = UI[lang].ieee, list = P.ieee.societies || [];
+  const names = list.map((s, i) => `${esc(!i ? ` · ${w.before}` : i === list.length - 1 ? w.and : ", ")}<a href="${esc(s.url)}">${esc(s.name)}</a>`);
+  return [`<p class="footer-id">${esc(P.ieee.grade + w.no + P.ieee.number)}${names.join("")}${names.length ? esc(w.after) : ""}</p>`];
 }
 
 /* E-mail addresses and the phone number leave this script as character codes
@@ -595,7 +606,7 @@ function parisDateTime(date) {
    - alumniOf: education entries in the "academic" category
    - hasCredential: those entries (degrees) and the certifications, from importance 4 up
    - award: the honors
-   - memberOf: ongoing leadership entries
+   - memberOf: ongoing leadership entries and the IEEE societies (profile.ieee)
    - knowsLanguage: the "Languages" skill group; knowsAbout: the items of the
      rated groups (the ones on the player card) */
 function personFull(D, P) {
@@ -606,7 +617,9 @@ function personFull(D, P) {
     (t.org || "").split(" / ").filter(Boolean).map((name) => ({ "@type": "Organization", name, url: (t.links || []).find((l) => (l.label || "").startsWith(name.split(" ")[0]))?.url })));
   const worksFor = jobs.map((o) => o[0]).filter(Boolean), labs = jobs.flatMap((o) => o.slice(1));
   const alumniOf = orgs(study);
-  const memberOf = orgs((t) => t.kind === "leadership" && ongoing(t));
+  const societies = (P.ieee && P.ieee.societies) || [];
+  const memberOf = [...new Set([...orgs((t) => t.kind === "leadership" && ongoing(t)), ...societies.map((s) => s.full)])]
+    .map((name) => ({ "@type": "Organization", name, url: societies.find((s) => s.full === name)?.url }));
   const credentials = D.timeline.filter((t) => (study(t) || t.kind === "certification") && imp(t) >= 4).map((t) => ({
     "@type": "EducationalOccupationalCredential", name: t.title, credentialCategory: study(t) ? "degree" : "certification",
     dateCreated: t.end || t.start, url: (t.links || []).find((l) => (l.url || "").startsWith("https:"))?.url,
@@ -629,10 +642,11 @@ function personFull(D, P) {
     alumniOf: alumniOf.length ? alumniOf.map((n) => ({ "@type": "EducationalOrganization", name: n })) : undefined,
     hasCredential: credentials.length ? credentials : undefined,
     award: awards.length ? awards : undefined,
-    memberOf: memberOf.length ? memberOf.map((n) => ({ "@type": "Organization", name: n })) : undefined,
+    memberOf: memberOf.length ? memberOf : undefined,
     knowsLanguage: languages.length ? languages.map((l) => ({ "@type": "Language", name: l.replace(/ \(.*/, "") })) : undefined,
     knowsAbout: knowsAbout.length ? knowsAbout : undefined,
-    sameAs: [P.linkedin, P.github].filter(Boolean)
+    identifier: P.ieee ? { "@type": "PropertyValue", propertyID: "IEEE member number", value: P.ieee.number } : undefined,
+    sameAs: [P.linkedin, P.github, P.orcid].filter(Boolean)
   };
   return JSON.parse(JSON.stringify(person));   // drops the undefined keys
 }
@@ -797,7 +811,7 @@ function homeRegions(D, P, T, lang) {
   const skills = D.skills.map((g) =>
     `${I(10)}<div class="skill-group"><h3><span>${esc(g.group)}</span></h3><ul>${(g.items || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("\n");
 
-  const footer = contactLinks(P).map((l) => `${I(10)}<a class="btn btn-ghost" href="${esc(l.href)}"${l.ext ? ' rel="me"' : ""}>${esc(l.label)}</a>`).join("\n");
+  const footer = contactLinks(P).map((l) => `${I(10)}<a class="btn btn-ghost" href="${esc(l.href)}"${l.ext ? ' rel="me"' : ""}>${esc(l.label)}</a>`).concat(ieeeLine(P, lang).map((l) => I(10) + l)).join("\n");
 
   // title, description, addresses, link preview (og:image has to be an absolute address)
   const meta = [
@@ -994,6 +1008,7 @@ function notFoundPage(D, P) {
   <!-- ${GENERATED}. Edit that and re-run the build, not this file. -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="format-detection" content="telephone=no" />
   <title>Page not found · ${esc(P.displayName)}</title>
   <meta name="robots" content="noindex" />
   <meta name="author" content="${esc(P.displayName)}" />

@@ -64,6 +64,7 @@
       theme_toggle: "Toggle dark / light",
       footer_built: "Built as a living timeline, last updated on",
       contact_sub: "Steady state reached. Let's talk.",
+      ieee_no: function (n) { return "IEEE member no. " + n; }, ieee: { no: " no. ", before: "", and: " and ", after: " Societies" },
       copy_email: "Copy the e-mail address", copied: "Copied", copied_long: "E-mail address copied",
       map_live: function (n) { return n + " active"; },
       term_open: "Terminal", term_close: "Close the terminal", term_label: "Command", term_out: "Terminal output",
@@ -131,6 +132,7 @@
       theme_toggle: "Basculer clair / sombre",
       footer_built: "Conçu comme une frise vivante, dernière mise à jour le",
       contact_sub: "Régime permanent atteint. Parlons-en.",
+      ieee_no: function (n) { return "N° de membre IEEE : " + n; }, ieee: { no: " n° ", before: "sociétés ", and: " et ", after: "" },
       copy_email: "Copier l'adresse e-mail", copied: "Copié", copied_long: "Adresse e-mail copiée",
       map_live: function (n) { return n + " en cours"; },
       term_open: "Terminal", term_close: "Fermer le terminal", term_label: "Commande", term_out: "Sortie du terminal",
@@ -317,6 +319,7 @@
   var SOCIAL = {
     github:   '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.300-4.6-1.1-4.6-5a4 4 0 0 1 1-2.7c-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7a4 4 0 0 1 1 2.7c0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.8v2.7c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>',
     linkedin: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="currentColor"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4M11 17v-7" stroke="currentColor"/></svg>',
+    orcid:    '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.4 10.6v5.6M8.4 7.8v.01M11.5 7.9h1.6a4.15 4.15 0 0 1 0 8.3h-1.6z"/></svg>',
     mail:     '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg>',
     phone:    '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 4h3l1.5 4-2 1.5a11 11 0 0 0 5 5l1.5-2 4 1.5V18a2 2 0 0 1-2.2 2A15 15 0 0 1 4 6.2 2 2 0 0 1 5 4z"/></svg>',
     cv:       '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 16h6"/></svg>',
@@ -536,6 +539,22 @@
     return a;
   }
 
+  /* "IEEE … Member no. N · A, B and C Societies", each society a link
+     (tools/build.mjs ieeeLine writes the same) */
+  function ieeeParts(m) {
+    var w = T.ieee, list = m.societies || [], out = [m.grade + w.no + m.number];
+    list.forEach(function (s, i) {
+      out.push(!i ? " · " + w.before : i === list.length - 1 ? w.and : ", ",
+        h("a", { href: s.url, target: "_blank", rel: "noopener" }, s.name));
+    });
+    return list.length ? out.concat(w.after) : out;
+  }
+  /* the short form, on paper and in the terminal: "IEEE member no. N (RAS, CSS)" */
+  function ieeeShort(m) {
+    var a = (m.societies || []).map(function (s) { return s.abbr; }).join(", ");
+    return T.ieee_no(m.number) + (a ? " (" + a + ")" : "");
+  }
+
   var firstHero = true;   // the first render, not a language switch
   function renderHero() {
     var p = DATA.profile || {};
@@ -576,8 +595,10 @@
                       iconLink("btn btn-ghost", "mailto:" + p.email, SOCIAL.mail, p.email), copyButton(p.email)));
     if (p.linkedin) fl.appendChild(iconLink("btn btn-ghost", p.linkedin, SOCIAL.linkedin, "LinkedIn", true));
     if (p.github)   fl.appendChild(iconLink("btn btn-ghost", p.github, SOCIAL.github, "GitHub", true));
+    if (p.orcid)    fl.appendChild(iconLink("btn btn-ghost", p.orcid, SOCIAL.orcid, "ORCID", true));
     if (p.phone)    fl.appendChild(iconLink("btn btn-ghost", "tel:" + p.phone.replace(/\s+/g, ""), SOCIAL.phone, p.phone));
     if (p.cv)       fl.appendChild(iconLink("btn btn-ghost", p.cv, SOCIAL.cv, T.cv, true));
+    if (p.ieee)     fl.appendChild(h("p", { class: "footer-id" }, ieeeParts(p.ieee)));
 
     var now = new Date();
     function pad2(n) { return (n < 10 ? "0" : "") + n; }
@@ -2681,6 +2702,8 @@
         if (p.email) line([span("term-dim", pad("email", 10)), link("mailto:" + p.email, p.email)]);
         if (p.linkedin) line([span("term-dim", pad("linkedin", 10)), link(p.linkedin, p.linkedin.replace(/^https?:\/\/(www\.)?/, ""), true)]);
         if (p.github) line([span("term-dim", pad("github", 10)), link(p.github, p.github.replace(/^https?:\/\//, ""), true)]);
+        if (p.orcid) line([span("term-dim", pad("orcid", 10)), link(p.orcid, p.orcid.replace(/^https?:\/\//, ""), true)]);
+        if (p.ieee) line([span("term-dim", pad("ieee", 10)), ieeeShort(p.ieee)]);
       },
       rover: function () { S().rover.forEach(function (t, i) { line(t, i ? "" : "term-ok"); }); },
       theme: function (a) {
@@ -3229,7 +3252,8 @@
         h("div", {},
           h("p", {}, dots([tf(p, "location"), p.phone && link("tel:" + p.phone.replace(/\s+/g, ""), p.phone)])),
           h("p", {}, dots([p.email && link("mailto:" + p.email), home && link(home.href)])),
-          h("p", {}, dots([p.linkedin && link(p.linkedin), p.github && link(p.github)])))),
+          h("p", {}, dots([p.linkedin && link(p.linkedin), p.github && link(p.github)])),
+          h("p", {}, dots([p.orcid && link(p.orcid), p.ieee && ieeeShort(p.ieee)])))),
       h("p", {}, [tf(p, "tagline"), tf(p, "summary")].filter(Boolean).join(" ")),
       LANES.map(function (n) { return lanes[n] ? [h("h2", {}, T.lanes[n]), lanes[n]] : null; }),
       h("h2", {}, T.skills_h),

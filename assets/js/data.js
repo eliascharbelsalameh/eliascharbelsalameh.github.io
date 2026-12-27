@@ -174,12 +174,25 @@ window.PORTFOLIO = {
     pageTitle_fr: "Elias Charbel Salameh · Doctorant CIFRE chez Stellantis",
     pageDescription: "CIFRE PhD candidate at Stellantis, working on robotics, control and AI for certifiable, low-consumption automotive algorithms.",
     pageDescription_fr: "Doctorant CIFRE chez Stellantis : robotique, automatique et IA pour des algorithmes automobiles certifiables et à faible consommation.",
-    updated: "2026-12-25",   // "last updated on" date in the footer and the home page's sitemap <lastmod>; bump it when you edit the site
+    updated: "2026-12-27",   // "last updated on" date in the footer and the home page's sitemap <lastmod>; bump it when you edit the site
     // Contacts: edit freely. Set any to "" to hide it.
     email: "esalameh@proton.me",
     phone: "+33 7 83 75 76 69",
     github: "https://github.com/eliascharbelsalameh",
     linkedin: "https://www.linkedin.com/in/eliascharbelsalameh",
+    orcid: "https://orcid.org/0009-0000-3506-9225",   // footer, printed CV and terminal, not the hero
+    // IEEE membership: same places (the printed CV and the terminal use the short
+    // names). Valid to December 2027: check the grade and the societies at each
+    // renewal, and set `ieee` to null to hide it.
+    ieee: {
+      grade: "IEEE Graduate Student Member",   // the official name, in English on the French page too
+      number: "98688735",
+      societies: [
+        { name: "Robotics & Automation", abbr: "RAS", full: "IEEE Robotics and Automation Society", url: "https://www.ieee-ras.org/" },
+        { name: "Control Systems", abbr: "CSS", full: "IEEE Control Systems Society", url: "https://ieeecss.org/" },
+        { name: "Vehicular Technology", abbr: "VTS", full: "IEEE Vehicular Technology Society", url: "https://vtsociety.org/" }
+      ]
+    },
     // CV / résumé. Drop the PDF in assets/ and point here (e.g. "assets/cv-elias-charbel-salameh.pdf")
     // to get a "Download CV" button in the hero and the footer. Leave "" to hide it.
     cv: "",
